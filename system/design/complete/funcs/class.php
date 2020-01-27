@@ -9,12 +9,16 @@ class complete_Funcs {
     
     function initF(){
         
-        $engineDir = replaceSl( realpath(dirname(EXE_FILE)).'/core/' );
+        $engineDir = replaceSl( realpath(dirname(EXE_NAME)).'/core/' );
+		
+		self::$sourceFiles[] = $engineDir . '/main/vseditor.php';
+		self::$sourceFiles[] = $engineDir . '/main/catbuttons.php';
+		
         self::$sourceFiles[] = $engineDir . '/main/utils.php';
         self::$sourceFiles[] = $engineDir . '/main/messages.php';
         self::$sourceFiles[] = $engineDir . '/main/osapi.php';
         self::$sourceFiles[] = $engineDir . '/main/threading.php';
-        self::$sourceFiles[] = $engineDir . '/main/mci.php';
+        // self::$sourceFiles[] = $engineDir . '/main/mci.php';
         self::$sourceFiles[] = $engineDir . '/main/synedit.php';
         self::$sourceFiles[] = $engineDir . '/main/registry.php';
         self::$sourceFiles[] = $engineDir . '/main/localization.php';
@@ -25,28 +29,30 @@ class complete_Funcs {
         self::$sourceFiles[] = $engineDir . '/files/ini.php';
         self::$sourceFiles[] = $engineDir . '/files/ini_ex.php';
         
-        self::$sourceFiles[] = $engineDir . '/design/buttonspanel.php';
-        self::$sourceFiles[] = $engineDir . '/design/componentpanel.php';
+        // self::$sourceFiles[] = $engineDir . '/design/buttonspanel.php';
+        // self::$sourceFiles[] = $engineDir . '/design/componentpanel.php';
         self::$sourceFiles[] = $engineDir . '/design/propcomponents.php';
         self::$sourceFiles[] = $engineDir . '/design/sizecontrol.php';
         
         self::$sourceFiles[] = $engineDir . '/debug/errors.php';
-        self::$sourceFiles[] = $engineDir . '/game/OMEGA.php';
+        // self::$sourceFiles[] = $engineDir . '/game/OMEGA.php';
     }
     
-    function getInline($params, $defaults = false){
-        
+    function getInline($params, $defaults = false)
+	{
         $inline = '';
         
-        if (count($params)==0) return 'void';
+        if (count($params) == 0) 
+			return 'void';
         
-        foreach($params as $x=>$param){
-            
+        foreach($params as $x => $param)
+		{
             if ($defaults[$x])
                 $params[$x] = $param .' = '.$defaults[$x];   
         }
         
-        if (count($params)!=0){
+        if (count($params) != 0)
+		{
                         
             $inline .= implode(', ', $params);
         } else {
@@ -57,88 +63,104 @@ class complete_Funcs {
     }
     
     
-    function getScriptsFunctions($sort = false){
-        
-        global $projectFile;
+    function getScriptsFunctions($sort = false)
+	{
+        global $projectFile, $myProject;
+		
         $funcs = array();
         
-        $files = findFiles(dirname($projectFile).'/scripts/','php',false,true);
-        $files = array_merge($files, self::$sourceFiles, findFiles(DOC_ROOT.'/modules/',array('php','inc'),false,true));
+        $files = findFiles(dirname($projectFile).'/scripts/', 'php', false, true);
+		
+		/* автоподключение .inc файлов */
+		if(!empty($myProject->config['modules'])) // fix bug
+			foreach ($myProject->config['modules'] as $mod)
+			{
+				$incFile = DOC_ROOT . '../ext/' . basenameNoExt($mod) . '.inc';
+
+				if(file_exists($incFile)) 
+					$files[] = $incFile;
+			}
+			
+        $files = array_merge($files, self::$sourceFiles, findFiles(DOC_ROOT . '/modules/', array('php', 'inc'), false, true));
         
-        foreach($files as $file){
+        foreach($files as $file)
+		{
+            $info = PHPSyntax::analizFile($file, dirname($projectFile));
             
-            $info = PHPSyntax::analizFile( $file, dirname($projectFile) );
-            
-            foreach($info['functions'] as $func){
-                
-                $inline = 'mixed '.$func['name'] .' ( '. self::getInline($func['params'],$func['defaults']) .' )';
-                $funcs[$func['name']] = array('NAME'=>$func['name'],
-                                              'INLINE'=>$inline,
-                                              'DESC'=>$func['desc']);
-            }
-            
-            foreach($info['classes'] as $class){
-                
-                $inline = 'class '.$class['name'].' ';
-                if ($class['construct']){
-                    $inline .= '( ' . self::getInline($class['construct']['params'],$class['construct']['defaults']) . ' )';
-                }
-                
-                $funcs[$class['name']] = array('NAME'=>$class['name'], 'INLINE'=>$inline, 'info'=>$class);
-            }
+			if(!empty($info['functions'])) // fix err
+				foreach($info['functions'] as $func){
+					
+					$inline = 'mixed '.$func['name'] .' ( '. self::getInline($func['params'], $func['defaults']) .' )';
+					$funcs[$func['name']] = array('NAME' => $func['name'],
+												  'INLINE' => $inline,
+												  'DESC' => $func['desc']);
+				}
+			
+			if(!empty($info['classes'])) // fix err	
+				foreach($info['classes'] as $class){
+					
+					$inline = 'class '.$class['name'].' ';
+					if ($class['construct']){
+						$inline .= '( ' . self::getInline($class['construct']['params'], $class['construct']['defaults']) . ' )';
+					}
+					
+					$funcs[$class['name']] = array('NAME' => $class['name'], 'INLINE' => $inline, 'info' => $class);
+				}
         }
         
         return $funcs;
     }
     
-    function getFormFunctions($sort = false){
-        
+    function getFormFunctions($sort = false)
+	{
         global $dynamicFuncs;
         
-        if ($dynamicFuncs) return $dynamicFuncs;
+        if ($dynamicFuncs) 
+			return $dynamicFuncs;
         
         $funcs = array();
         $forms = myProject::getFormsObjects();
+		
         foreach($forms as $form)
-            foreach($form as $obj)
-                if ($obj['CLASS']=='TFunction'){
-                    
-                    $params = explode(_BR_, $obj['parameters']);
-                    $inline = 'mixed '.$obj['NAME'].' ( ';
-                    
-                    if (count($params)!=0){
-                        
-                        $inline .= implode(', ', $params);
-                    } else {
-                        $inline .= 'void';
-                    }
-                    
-                    $inline .= ' )';
-                    
-                    $funcs[$obj['NAME']] = array('NAME'=>$obj['NAME'],
-                                                'INLINE'=>$inline,
-                                                'DESC'=>$obj['description']);
-                }
+			if (!empty($form))
+				foreach($form as $obj)
+					if ($obj['CLASS']=='TFunction')
+					{
+						$params = explode(_BR_, $obj['parameters']);
+						$inline = 'mixed ' . $obj['NAME'] . ' ( ';
+						
+						if (count($params) != 0){
+							
+							$inline .= implode(', ', $params);
+						} else {
+							$inline .= 'void';
+						}
+						
+						$inline .= ' )';
+						
+						$funcs[$obj['NAME']] = array('NAME' => $obj['NAME'],
+													'INLINE' => $inline,
+													'DESC' => $obj['description']);
+					}
         
         if ($sort)
             BlockData::sortList($funcs, 'NAME');
             
         $funcs = array_merge($funcs, self::getScriptsFunctions());    
-        
         $dynamicFuncs = $funcs;
-        
+
         return $funcs;
     }
     
-    function getFunctions($sort = false){
-        
+    function getFunctions($sort = false)
+	{
         global $addFuncs;
         
         $funcs = unserialize(file_get_contents(dirname(__FILE__).'/func_infos.db'));
         $files = findFiles(dirname(__FILE__).'/funcs/','php');
+		
         foreach ($files as $file){
-            
-            $info = include dirname(__FILE__).'/funcs/'.$file;
+            $info = include dirname(__FILE__) . '/funcs/' . $file;
             $info['NAME'] = basenameNoExt($file);
             $funcs[basenameNoExt($file)] = $info;
         }
@@ -149,18 +171,17 @@ class complete_Funcs {
         return $funcs;
     }
     
-    function init(){
-        
+    function init()
+	{
         global $funcsArr;
         
         $arr['item']   = array();
         $arr['insert'] = array();
         
-        $funcs = unserialize(file_get_contents(dirname(__FILE__).'/func_infos.db'));
+        $funcs = unserialize (file_get_contents(dirname(__FILE__).'/func_infos.db'));
         
-        $files = findFiles(dirname(__FILE__).'/funcs/','php');
+        $files = findFiles(dirname(__FILE__) . '/funcs/', 'php');
         foreach ($files as $file){
-            
             $info = include dirname(__FILE__).'/funcs/'.$file;
             $info['NAME'] = basenameNoExt($file);
             $funcs[basenameNoExt($file)] = $info;
@@ -172,22 +193,42 @@ class complete_Funcs {
             foreach ($classes as $class)
                 $funcs[] = array('NAME'=>$class, 'INLINE'=>'class '.$class.' ');
         }
-        
+			
+			
+		/*
+        $classes = get_declared_classes();
+		foreach ($classes as $i => $class)
+		{
+			if (is_a($class, '_Object')) {
+				$funcs[] = array('NAME' => $class, 'INLINE' => 'class ' . $class.' ');
+			}
+		} */
+
         BlockData::sortList($funcs, 'NAME');
-        
-        global $_c;
-        foreach ($_c->defines as $const=>$value){
-            $funcs[] = array('NAME'=>$const,'INLINE'=>'constant '.$const.' ');
+         
+		if (file_exists(DOC_ROOT . '/design/complete/consts.php')){
+            $consts = include DOC_ROOT . '/design/complete/consts.php';
+            
+            foreach ($consts as $i => $const)
+                $funcs[] = array('NAME'=>$const, 'INLINE'=>'constant '.$const.' ');
         }
-        
-        $funcsArr = self::generateBB( $funcs );
+		
+        global $_c;
+
+        foreach ($_c->defines as $const => $value)
+		{
+            $funcs[] = array('NAME' => $const, 'INLINE' => 'constant '.$const.' ');
+        }
+
+		
+        $funcsArr = self::generateBB($funcs);
     }
     
-    function generateBB($funcs){
-        
-        $arr = array('insert'=>array(),'item'=>array());
-        foreach ($funcs as $i=>$info){
-            
+    function generateBB($funcs)
+	{
+        $arr = array('insert' => array(), 'item' => array());
+		
+        foreach ($funcs as $i => $info){
             $func = $info['NAME'];
             
             $arr['insert'][] = $func;
@@ -203,18 +244,18 @@ class complete_Funcs {
                                 array('[b]'.$func.'[/b] ','[$r]number[$b] ','[$r]float[$b] ','[$r]mixed[$b] ','[$r]string[$b] ','[$r]array [$b]',
                                       '[$r]bool[$b] ','[$r]void[$b] ','[$r]int[$b] ','[$r]resource[$b] ','[$r]object[$b] ','[$s]constant[$b] ',
                                       '[$g]class[$b] '),
-                                      $text); 
+                                      $text); // nubmer ???
             //$arr['item'][] = $text;
             $arr['item'][] = myComplete::fromBB($text);
-            //pre($text);
+
         }
         
         return $arr;
     }
     
     
-    function dynamicFuncs($funcsArr){
-        
+    function dynamicFuncs($funcsArr)
+	{
         $funcs = complete_Funcs::getFormFunctions(true);
         
         $funcs = self::generateBB($funcs);
@@ -225,13 +266,12 @@ class complete_Funcs {
     }
     
     // возвращаем список для инлайна
-    function getList($lineText){
-        
+    function getList($lineText)
+	{
         global $_FORMS, $formSelected, $funcsArr;
         
         if ($funcsArr){
-            
-            return self::dynamicFuncs( $funcsArr );
+            return self::dynamicFuncs($funcsArr);
         }
         
         $arr['item']   = array();
@@ -241,7 +281,6 @@ class complete_Funcs {
         
         $files = findFiles(dirname(__FILE__).'/funcs/','php');
         foreach ($files as $file){
-            
             $info = include dirname(__FILE__).'/funcs/'.$file;
             $info['NAME'] = basenameNoExt($file);
             $funcs[basenameNoExt($file)] = $info;
@@ -251,18 +290,28 @@ class complete_Funcs {
             $classes = include DOC_ROOT . '/design/complete/classes.php';
             
             foreach ($classes as $class)
-                $funcs[] = array('NAME'=>$class, 'INLINE'=>'class '.$class.' ');
+                $funcs[] = array('NAME' => $class, 'INLINE' => 'class '.$class.' ');
         }
+		
+		/* $classes = get_declared_classes();
+		foreach ($classes as $i => $class)
+		{
+			if (is_a($class, '_Object')) {
+				$funcs[] = array('NAME' => $class, 'INLINE' => 'class ' . $class.' ');
+			}
+		} */
         
         BlockData::sortList($funcs, 'NAME');
         
         global $_c;
-        foreach ($_c->defines as $const=>$value){
-            $funcs[] = array('NAME'=>$const,'INLINE'=>'constant '.$const.' ');
+		
+        foreach ($_c->defines as $const => $value)
+		{
+            $funcs[] = array('NAME' => $const,'INLINE' => 'constant '.$const.' ');
         }
         
-        foreach ($funcs as $i=>$info){
-            
+        foreach ($funcs as $i => $info)
+		{
             $func = $info['NAME'];
             
             $arr['insert'][] = $func;
@@ -274,7 +323,7 @@ class complete_Funcs {
             
             //$text.= '[$b]';
             $text = str_replace($func.' ', '[b]'.$func.'[/b] ', $text);
-            $text = str_replace('nubmer ', '[$r]number[$b] ',$text);
+            $text = str_replace('nubmer ', '[$r]number[$b] ',$text); // nubmer ???
             $text = str_replace('float ', '[$r]float[$b] ', $text);
             $text = str_replace('mixed ', '[$r]mixed[$b] ', $text);
             $text = str_replace('string ', '[$r]string[$b] ', $text);
@@ -291,6 +340,8 @@ class complete_Funcs {
             $arr['item'][] = myComplete::fromBB($text);
             //pre($text);
         }
+		
+		$arr = array_unique($arr);
         
         $funcsArr = $arr;
         return $arr;

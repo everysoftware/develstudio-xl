@@ -14,7 +14,8 @@ class myEvents {
     
     public $selObj;
     
-    static function getEventsInfo($class){
+    static function getEventsInfo($class)
+	{
         
         global $componentEvents;
         if (isset($componentEvents[$class]))
@@ -23,82 +24,113 @@ class myEvents {
             return array();
     }
     
-    static function phpEditorShow($self){
+    static function phpEditorShow($self)
+	{
         
         self::editorShow();
     }
     
-    static function findText(){
-        
+    static function findText()
+	{
         $text = c('fmPHPEditor->memo')->text;
-        $find = c('fmPHPEditor->f_text')->text;
-        $reg  = val('fmPHPEditor->c_register');
-        
-        $GLOBALS['__find'] = array();
-        
-        if (!$text || !$find) return;
-        
-        $index = 0;
-        while (true){
-            
-            if ($reg)
-                $index = strpos($text, $find, $index+1);
-            else
-                $index = stripos($text, $find, $index+1);
-                
-            if ($index===false) break;    
-            
-            $GLOBALS['__find'][] = $index;
-        }  
+
+        $find = c('fmReplaceDialog->findText')->text;
+		$reg  = val('fmReplaceDialog->reg');
+		$irreg = val('fmReplaceDialog->irreg');
+		
+		$index = -1; // fix bug
+					
+		if (!$text || !$find) 
+			return;
+			
+		$GLOBALS['__find'] = array();
+		
+		if ($irreg)
+		{
+			err_no();
+			preg_match_all($find, $text, &$a);
+			
+			if (err_msg())
+				return;
+			err_yes();
+
+			foreach ($a[0] as $findText)
+			{
+				if (($index = strpos($text, $findText, $index+1)) === false)
+					break;
+				
+				$GLOBALS['__find'][] = array($index, strlen($findText));
+
+			}
+
+		} else {
+			
+			$len = strlen($find);
+			while (true)
+			{
+				if (($index = $reg ? strpos($text, $find, $index+1) : stripos($text, $find, $index+1)) === false)
+					break;
+	
+				$GLOBALS['__find'][] = array($index, $len);
+			}
+			
+		}
     }
     
-    static function findTextItem($index){
-        
-        if (!$GLOBALS['__find']) self::findText();
-        
+    static function findTextItem($index)
+	{
+        if (!$GLOBALS['__find']) 
+			self::findText();
+
         return $GLOBALS['__find'][$index];
     }
     
-    static function editorShow($selLine=false, $caretY=false, $err = false, $only_show = false){
-        
+    static function editorShow ($selLine = false, $caretY = false, $err = false, $only_show = false)
+	{
         $eventList = c('fmPropsAndEvents->eventList');
         $PHPEditor = c('fmPHPEditor');
         
-        if ($eventList->itemIndex>-1){
-            
+        if ($eventList->itemIndex > -1)
+		{
             global $fmEdit, $myEvents;
             global $dynamicFuncs, $_FORMS, $formSelected;
+			
             $dynamicFuncs = false;
-            
             complete_Props::$forms = false;
             
             $event  = $eventList->events[$eventList->itemIndex];
             
             $php_memo = c('fmPHPEditor->memo');
-            $last_text = c('fmPHPEditor')->text;
-            
-            if (!$only_show){
-                
+			
+            if (!$only_show)
+			{
                 eventEngine::setForm();
-                $name = $myEvents->selObj instanceof TForm ? '--fmedit' : $myEvents->selObj->name;
-                
+                $name = $myEvents->getSelectedObject();
+
                 $php_memo->text = eventEngine::getEvent($name, $event);
-                
-                $x_name = $myEvents->selObj->name == 'fmEdit' ? $_FORMS[$formSelected] : $myEvents->selObj->name;
+                $x_name = ($myEvents->selObj->name == 'fmEdit' or ($_FORMS[$formSelected] && !$myEvents->selObj->name)) ? $_FORMS[$formSelected] : $myEvents->selObj->name;
+
+				if(!$x_name) // fix bug
+					return;
+				
                 c('fmPHPEditor')->text = '[ '.$x_name.' :: '.t($event).' ] '. t('php_script_editor');
                 
                 if ($caretY)
                     $php_memo->caretY   = $caretY;
                 
-                if ($selLine){       
+                if ($selLine)
+				{       
                     $lines = $php_memo->items->lines;
                     $len = 0;
-                    foreach ($lines as $i=>$line){
+					
+                    foreach ((array) $lines as $i => $line)
+					{
                         
-                        if ($selLine==$i+1){
-                            
+                        if ($selLine == ($i+1))
+						{
                             $selStart = $len;
                             $selEnd   = $len + strlen($line);
+							
                             break;
                         }
                         
@@ -109,34 +141,26 @@ class myEvents {
                     $php_memo->selEnd   = $selEnd;
                 }
                 
-                if ($err){
-                    
+                if ($err)
+				{
                     c('fmFindErrors->l_obj')->text = $err['name'];
                     c('fmFindErrors->l_event')->text = t('Event - "%s"', t(strtolower($err['event'])));
                     c('fmFindErrors->memo')->text = $php_memo->items->getLine($err['line']-1);
                     c('fmFindErrors->err_msg')->text = t($err['msg']);
                     c('fmFindErrors->l_line')->text = t('Line %s', $err['line']);
-                    
-                    $action = myActions::getAction(action_Simple::getLine());
-                    
-                    if ($action){
-                            c('fmFindErrors.info',1)->caption = $action['TEXT'];
-                            c('fmFindErrors.action_image',1)->loadPicture($action['ICON']);
-                            c('fmFindErrors.desc',1)->caption = myActions::getInline($action);
-                        } else {
-                            c('fmFindErrors.info',1)->caption = '';
-                            c('fmFindErrors.desc',1)->caption = '';
-                            c('fmFindErrors.action_image',1)->picture->clear();
-                    }
-                    
+
+					c('fmFindErrors.info')->caption = '';
+					c('fmFindErrors.desc')->caption = '';
+					c('fmFindErrors.action_image')->picture->clear();
+					
                     $GLOBALS['APPLICATION']->toFront();
                     $res = c('fmFindErrors')->showModal();
-                    
-                    if ($res==mrOk){
-                        return;
-                    } elseif ($res==mrAbort){
+					
+					if ($res == mrAbort)
+					{
                         global $projectFile;
-                        Kill_Task(basenameNoExt($projectFile).'.exe');
+						
+                        Kill_Task(basenameNoExt($projectFile) . '.exe');
                     }
                     
                     return;
@@ -147,15 +171,19 @@ class myEvents {
             //$PHPEditor->formStyle = fsNormal;
             $PHPEditor->toFront();
             
-            c('fmPHPEditor->btn_cancel')->enabled = true;
+            c('fmPHPEditor->btn_cancel')->enabled = false;
             c('fmPHPEditor')->event = $event;
-            
+			c('fmPHPEditor')->lastText = $php_memo->text;
+
             //myComplete::updateComponentList();
-            if ($PHPEditor->showModal() == mrOk){
+            if ($PHPEditor->showModal() == mrOk)
+			{
                 myComplete::saveCode();
-                $name = $myEvents->selObj instanceof TForm ? '--fmedit' : $myEvents->selObj->name;
-                eventEngine::setEvent($name, $event, c('fmPHPEditor->memo')->text);    
-                myHistory::go();
+                eventEngine::setEvent($myEvents->getSelectedObject(), $event, c('fmPHPEditor->memo')->text); 
+				
+                //myHistory::go();
+				
+				c('fmReplaceDialog')->visible = false;
             }
             
             //c('fmPHPEditor')->text = $last_text;
@@ -163,32 +191,38 @@ class myEvents {
             global $showComplete, $showHint;
             $showHint = $showComplete = false;
             //lockWindowUpdate(0);
-        } else {
-            
+			
+			
         }
     }
     
-    function deleteEvent(){
+    function deleteEvent()
+	{
         global $myEvents;
         $eventList = c('fmPropsAndEvents->eventList');
         
-        if ($eventList->itemIndex>-1){
-            
+        if ($eventList->itemIndex <> -1)
+		{
             global $fmEdit;
-            
-            //$events = TEvents::searchEvent($myEvents->selObj,$fmEdit);
             $event = $eventList->events[$eventList->itemIndex];
             
-            $name = $myEvents->selObj instanceof TForm ? '--fmedit' : $myEvents->selObj->name;
+            $name = $myEvents->getSelectedObject();
             eventEngine::delEvent($name, $event);
             
             //$events->clearEvent($event);
             $myEvents->genList();
         }
     }
+	
+	function getSelectedObject ()
+	{
+		global $_FORMS, $formSelected, $myEvents;
+		
+		return $name = (($myEvents->selObj instanceof TForm) or ($_FORMS[$formSelected] && !$myEvents->selObj->name)) ? '--fmedit' : $myEvents->selObj->name;
+	}
     
-    function changeEvent(){
-        
+    function changeEvent()
+	{
         global $doChangeEvent, $myEvents;
         $doChangeEvent = true;
         
@@ -203,104 +237,109 @@ class myEvents {
         $eventList = c('fmPropsAndEvents->eventList');
         $event  = $eventList->events[$eventList->itemIndex];
         
-        if ($eventList->events[0]){
-            foreach ($buttons as $btn){
-            
-            $event = $myEvents->getEvent($btn);
-            if (in_array(strtolower($event['EVENT']), $eventList->events))
-                $btn->visible = false;
+        if ($eventList->events[0])
+		{
+            foreach ((array) $buttons as $btn)
+			{
+				$event = $myEvents->getEvent($btn);
+				
+				if (in_array(strtolower($event['EVENT']), $eventList->events))
+					$btn->visible = false;
             }
         }
         
         $edt_Events->popup($x, $y);        
-        foreach ($buttons as $btn)
+        foreach ((array) $buttons as $btn)
             $btn->visible = true;
     }
     
-    function formKeyDown($self, $key, $shift){
-        
+    function formKeyDown($self, $key, $shift)
+	{
         if ($key == VK_ESCAPE){
             c('edt_EventTypes')->close();
         }
     }
     
-    function buttonClick($self){
-        
+    function buttonClick($self)
+	{
         global $_sc, $fmEdit, $myProperties, $doChangeEvent, $myEvents;
+		// pre(__LINE__);
+		
         $obj = _c($self);
         eventEngine::setForm();
-        $name = $myEvents->selObj instanceof TForm ? '--fmedit' : $myEvents->selObj->name;
+		// pre($myEvents->selObj);
+        $name = $myEvents->getSelectedObject();
         $eventL = $myEvents->getEvent($obj);
-        if ( $doChangeEvent ){
-            
+		
+        if ($doChangeEvent)
+		{
             $eventList = c('fmPropsAndEvents->eventList');
-            //$events = TEvents::searchEvent($myEvents->selObj,$fmEdit);
             $event  = $eventList->events[$eventList->itemIndex];
             
             eventEngine::changeEvent($name, $event, $eventL['EVENT']);
-            
-            //TEvents::changeEventToObj($myProperties->selObj, $fmEdit, $event, $obj->event['EVENT']);
         } else {
-            
             eventEngine::setEvent($name, $eventL['EVENT'], '');
-            //TEvents::addEventToObj($myProperties->selObj, $fmEdit, $obj->event);
-        }
-        
-        //_c($obj->owner)->close();
+		}
+		
         $myEvents->genList();
-        if ($GLOBALS['show_editor']){
+		
+        if ($GLOBALS['show_editor'])
+		{
             c('fmMain->eventList')->items->selected = t(strtolower($eventL['EVENT']));
             self::editorShow();
         }
+		
         $GLOBALS['show_editor'] = false;
     }
     
-    function createButton($eventType, $form){
-        
-        $btn = new TMenuItem( $form );
+    function createButton ($eventType, $form)
+	{
+        $btn = new TMenuItem ($form);
         $btn->caption = $eventType['CAPTION'];
 		
-		$pic = myImages::get24($eventType['ICON']);
-		if ( $pic )
-			$btn->loadPicture($pic);
+		// 0_0
+		// $pic = myImages::get24 ($eventType['ICON']);
+
+		$pic = myImages::get24 ($eventType['EVENT']);
+		if ($pic)
+			$btn->loadPicture ($pic);
 		
         //$btn->event   = $eventType;
-        $btn->onClick = 'myEvents::buttonClick';
+
+		$btn->onClick = 'myEvents::buttonClick';
+		
         $form->addItem($btn);
-        
-        $line = new TMenuItem( $form );
-        $line->caption = '-';
-        $form->addItem($line);
-        
+
         $this->buttons[] = $btn;
         $this->events[$btn->self] = $eventType;
         
         return $btn;
     }
     
-    function getEvent(TMenuItem $btn){
+    function getEvent(TMenuItem $btn)
+	{
         
         return $this->events[$btn->self];
     }
     
-    function clearForm(){
-        
+    function clearForm()
+	{
         if ($this->buttons)
-        foreach ($this->buttons as $btn){
-            $btn->visible = false;
-        }
+			foreach ((array) $this->buttons as $btn){
+				$btn->visible = false;
+			}
             
         unset($this->buttons);
         $this->buttons = array();
     }
     
-    function genList(){
-        
+    function genList()
+	{
         global $componentEvents, $fmEdit, $myEvents;
         $eventList = c('fmMain->eventList');
         $eventList->clear();
         
-        $name = $myEvents->selObj instanceof TForm ? '--fmedit' : $myEvents->selObj->name;
+        $name = $myEvents->getSelectedObject();
         $eventList->text = eventEngine::listEventsEx($name);
         
         eventEngine::setForm();
@@ -310,15 +349,16 @@ class myEvents {
         $eventList->events = $events;
         
         global $doChangeEvent;
-        if ( $doChangeEvent )
-            $eventList->itemIndex = $eventList->items->count-1;
+        if ($doChangeEvent)
+            $eventList->itemIndex = ($eventList->items->count-1);
     }
     
-    function _generate($object){
-        
+    function _generate($object)
+	{
         global $myEvents;
         
-        if ($myEvents->last_self == $object->self) return;
+        if ($myEvents->last_self == $object->self) 
+			return;
        
         $myEvents->clearForm();
         $this->selObj = $object;
@@ -327,44 +367,37 @@ class myEvents {
         global $componentEvents, $fmEdit;
         $edt_Events = c('edt_EventTypes->popupMenu');
 
-        if (!isset($myEvents->classes[$class])){
-            
+        if (!isset($myEvents->classes[$class]))
+		{
             if (isset($componentEvents[$class]))
-            foreach ($componentEvents[$class] as $event){
-                $myEvents->classes[$class][] = $this->createButton($event, $edt_Events);
-            }
+				foreach ((array) $componentEvents[$class] as $event)
+					$myEvents->classes[$class][] = $this->createButton($event, $edt_Events);
 
-            
-           /* c('fmPropsAndEvents->it_editEvent',1)->onClick = 'myEvents::phpEditorShow';
-            c('fmPropsAndEvents->it_delEvent',1)->onClick = 'myEvents::deleteEvent';
-            c('fmPropsAndEvents->it_changeEvent',1)->onClick = 'myEvents::changeEvent';
-            c('fmPropsAndEvents->it_addEvent',1)->onClick = 'myEvents::clickAddEvent';*/
         } else {
             
             $myEvents->buttons =& $myEvents->classes[$class];
             
-            foreach ($myEvents->buttons as $el){
+            foreach ((array) $myEvents->buttons as $el)
                 $el->show();
-                //$el->toFront();
-            }
+				
         }
-        
-        styleMenu::add($edt_Events);
-        
-        c('fmMain->tabEvents')->enabled = count($myEvents->classes[$class]) > 0;
-        c('fmMain->btn_addEvent')->enabled = count($myEvents->classes[$class]) > 0;
+		
+		styleMenu::add($edt_Events);
+		
+        c('fmMain->tabEvents')->enabled = sizeof($myEvents->classes[$class]) > 0;
+        c('fmMain->btn_addEvent')->enabled = sizeof($myEvents->classes[$class]) > 0;
         
         $myEvents->genList();
         
     }
     
-    function generate($obj){
-        
+    function generate($obj)
+	{
         setTimeout(25, 'global $myEvents; $myEvents->_generate(_c('.$obj->self.'))');
     }
     
-    function addEvent(){
-        
+    function addEvent()
+	{
         global $doChangeEvent, $myEvents;
         $doChangeEvent = false;
         
@@ -379,25 +412,26 @@ class myEvents {
         $eventList = c('fmPropsAndEvents->eventList');
         $event  = $eventList->events[$eventList->itemIndex];
         
-        if ($eventList->events[0]){
-        foreach ($buttons as $btn){
-            
-            $event = $myEvents->getEvent($btn);
-            if (in_array(strtolower($event['EVENT']), $eventList->events)){
-                $btn->visible = false;
-            }
-        }
+        if ($eventList->events[0])
+		{
+			foreach ((array) $buttons as $btn){
+				
+				$event = $myEvents->getEvent($btn);
+				
+				if (in_array(strtolower($event['EVENT']), $eventList->events)) {
+					$btn->visible = false;
+				}
+			}
         }
         
         $edt_Events->popup($x, $y);
-        //$edt_Events->showModal();
-        
-        foreach ($buttons as $btn)
-            $btn->visible = true;
+
+		foreach ((array) $buttons as $btn)
+			$btn->visible = true;
     }
     
-    function clickAddEvent($self, $show_editor = false){
-        
+    function clickAddEvent($self, $show_editor = false)
+	{
         $GLOBALS['show_editor'] = $show_editor;
         
         global $myEvents;

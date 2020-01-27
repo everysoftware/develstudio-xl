@@ -4,13 +4,12 @@ object fmEditorSettings: TfmEditorSettings
   BorderStyle = bsDialog
   BorderWidth = 9
   Caption = '{Editor settings}'
-  ClientHeight = 234
+  ClientHeight = 254
   ClientWidth = 463
-  Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'Tahoma'
+  Font.Name = 'Segoe UI'
   Font.Style = []
   OldCreateOrder = False
   Position = poScreenCenter
@@ -28,7 +27,7 @@ object fmEditorSettings: TfmEditorSettings
   end
   object Label1: TLabel
     Left = 8
-    Top = 188
+    Top = 199
     Width = 70
     Height = 13
     Caption = '{Background:}'
@@ -42,9 +41,16 @@ object fmEditorSettings: TfmEditorSettings
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -11
-    Font.Name = 'Tahoma'
+    Font.Name = 'Segoe UI'
     Font.Style = [fsBold]
     ParentFont = False
+  end
+  object Label5: TLabel
+    Left = 8
+    Top = 223
+    Width = 33
+    Height = 13
+    Caption = '{Font:}'
   end
   object BitBtn1: TBitBtn
     Left = 356
@@ -56,7 +62,7 @@ object fmEditorSettings: TfmEditorSettings
     Font.Charset = RUSSIAN_CHARSET
     Font.Color = clWindowText
     Font.Height = -11
-    Font.Name = 'Tahoma'
+    Font.Name = 'Segoe UI'
     Font.Style = [fsBold]
     ModalResult = 1
     ParentFont = False
@@ -156,7 +162,7 @@ object fmEditorSettings: TfmEditorSettings
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -11
-    Font.Name = 'Tahoma'
+    Font.Name = 'Segoe UI'
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 5
@@ -170,7 +176,7 @@ object fmEditorSettings: TfmEditorSettings
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -11
-    Font.Name = 'Tahoma'
+    Font.Name = 'Segoe UI'
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 6

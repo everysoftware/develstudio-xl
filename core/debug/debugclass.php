@@ -11,7 +11,7 @@ class DebugClass {
 	public $nameParam = '';
 	
 	public function __construct($name){
-		if ( is_numeric($name) )
+		if (is_numeric($name))
 			$this->nameParam = syncEx('gui_propGet', array($name, 'name'));
 		else
 			$this->nameParam = $name;

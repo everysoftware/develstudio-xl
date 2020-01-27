@@ -1,13 +1,15 @@
 <?
+
 /*
   
   SoulEngine Graphics Library
   
-  2009 ver 0.1
+  2019 ver 0.2
   
-  Dim-S Software (c) 2009
+  Dim-S Software (c) 2019
   
 */
+
 global $_c;
 
 $_c->setConstList(array('bsSolid', 'bsClear', 'bsHorizontal', 'bsVertical',
@@ -320,10 +322,10 @@ class TCanvas extends TControl{
 }
 
 /*
- $cv = new TControlCanvas(c('form1'));
-$cv->brush->color = clBlack;
-$cv->font->color  = clWhite;
-$cv->textOut(100,100, 'Hellow World');
+	$cv = new TControlCanvas(c('form1'));
+	$cv->brush->color = clBlack;
+	$cv->font->color  = clWhite;
+	$cv->textOut(100,100, 'Hellow World');
 */
 	
 $_c->fsBold      = 'fsBold';
@@ -331,34 +333,45 @@ $_c->fsItalic    = 'fsItalic';
 $_c->fsUnderline = 'fsUnderline';
 $_c->fsStrikeOut = 'fsStrikeOut';
 
-class TCanvasFont extends TFont {
-    
-    
-    function prop($prop){
-	
-	return rtii_get($this, $prop);
+class TCanvasFont extends TFont 
+{
+    function prop($prop)
+	{
+		return rtii_get($this, $prop);
     }
 	
-	function set_name($name){rtii_set($this,'name',$name);}
-	function set_size($size){rtii_set($this,'size',$size);}
-	function set_color($color){rtii_set($this,'color',$color);}
-	function set_charset($charset){rtii_set($this,'charset',$charset);}
-	function set_style($style){
-	    
-	    if (is_array($style)) $style = implode(',', $style);
-	    rtii_set($this,'style',$style);
+	function set_name($name){ rtii_set($this,'name',$name); }
+	function set_size($size){ rtii_set($this,'size',$size); }
+	function set_color($color){ rtii_set($this,'color',$color); }
+	function set_charset($charset){ rtii_set($this,'charset',$charset); }
+	function set_height($height){ rtii_set($this,'height',$height); }
+	function set_orientation($orientation){ rtii_set($this,'orientation',$orientation); }
+	function set_pitch($pitch){ rtii_set($this,'pitch',$pitch); }
+	
+	function set_style($style)
+	{
+	    if (is_array($style)) 
+			$style = implode(',', $style);
+		
+	    rtii_set($this, 'style', $style);
 	}
 	
 	function get_name(){ return $this->prop('name'); }
 	function get_color(){ return $this->prop('color'); }
 	function get_size(){ return $this->prop('size'); }
 	function get_charset(){ return $this->prop('charset'); }
-	function get_style(){
-	    
+	function get_height(){ return $this->prop('height'); }
+	function get_orientation(){ return $this->prop('orientation'); }
+	function get_pitch(){ return $this->prop('pitch'); }
+	
+	function get_style()
+	{
 	    $result = $this->prop('style');
-	    $result = explode(',',$result);
-	    foreach ($result as $x=>$e)
-		$result[$x] = trim($e);
+	    $result = explode(',', $result);
+		
+	    foreach ($result as $x => $e)
+			$result[$x] = trim($e);
+			
 	    return $result;
 	}
 }
@@ -521,9 +534,10 @@ class TIcon extends TObject{
             $this->self = ticon_create();
     }
     
-    function loadFromFile($filename){
+    function loadFromFile($filename)
+	{
 		$filename = getFileName($filename);
-        icon_loadfile($this->self,replaceSr($filename));
+        icon_loadfile($this->self, replaceSr($filename));
     }
     
     function saveToFile($filename){
@@ -566,100 +580,109 @@ class TIcon extends TObject{
     }
 }
 
-class TPicture extends TObject{
-    
+class TPicture extends TObject
+{
     public $class_name = __CLASS__;
     public $parent_object = nil;
     
-    function __construct($init=true){
+    function __construct($init = true)
+	{
         if ($init)
-            $this->self = tpicture_create();
+            $this->self = 0;
+		
     }
     
-    function loadAnyFile($filename){
-	$this->loadFromFile($filename);
+    function loadAnyFile($filename)
+	{
+		$this->loadFromFile($filename);
     }
     
-    function loadFromFile($filename){
-		//$filename = replaceSr($filename);
-	$this->clear();
-		//$this->getBitmap()->loadAnyFile($filename);
+    function loadFromFile($filename)
+	{
+		$this->clear();
         picture_loadfile($this->self, replaceSr(getFileName($filename)));
     }
     
-    function loadFromStream($stream){
-	picture_loadstream($this->self, $stream->self);
+    function loadFromStream($stream)
+	{
+		picture_loadstream($this->self, $stream->self);
     }
 	
-    function loadFromStr($data, $format = 'bmp'){
-            
+    function loadFromStr($data, $format = 'bmp')
+	{
         picture_loadstr($this->self, $data, $format);
     }
     
-    function saveToStream($stream){
-	
-	picture_loadstream($this->self, $stream->self);
+    function saveToStream($stream)
+	{
+		picture_loadstream($this->self, $stream->self);
     }
     
-    function loadFromUrl($url, $ext = false){
-	
+    function loadFromUrl($url, $ext = false)
+	{
 	// получаем данные файла
-	$text = file_get_contents($url);
-	// сохраняем их в файл
-	if (!$ext) $ext = fileExt($url);
-	
-	$file = replaceSl( winLocalPath(CSIDL_TEMPLATES) ) . '/' . md5($url) .'.'. $ext;
-	file_put_contents($file,$text);
-	
-	$this->loadAnyFile($file);
-	unlink($file);
+		$text = file_get_contents($url);
+		// сохраняем их в файл
+		if (!$ext) 
+			$ext = fileExt($url);
+		
+		$file = replaceSl(winLocalPath(CSIDL_TEMPLATES)) . '/' . md5($url) . '.' . $ext;
+		file_put_contents($file, $text);
+		
+		$this->loadAnyFile($file);
+		unlink($file);
     }
     
-    function saveToFile($filename){
-	$filename = replaceSr($filename);
+    function saveToFile($filename)
+	{
+		$filename = replaceSr($filename);
         picture_savefile($this->self,replaceSr($filename));
     }
     
-    function getBitmap(){
-	
+    function getBitmap()
+	{
 		$self = picture_bitmap($this->self);
 		$result = new TBitmap(false);
 		$result->self = $self;
+		
 		return $result;
     }
     
-    function assign($pic){
+    function assign($pic)
+	{
+		if ($pic instanceof TBitmap) 
+			picture_bitmap_assign($this->self, $pic->self);
+		else
+			picture_assign($this->self,$pic->self);
+    }
+    
+    function clear()
+	{
+		picture_clear($this->self);
+    }
+    
+    function isEmpty()
+	{
+		return !picture_empty($this->self);
+    }
+
+    public function copyToClipboard()
+	{
+		clipboard_assign($this->self);
+    }
+
+    public function pasteFromClipboard()
+	{
+	   picture_assign($this->self, clipboard_get());
+    }
 	
-	if ($pic instanceof TBitmap) 
-	    picture_bitmap_assign($this->self, $pic->self);
-	else
-	    picture_assign($this->self,$pic->self);
-    }
-    
-    function clear(){
-	picture_clear($this->self);
-    }
-    
-    function isEmpty(){
-	return !picture_empty($this->self);
-    }
-
-    public function copyToClipboard(){
-
-            clipboard_assign( $this->self );
-    }
-
-    public function pasteFromClipboard(){
-           picture_assign($this->self, clipboard_get());
-    }
 }
 
-
-
-
-function createImage($filename, $type = 'TBitmap'){
-        $result = new $type;
-        $result->loadAnyFile($filename);
+function createImage($filename, $type = 'TBitmap')
+{
+    $result = new $type;
+	$result->loadAnyFile($filename);
+	
     return $result;
 }
 

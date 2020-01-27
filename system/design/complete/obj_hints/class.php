@@ -11,12 +11,13 @@ class complete_obj_Hints {
         
         $arr['item']   = '';
         $arr['insert'] = '';
-            
         
         $method = '';
         $object = '';
-        
+
         $exText = trim(preg_replace('#^c\(\"([a-z0-9\_\>\-]*)\"\)->#i','',$lineText));
+        $exText = trim(preg_replace('#^c\(\'([a-z0-9\_\>\-]*)\'\)->#i','',$exText));
+		
         $object = substr($lineText,0, strlen($lineText)-strlen($exText)-2); // "->" -2
         $method = substr($exText, 0, strlen($method)-1); // убираем скобку в конце
         
@@ -28,7 +29,7 @@ class complete_obj_Hints {
         
         foreach ($methods as $func){
             
-            if ($func['PROP']==$method){
+            if ($func['PROP'] == $method){
                 
                 if ($func['INLINE']){
                     $arr['item'] = '->'.$func['INLINE'];

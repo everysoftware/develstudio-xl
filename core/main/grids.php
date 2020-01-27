@@ -3,10 +3,10 @@
 /*
   
   PHP SoulEngine
-  SoulStream (c) 2010
+  SoulStream (c) 2019
   
-  ver 1.0.3
-  21/12/2009
+  ver 1.0.4
+  23/01/2019
   
   Grid Library
   
@@ -267,6 +267,11 @@ class TStringGrid extends TControl {
             return $result;
         }
     }
+	
+	function colWidth ($index, $v = null)
+	{
+		return grid_colWidth($this->self, $index, $v);
+	}
     
     function mouseCoord($x, $y){
         

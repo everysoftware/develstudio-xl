@@ -1,5 +1,5 @@
 <?
-
+/* 
 $result = array();
 
 $result[] = array(
@@ -55,7 +55,7 @@ $result[] = array(
                   'CAPTION'=>t('Free'),
                   'PROP'=>'free()',
                   'INLINE'=>'free ( void )',
-                  );
+                  );*/
 
 
 return $result;

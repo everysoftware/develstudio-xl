@@ -1,9 +1,9 @@
 <?
 
-class ev_btn_Start {
-    
-    static function onClick(){
-        
+class ev_btn_Start 
+{
+    static function onClick()
+	{
         if (confirm(t('Are you shure to start?')))
         master_fastReplace::replace(c('c_useall')->checked,
                                     c('c_case')->checked,

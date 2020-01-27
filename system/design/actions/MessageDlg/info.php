@@ -10,8 +10,8 @@
 $n = array();
 
     
-    $n['PREG'] = '%messageDlg\((.*)\)[\;]?%i';
-    $n['COMMAND'] = 'messageDlg';
+    $n['PREG'] = '%MessageDlg\((.*)\)[\;]?%i';
+    $n['COMMAND'] = 'MessageDlg';
     $n['TEXT'] = 'Message Dialog';
     $n['DESCRIPTION'] = 'Show Message Dialog';
     $n['INLINE'] = 'Show %pr1% message as %pr2% type and %pr3% mode';

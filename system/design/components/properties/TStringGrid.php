@@ -9,11 +9,7 @@ $result[] = array(
                   'VALUES'=>array('alNone', 'alTop', 'alBottom', 'alLeft', 'alRight', 'alClient', 'alCustom'),
                    'ADD_GROUP'=>true
                   );
-$result[] = array(
-                  'CAPTION'=>t('font'),
-                  'TYPE'=>'font',
-                  'PROP'=>'font',
-                  );
+PropertiesList::add ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Border Style'),
                   'TYPE'=>'combo',

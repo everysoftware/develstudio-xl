@@ -11,7 +11,7 @@ object fmBuildProgram: TfmBuildProgram
   Font.Charset = RUSSIAN_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'Tahoma'
+  Font.Name = 'Segoe UI'
   Font.Style = []
   OldCreateOrder = False
   Position = poScreenCenter
@@ -23,11 +23,13 @@ object fmBuildProgram: TfmBuildProgram
     Width = 417
     Height = 433
     Caption = '{Build Master}'
+    Color = clBtnFace
+    ParentColor = False
     TabOrder = 0
     object Label1: TLabel
       Left = 24
       Top = 32
-      Width = 117
+      Width = 120
       Height = 13
       Caption = '{Path for your program}'
     end
@@ -37,6 +39,12 @@ object fmBuildProgram: TfmBuildProgram
       Width = 337
       Height = 21
       TabOrder = 0
+      Alignment = taLeftJustify
+      ColorOnEnter = clNone
+      FontColorOnEnter = clNone
+      TabOnEnter = False
+      MarginLeft = 0
+      MarginRight = 0
     end
     object btn_path: TBitBtn
       Left = 368
@@ -46,50 +54,43 @@ object fmBuildProgram: TfmBuildProgram
       Caption = '...'
       TabOrder = 1
     end
-    object c_attachphp: TCheckBox
-      Left = 24
-      Top = 80
-      Width = 369
-      Height = 17
-      Caption = '{Attach PHP Engine to EXE File}'
-      Enabled = False
-      TabOrder = 2
-    end
     object c_attachsoulengine: TCheckBox
       Left = 24
-      Top = 104
+      Top = 80
       Width = 369
       Height = 17
       Caption = '{Attach framework PHPSoul Engine to EXE File}'
       Checked = True
       State = cbChecked
-      TabOrder = 3
+      TabOrder = 2
     end
     object GroupBox2: TGroupBox
       Left = 24
-      Top = 160
+      Top = 128
       Width = 369
-      Height = 209
+      Height = 240
       Caption = '{Other}'
-      TabOrder = 4
+      Color = clBtnFace
+      ParentColor = False
+      TabOrder = 3
       object Label2: TLabel
         Left = 16
         Top = 24
-        Width = 75
+        Width = 73
         Height = 13
         Caption = '{UPX Exe pack}'
       end
       object Label3: TLabel
         Left = 16
         Top = 80
-        Width = 85
+        Width = 86
         Height = 13
         Caption = '{Company Name}'
       end
       object Label4: TLabel
         Left = 16
         Top = 120
-        Width = 45
+        Width = 44
         Height = 13
         Caption = '{Version}'
       end
@@ -1106,7 +1107,7 @@ object fmBuildProgram: TfmBuildProgram
       object Label5: TLabel
         Left = 291
         Top = 72
-        Width = 31
+        Width = 28
         Height = 13
         Caption = '{Icon}'
       end
@@ -1121,7 +1122,7 @@ object fmBuildProgram: TfmBuildProgram
       object c_upx: TComboBox
         Left = 16
         Top = 40
-        Width = 337
+        Width = 265
         Height = 21
         Style = csDropDownList
         ItemHeight = 13
@@ -1142,6 +1143,12 @@ object fmBuildProgram: TfmBuildProgram
         Height = 21
         TabOrder = 1
         Text = ' '
+        Alignment = taLeftJustify
+        ColorOnEnter = clNone
+        FontColorOnEnter = clNone
+        TabOnEnter = False
+        MarginLeft = 0
+        MarginRight = 0
       end
       object e_version: TEdit
         Left = 16
@@ -1150,9 +1157,15 @@ object fmBuildProgram: TfmBuildProgram
         Height = 21
         TabOrder = 2
         Text = ' '
+        Alignment = taLeftJustify
+        ColorOnEnter = clNone
+        FontColorOnEnter = clNone
+        TabOnEnter = False
+        MarginLeft = 0
+        MarginRight = 0
       end
       object btn_icon: TBitBtn
-        Left = 328
+        Left = 332
         Top = 72
         Width = 25
         Height = 17
@@ -1162,17 +1175,62 @@ object fmBuildProgram: TfmBuildProgram
       end
       object use_bcompiler: TCheckBox
         Left = 20
-        Top = 176
+        Top = 168
         Width = 333
         Height = 17
         Caption = '{Compile with BCompiler}'
         Font.Charset = RUSSIAN_CHARSET
         Font.Color = clWindowText
         Font.Height = -11
-        Font.Name = 'Tahoma'
+        Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 4
+      end
+      object use_obfuscate: TCheckBox
+        Left = 20
+        Top = 216
+        Width = 333
+        Height = 17
+        Caption = '{Obfuscate events}'
+        Font.Charset = RUSSIAN_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 5
+      end
+      object use_protector: TCheckBox
+        Left = 20
+        Top = 192
+        Width = 333
+        Height = 17
+        Caption = '{Protect the project with Felty}'
+        Font.Charset = RUSSIAN_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 6
+      end
+	  object use_joiner: TCheckBox
+        Left = 292
+        Top = 40
+        Width = 69
+        Height = 17
+        Hint = '{Join files with Enigma VB)'
+        Caption = '{Join}'
+        Font.Charset = RUSSIAN_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 7
       end
     end
     object BitBtn2: TBitBtn
@@ -1185,11 +1243,11 @@ object fmBuildProgram: TfmBuildProgram
       Font.Charset = RUSSIAN_CHARSET
       Font.Color = clWindowText
       Font.Height = -11
-      Font.Name = 'Tahoma'
+      Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ModalResult = 1
       ParentFont = False
-      TabOrder = 5
+      TabOrder = 4
     end
     object BitBtn3: TBitBtn
       Left = 208
@@ -1199,17 +1257,17 @@ object fmBuildProgram: TfmBuildProgram
       Cursor = crHandPoint
       Caption = '{cancel}'
       ModalResult = 2
-      TabOrder = 6
+      TabOrder = 5
     end
     object c_attachdata: TCheckBox
       Left = 24
-      Top = 136
-      Width = 369
+      Top = 104
+      Width = 185
       Height = 17
       Caption = '{Attach resource data files}'
       Checked = True
       State = cbChecked
-      TabOrder = 7
+      TabOrder = 6
     end
     object btn_savesettings: TBitBtn
       Left = 24
@@ -1218,6 +1276,14 @@ object fmBuildProgram: TfmBuildProgram
       Height = 33
       Cursor = crHandPoint
       Caption = '{Save settings}'
+      TabOrder = 7
+    end
+    object c_clearbuild: TCheckBox
+      Left = 220
+      Top = 104
+      Width = 185
+      Height = 17
+      Caption = '{Clear build}'
       TabOrder = 8
     end
   end

@@ -1,80 +1,96 @@
 <?
+
 /*
   
   SoulEngine Menu Library
   
-  2009 ver 1.0
+  2018 ver 1.1
   
   Dim-S Software (c) 2009
+  Every Software (c) 2018 (01.04)
   
 */
 
 
-class styleMenu {
+class styleMenu 
+{
 	
 	// add to style menu main or popup
-	static function add($menu){
+	static function add($menu)
+	{
 		stylemenu_command($menu->self, 'add', null);
 	}
 	
-	static function addItem($item){
+	static function addItem($item)
+	{
 		stylemenu_command($item->self, 'additem', null);
 	}
 	
-	static function param($name,$value = false){
+	static function param($name, $value = false)
+	{
+		
 		if ($value)
-			stylemenu_command(0, $name, $color);
+			stylemenu_command(0, $name, $value);
 		else
 			return stylemenu_command(0, $name, null);
 	}
 	
-	static function selectedColor($color = false){ return self::param('selectedcolor',$color); }
-	static function menuColor($color = false){ return self::param('menucolor',$color); }
-	static function gutterColor($color = false) { return self::param('guttercolor', $color); }
-	static function minHeight($v = false){ return self::param('minheight',$v); }
+	static function selectedColor($color = false){ return self::param('selectedcolor', $color); }
+	static function menuColor($color = false){ return self::param('menucolor', $color); }
+	static function gutterColor($color = false) { return self::param('guttercolor',  $color); }
+	static function minHeight($v = false){ return self::param('minheight', $v); }
 	static function minWidth($v = false) { return self::param('minwidth', $v); }
 }
 
 
-function menuDinamicSetText($menu, $text){
-	
+function menuDinamicSetText($menu, $text)
+{
 	$arr = explode($text);
 	
-	foreach ($arr as $el){
-		
+	foreach ($arr as $el)
+	{
 		$item = explode('|', $el);
 		$caption = $item[0];
+		
 		$x = new TMenuItem($menu);
 		$x->caption = $caption;
-		if ($item[1]){
+		
+		if ($item[1])
+		{
 			$x->loadPicture($item[1]);
 		}
-		if ($item[2]){
+		
+		if ($item[2])
+		{
 			$x->onClick = $item[2];
 		}
+		
 		$menu->addItem($x);
 	}
 }
 
-class TMainMenu extends TControl {
+class TMainMenu extends TControl 
+{
 	public $class_name = __CLASS__;	
 	
-	function set_images(TImageList $il){
+	function set_images(TImageList $il)
+	{
 		//rtii_set($this, 'Images', $il->self);
 	}
 	
-	function get_images(){
+	function get_images()
+	{
 		
 		//return _c(rtii_get($this, 'Images'));
 	}
 	
-	function get_items(){
-		
-		return _c( rtii_get($this, 'Items') );
+	function get_items()
+	{
+		return _c(rtii_get($this, 'Items'));
 	}
 	
-	function addItem(TMenuItem $item, $parent_item = false){
-		
+	function addItem(TMenuItem $item, $parent_item = false)
+	{
 		if ($parent_item)
 			$parent_item->addItem($item);
 		else
@@ -82,9 +98,11 @@ class TMainMenu extends TControl {
 	}
 }
 
-function menuItem($caption, $styled = false, $name = '', $onClick = '', $sc = false, $img = false){
+function menuItem ($caption, $styled = false, $name = '', $onClick = '', $sc = false, $img = false)
+{
 	
 	$result = new TMenuItem;
+	
 	if ($name)
 		$result->name = $name;
 	
@@ -92,15 +110,17 @@ function menuItem($caption, $styled = false, $name = '', $onClick = '', $sc = fa
 		$result->onClick = $onClick;
 	
 	$result->caption = $caption;
+	
 	if ($sc)
 		$result->shortCut = $sc;
-	if ($img){
-		
-		if (file_exists( replaceSl($img) ))
-			$result->picture->loadFromFile( replaceSr($img) );
+	
+	if ($img)
+	{
+		if (is_file (replaceSl($img)))
+			$result->picture->loadFromFile(replaceSr($img));
 		else
-			if (file_exists( replaceSl(DOC_ROOT.'/'.$img) ))	
-			$result->picture->loadFromFile( replaceSr(DOC_ROOT.'/'.$img) );
+			if (is_file (replaceSl(DOC_ROOT.'/'.$img)))	
+				$result->picture->loadFromFile(replaceSr(DOC_ROOT.'/'.$img));
 	}
 		
 	if ($styled)
@@ -109,73 +129,105 @@ function menuItem($caption, $styled = false, $name = '', $onClick = '', $sc = fa
 	return $result;
 }
 
-class TMenuItem extends TControl {
+global $_c;
+
+$_c->mbNone = 0;
+$_c->mbBarBreak = 2;
+$_c->mbBreak = 1;
+
+class TMenuItem extends TControl 
+{
 	public $class_name = __CLASS__;
 	public $picture;
 	
-	public function __construct($onwer=nil, $init=true, $self=nil){
-		parent::__construct($onwer,$init,$self);
+	public function __construct($owner = nil, $init = true, $self = nil)
+	{
+		parent::__construct($owner, $init, $self);
+		
 		$this->picture = new TBitmap(false);
-		$this->picture->self = __rtii_link($this->self,'Bitmap');
+		$this->picture->self = __rtii_link($this->self, 'Bitmap');
 		
 		$this->picture->parent_object = $this->self;
 	}
 	
-	public function loadPicture($file){
+	public function loadPicture($file)
+	{
 		
 		$this->picture->loadAnyFile($file);
 	}
 	
 	
-	function set_visible($v){
+	function set_visible($v)
+	{
 		$this->set_prop('visible', (bool)$v);
 	}
 	
-	function get_visible(){
+	function get_visible()
+	{
 		
 		return $this->get_prop('visible');
 	}
 	
-	function set_enabled($v){
+	function set_enabled($v)
+	{
 		$this->set_prop('enabled', (bool)$v);
 	}
 	
-	function get_enabled(){
+	function get_enabled()
+	{
 		
 		return $this->get_prop('enabled');
 	}
 	
-	public function set_shortCut($sc){
+	function set_break ($v)
+	{
+		$this->set_prop('break', $v);
+	}
+	
+	function get_break ()
+	{
+		return $this->get_prop('break');
+	}
+	
+	public function set_shortCut($sc)
+	{
 		
 		if (!is_numeric($sc))
 			$sc = text_to_shortcut(strtoupper($sc));
+		
 		$this->set_prop('shortCut',$sc);
 	}
 	
-	public function get_shortCut(){
+	public function get_shortCut()
+	{
 		
 		$result = $this->get_prop('shortCut');
 		return shortCut_to_text($result);
 	}
 	
-	public function addItem(TMenuItem $item){
+	public function addItem(TMenuItem $item)
+	{
 		
 		popup_additemex($this->self, $item->self);
 	}
 	
-	public function clear(){
+	public function clear()
+	{
 		menuitem_clear($this->self);
 	}
 	
-	public function delete($index){
+	public function delete($index)
+	{
 		menuitem_delete($this->self, $index);
 	}
 	
-	public function insert($index, TMenuItem $item){
+	public function insert($index, TMenuItem $item)
+	{
 		menu_insert($this->self, (int)$index, $item->self);
 	}
 	
-	public function insertAfter(TMenuItem $after, TMenuItem $item){
+	public function insertAfter(TMenuItem $after, TMenuItem $item)
+	{
 		
 		$index = $this->indexOf($after);
 		
@@ -184,7 +236,8 @@ class TMenuItem extends TControl {
 		}
 	}
 	
-	public function insertBefore(TMenuItem $after, TMenuItem $item){
+	public function insertBefore(TMenuItem $after, TMenuItem $item)
+	{
 		
 		$index = $this->indexOf($after);
 		
@@ -192,43 +245,51 @@ class TMenuItem extends TControl {
 			$this->insert($index, $item);
 	}
 	
-	public function find($caption){
-		return _c( menu_find($this->self, (string)$caption) );
+	public function find($caption)
+	{
+		return _c(menu_find($this->self, (string)$caption));
 	}
 	
-	public function get_index(){
+	public function get_index()
+	{
 		return menu_index($this->self);
 	}
 	
-	public function indexOf(TMenuItem $item){
+	public function indexOf(TMenuItem $item)
+	{
 		
 		return menu_indexOf($this->self, $item->self);
 	}
 	
-	public function get_parent(){
+	public function get_parent()
+	{
 		
 		return _c(menu_parent($this->self));
 	}
 }
 
-class TMenu extends TControl {
+class TMenu extends TControl 
+{
 	public $class_name = __CLASS__;
 	
-	function set_images(TImageList $images){
+	function set_images(TImageList $images)
+	{
 		imagelist_set_images($this->self, $images->self);
 	}
 }
 
-class TPopupMenu extends TControl {
+class TPopupMenu extends TControl 
+{
 	public $class_name = __CLASS__;
 	
-
-	function popup($x,$y){
+	function popup($x, $y)
+	{
 		
 		popup_popup($this->self, (int)$x, (int)$y);
 	}
 	
-	function addItem(TMenuItem $item, $parent_item = false){
+	function addItem(TMenuItem $item, $parent_item = false)
+	{
 		
 		if ($parent_item)
 			$parent_item->addItem($item);
@@ -236,23 +297,28 @@ class TPopupMenu extends TControl {
 			popup_additem($this->self, $item->self);
 	}
 	
-	function set_images(TImageList $images){
+	function set_images(TImageList $images)
+	{
 		imagelist_set_images($this->self, $images->self);
 	}
 	
-	function get_items(){
+	function get_items()
+	{
 		$result = array();
-		for ($i=0;$i<popup_item_count($this->self)-1;$i++){
-			$result[] = _c(popup_item_id($i));
+		
+		for ($i = 0, $c = (popup_item_count($this->self)-1); $i < $c; $i++)
+		{
+			$result[] = _c(popup_item_id($this->self, $i)); // f. b.
 		}
 		
 		return $result;
 	}
 	
-	function isShow(){
-		
+	function isShow()
+	{
 		return popup_isshow($this->self);
 	}
+	
 }
 
 ?>

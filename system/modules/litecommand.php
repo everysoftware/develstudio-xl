@@ -49,7 +49,10 @@ function run($command, $wait = false){
     
     if ( sync(__FUNCTION__, func_get_args()) ) return;    
     
-    $command = getFileName($command);
+	// fix bug
+	if (substr($command, 0, 8) != 'https://')
+		$command = getFileName($command);
+	
     $command = replaceSr($command);
     
     if ($wait)
@@ -67,12 +70,12 @@ function runWith($file, $program){
     
     $program = replaceSr($program);
     $file = replaceSr($file);
-    shell_execute(0, 'open', $file, $program, '', SW_SHOW);
+    shell_execute(0, 'open', $program, $file, '', SW_SHOW);
 }
 
 
 
-$_c->setConstList(array('LD_NONE','LD_XY','LD_XYWH'), 0);
+$_c->setConstList(array('LD_NONE', 'LD_XY', 'LD_XYWH'), 0);
 
 function loadForm($name, $mode = LD_XY){
     

@@ -4,13 +4,15 @@
 class myHistory {
     
     
-    static function add($objects, $prop){
-        
-        if (!count($objects)) return;
+    static function add($objects, $prop)
+	{
+        if (!sizeof($objects)) 
+			return;
         
         global $HISTORY_ARRAY, $_FORMS, $formSelected, $__toRedo, $__toUndo;
         
-        if ($__toRedo){
+        if ($__toRedo)
+		{
             unset($HISTORY_ARRAY[$_FORMS[$formSelected]]);
             $HISTORY_ARRAY[$_FORMS[$formSelected]] = array();
             $GLOBALS['historyIndex'] = 0;
@@ -19,12 +21,12 @@ class myHistory {
         }
         
         $arr = array();
-        foreach ($objects as $el){
-            
+        foreach ($objects as $el)
+		{
             $el = toObject($el);
-            
-            
-            if (is_array($prop)){
+
+            if (is_array($prop))
+			{
                 foreach ($prop as $x)
                     $value[] = $el->$x;
             } else
@@ -42,17 +44,20 @@ class myHistory {
         $GLOBALS['historyIndex']++;
     }
     
-    static function addXY($objects){
+    static function addXY($objects)
+	{
         
         self::add($objects, array('x','y'));
     }
     
-    static function addWH($objects){
+    static function addWH($objects)
+	{
         
         self::add($objects, array('w','h','x','y'));
     }
     
-    static function open($arr){
+    static function open($arr)
+	{
         
         /*if ( c('fmMain->tmpEdit')->visible )
             c('fmMain->tmpEdit')->setFocus();*/
@@ -75,54 +80,59 @@ class myHistory {
     }
     
     
-    static function dir(){
-        
+    static function dir()
+	{
         $dir = replaceSl( win_tempdir() . '\\DS\\History\\' . md5($projectFile) . '\\' );
         return $dir;
     }
     
-    static function init(){
+    static function init()
+	{
         
         global $projectFile;
         
         $GLOBALS['HISTORY_ARRAY'] = array();
+		$GLOBALS['EVENTS_HISTORY'] = array();
             
         myVars::set(0, 'historyIndex');
     }
     
-    static function load($index){
-        
+    static function load($index)
+	{
         global $HISTORY_ARRAY,  $_FORMS, $formSelected;
       
         self::open($HISTORY_ARRAY[$_FORMS[$formSelected]][$index]);
     }
     
-    static function go(){
-        
+    static function go()
+	{
         return false;
         global $historyIndex;
+		
         self::save($historyIndex);
         $historyIndex++;
     }
-    
-    static function undo(){
-        
+
+    static function undo()
+	{
         $index = myVars::get('historyIndex');
-        if ($index == 0) return false;
+        if ($index == 0) 
+			return false;
         
-        myVars::set(true,'__toRedo');
+        myVars::set(true, '__toRedo');
         self::load($index-1);
         myVars::set($index-1, 'historyIndex');
     }
     
-    static function redo(){
-        
+    static function redo()
+	{
         global $HISTORY_ARRAY,  $_FORMS, $formSelected;
         
         $index = myVars::get('historyIndex');
-        if ($index == count($HISTORY_ARRAY[$_FORMS[$formSelected]]) - 1) return false;
+        if ($index == sizeof($HISTORY_ARRAY[$_FORMS[$formSelected]]) - 1) 
+			return false;
         
-        myVars::set(true,'__toRedo');
+        myVars::set(true, '__toRedo');
         self::load($index+1);
         myVars::set($index+1, 'historyIndex');
     }

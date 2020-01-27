@@ -56,7 +56,7 @@ function sync($function_name){
 
 function syncEx($function_name, $args){
     
-    if ( $GLOBALS['THREAD_SELF'] ){
+    if ( isset($GLOBALS['THREAD_SELF']) ){
        
         $args['___callback'] = $function_name;
         gui_threadSync($GLOBALS['THREAD_SELF'], 'TThread::__syncFull', igbinary_serialize($args));
@@ -267,8 +267,8 @@ class TThread {
     // call when run thread
     static function __init(){
         errors_init();
-        if ( class_exists('DS_Loader') )
-              DS_Loader::InitLoader(true);
+        if ( class_exists('SELoader') )
+              SELoader::InitLoader(true);
     }
 }
 

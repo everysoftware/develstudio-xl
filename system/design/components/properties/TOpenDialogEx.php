@@ -43,5 +43,10 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'multiSelect',
                   );
-
+$result[] = array(
+                  'CAPTION'=>t('Options'),
+                  'TYPE'=>'list',
+                  'PROP'=>'options',
+				  'VALUES'=>array('ofReadOnly', 'ofOverwritePrompt', 'ofHideReadOnly', 'ofNoChangeDir', 'ofShowHelp', 'ofNoValidate', 'ofAllowMultiSelect', 'ofExtensionDifferent', 'ofFileMustExist', 'ofPathMustExist', 'ofCreatePrompt', 'ofShareAware', 'ofNoReadOnlyReturn', 'ofNoTestFileCreate', 'ofNoNetworkButton', 'ofNoLongNames', 'ofOldStyleDialog', 'ofNoDereferenceLinks', 'ofEnableIncludeNotify', 'ofEnableSizing', 'ofDontAddToRecent', 'ofForceShowHidden'),
+                  );
 return $result;

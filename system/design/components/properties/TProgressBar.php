@@ -2,14 +2,23 @@
 
 $result = array();
 
-$result[] = array(
-                  'CAPTION'=>t('Align'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'align',
-                  'VALUES'=>array('alNone', 'alTop', 'alBottom', 'alLeft', 'alRight', 'alClient', 'alCustom'),
-                   'ADD_GROUP'=>true
-                  );
+PropertiesList::add('DefaultVisual', &$result);
 
+$result[] = array(
+                  'CAPTION'=>t('Skinization'),
+                  'TYPE'=>'check',
+                  'PROP'=>'skinization',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Color'),
+                  'TYPE'=>'color',
+                  'PROP'=>'color',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Background Color'),
+                  'TYPE'=>'color',
+                  'PROP'=>'backgroundColor',
+                  );
 $result[] = array(
                   'CAPTION'=>t('Minimum'),
                   'TYPE'=>'number',
@@ -31,7 +40,7 @@ $result[] = array(
 $result[] = array(
                   'CAPTION'=>t('Orientation'),
                   'TYPE'=>'combo',
-                  'PROP'=>'Orientation',
+				  'PROP'=>'type',
                   'VALUES'=>array('pbHorizontal', 'pbVertical'),
                   );
 
@@ -53,39 +62,4 @@ $result[] = array(
                   'PROP'=>'hint',
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('Cursor'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'cursor',
-                  'VALUES'=>$GLOBALS['cursors_meta'],
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Sizes and position'),
-                  'TYPE'=>'sizes',
-                  'PROP'=>'',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Enabled'),
-                  'TYPE'=>'check',
-                  'PROP'=>'aenabled',
-                  'REAL_PROP'=>'enabled',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('visible'),
-                  'TYPE'=>'check',
-                  'PROP'=>'avisible',
-                  'REAL_PROP'=>'visible',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array('CAPTION'=>t('p_Left'), 'PROP'=>'x','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('p_Top'), 'PROP'=>'y','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('Width'), 'PROP'=>'w','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('Height'), 'PROP'=>'h','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
 return $result;

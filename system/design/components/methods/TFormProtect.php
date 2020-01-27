@@ -2,7 +2,6 @@
 
 $result = array();
 
-
 $result[] = array(
                   'CAPTION'=>t('showAuth'),
                   'PROP'=>'showAuth()',

@@ -2,7 +2,12 @@
 
 $result = array();
 
-
+// TFont Methods
+$result[] = array(
+                  'CAPTION'=>t('Font Assign'),
+                  'PROP'=>'font->assign',
+                  'INLINE'=>'font->assign ( TFont font )',
+                  );
 $result[] = array(
                   'CAPTION'=>t('clear'),
                   'PROP'=>'clear()',
@@ -16,8 +21,8 @@ $result[] = array(
                   );
 $result[] = array(
                   'CAPTION'=>t('getString'),
-                  'PROP'=>'getString',
-                  'INLINE'=>'setString ( [boolean head = true] )',
+                  'PROP'=>'getString()',
+                  'INLINE'=>'getString ( [boolean head = true] )',
                   );
 $result[] = array(
                   'CAPTION'=>t('loadFile'),
@@ -64,7 +69,11 @@ $result[] = array(
                   'PROP'=>'mouseToCell',
                   'INLINE'=>'array mouseToCell ( int x, int y )',
                   );
-
+$result[] = array(
+                  'CAPTION'=>t('colWidth'),
+                  'PROP'=>'colWidth',
+                  'INLINE'=>'int colWidth ( int index [, int w] )',
+                  );
 
 $result[] = array(
                   'CAPTION'=>t('setFocus'),

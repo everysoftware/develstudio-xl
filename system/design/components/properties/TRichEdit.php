@@ -2,13 +2,8 @@
 
 $result = array();
 
-$result[] = array(
-                  'CAPTION'=>t('Align'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'align',
-                  'VALUES'=>array('alNone', 'alTop', 'alBottom', 'alLeft', 'alRight', 'alClient', 'alCustom'),
-                   'ADD_GROUP'=>true
-                  );
+PropertiesList::add('DefaultVisual', &$result);
+
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
@@ -20,18 +15,7 @@ $result[] = array(
                   'PROP'=>'RTFText',
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('font'),
-                  'TYPE'=>'font',
-                  'PROP'=>'font',
-                  'CLASS'=>'TFont',
-                  );
-
-$result[] = array('CAPTION'=>t('Font color'), 'PROP'=>'font->color');
-$result[] = array('CAPTION'=>t('Font size'), 'PROP'=>'font->size');
-$result[] = array('CAPTION'=>t('Font style'), 'PROP'=>'font->style');
-
-
+PropertiesList::add ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Color'),
                   'TYPE'=>'color',
@@ -77,22 +61,32 @@ $result[] = array(
                   'PROP'=>'borderStyle',
                   'VALUES'=>array('bsNone', 'bsSingle'),
                   );
-$result[] = array(
-                  'CAPTION'=>t('Border Width'),
-                  'TYPE'=>'number',
-                  'PROP'=>'borderWidth',
-                  );
-
+PropertiesList::add ('Bevel', &$result);
 $result[] = array(
                   'CAPTION'=>t('Max Length'),
                   'TYPE'=>'number',
                   'PROP'=>'maxLength',
                   );
+$result[] = array(
+                  'CAPTION'=>t('Hide Selection'),
+                  'TYPE'=>'check',
+                  'PROP'=>'hideSelection',
+                  );
 
+$result[] = array(
+                  'CAPTION'=>t('Hide Scrollbars'),
+                  'TYPE'=>'check',
+                  'PROP'=>'hideScrollBars',
+                  );
 $result[] = array(
                   'CAPTION'=>t('Hint'),
                   'TYPE'=>'text',
                   'PROP'=>'hint',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Show Hint'),
+                  'TYPE'=>'check',
+                  'PROP'=>'showHint',
                   );
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
@@ -117,42 +111,5 @@ $result[] = array('CAPTION'=>t('bold'), 'PROP'=>'bold');
 $result[] = array('CAPTION'=>t('italic'), 'PROP'=>'italic');
 $result[] = array('CAPTION'=>t('strikeOut'), 'PROP'=>'strikeOut');
 $result[] = array('CAPTION'=>t('underline'), 'PROP'=>'underline');
-
-$result[] = array(
-                  'CAPTION'=>t('Cursor'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'cursor',
-                  'VALUES'=>$GLOBALS['cursors_meta'],
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Sizes and position'),
-                  'TYPE'=>'sizes',
-                  'PROP'=>'',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Enabled'),
-                  'TYPE'=>'check',
-                  'PROP'=>'aenabled',
-                  'REAL_PROP'=>'enabled',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('visible'),
-                  'TYPE'=>'check',
-                  'PROP'=>'avisible',
-                  'REAL_PROP'=>'visible',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array('CAPTION'=>t('p_Left'), 'PROP'=>'x','TYPE'=>'number','ADD_GROUP'=>true);
-$result[] = array('CAPTION'=>t('p_Top'), 'PROP'=>'y','TYPE'=>'number','ADD_GROUP'=>true);
-$result[] = array('CAPTION'=>t('Width'), 'PROP'=>'w','TYPE'=>'number','ADD_GROUP'=>true);
-$result[] = array('CAPTION'=>t('Height'), 'PROP'=>'h','TYPE'=>'number','ADD_GROUP'=>true);
-
 
 return $result;

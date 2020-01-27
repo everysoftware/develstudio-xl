@@ -10,7 +10,8 @@ class complete_Static_Props {
     }*/
     
         
-    function _getList($class, $add='->'){
+    function _getList ($class, $add = '->')
+	{
         
         $arr['insert'] = array();
         $arr['item']   = array();
@@ -81,31 +82,34 @@ class complete_Static_Props {
             if (strtolower($class['NAME'])==$x_class){
                  
                 $props = $class['info']['properties'];
-                foreach($props as $prop){
-                    
-                    if ($prop['type'] == 'static'){
-                        
-                        $inline = $prop['name'];
-                        if ($prop['name'][0]=='$')
-                            $inline = '[b][$g]'.$inline.'[/b]';
-                        else
-                            $inline = '[$r]'.$inline.'';
-                            
-                        $result[] = array('PROP'=>$prop['name'],'INLINE'=>myComplete::fromBB($inline));
-                    }
-                    
-                } 
+				if(!empty($props))
+					foreach($props as $prop){
+						
+						if ($prop['type'] == 'static'){
+							
+							$inline = $prop['name'];
+							if ($prop['name'][0]=='$')
+								$inline = '[b][$g]'.$inline.'[/b]';
+							else
+								$inline = '[$r]'.$inline.'';
+								
+							$result[] = array('PROP'=>$prop['name'],'INLINE'=>myComplete::fromBB($inline));
+						}
+						
+					} 
                  
                 $methods = $class['info']['methods'];
-                foreach($methods as $method){
-                    
-                    
-                    if (in_array($method['type'],array('','static'))){
-                        
-                        $inline = $method['name'].' ( '. complete_Funcs::getInline($method['params'],$method['defaults']) .' )';
-                        $result[] = array('PROP'=>$method['name'],'INLINE'=>$inline,'ONE'=>count($method['params'])===0);
-                    }
-                }
+				
+				if(!empty($methods))
+					foreach($methods as $method){
+						
+						
+						if (in_array($method['type'], array('', 'static'/*, 'public'*/))){
+							
+							$inline = $method['name'].' ( '. complete_Funcs::getInline($method['params'],$method['defaults']) .' )';
+							$result[] = array('PROP'=>$method['name'],'INLINE'=>$inline,'ONE'=>count($method['params'])===0);
+						}
+					}
                 
                 break;
             }
@@ -115,11 +119,11 @@ class complete_Static_Props {
     }
     
     // возвращаем список для инлайна
-    function getList($lineText){
-        
+    function getList ($lineText)
+	{        
         preg_match_all('%([a-z0-9\_\-]+)::%i', $lineText, $arr);
         $class = trim($arr[1][0]);
            
-        return self::_getList($class,$class.'::');
+        return self::_getList($class, $class . '::');
     }
 }

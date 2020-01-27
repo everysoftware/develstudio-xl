@@ -1,28 +1,3 @@
-*.dcu
-*.identcache
-*.phb
-*.dproj
-__history/
-*.ppu
-*.~dpr
-*.~dsk
-*.dof
-/ext/php_osinfo/php_osinfo.dll
-*.dsk
-*.or
-/ext/php_winres/php_winres.dll
-/ext/php_squall/php_squall.dll
-/output
-/backup
-/build
-/php5ts.dll
-*.exe
-
 # Local macOS and IDE files
 .DS_Store
 .idea/
-
-# Preserve the original DevelStudio distribution
-!*.exe
-!/php5ts.dll
-!*.phb

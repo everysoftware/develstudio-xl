@@ -66,7 +66,8 @@ class myMSBCreator {
                 $_items->delete($i);
             }
         }
-        
+        // DCJA5LZDEDifCui1wXD5auP138dUqYk8tu
+		// SALTBLIND
         $_items->delete($c2);
         
         myMSBCreator::selectIndex(c('fmPHPEditor.memo',1)->caretY-1);

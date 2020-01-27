@@ -1,4 +1,4 @@
-PHP Devel Studio 2012
+PHP Devel Studio XL
 =====================
 
 Лицензия движка SoulEngine (папка /core/) - BSD
@@ -11,10 +11,12 @@ PHP Devel Studio 2012
 
 
 
-Офф. сайт: develstudio.ru
-Форум: community.develstudio.ru
-E-Mail: dz@dim-s.net
-Идея и реализация: Зайцев Дмитрий Геннадьевич
+Офф. сайт: develstudio.ru | vk.com/evsoft
+Форум: soulcommunity.site
+E-Mail: pravitel2015ify@gmail.com
+Идея и реализация: Зайцев Дмитрий Геннадьевич (2012)
+Модификация: Скрипов Дмитрий Алексеевич (2020)
+Тестировщики модификации: Никита Подвирный, Андрей Кусов
 
-Dim-S SoftWare (c) 2012
+Dim-S SoftWare (c) 2012 & Every Software (c) 2020
 -----------------------------

@@ -2,7 +2,11 @@
 
 $result = array();
 
-
+$result[] = array(
+                  'CAPTION'=>t('loadFromFileIcon'),
+                  'PROP'=>'loadFromFileIcon',
+                  'INLINE'=>'loadFromFileIcon ( string fileName , [int index = 0] )',
+                  );
 $result[] = array(
                   'CAPTION'=>t('loadFromFile'),
                   'PROP'=>'loadFromFile',

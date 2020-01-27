@@ -1,107 +1,107 @@
 <div align="center">
-  <img src="logo.png" alt="DevelStudio - Dim-S SoftWare" width="480">
-
-  <h1>DevelStudio 3.0 Beta 2</h1>
-
-  <p>Визуальная среда разработки приложений для Windows на PHP</p>
-  <p><strong>Оригинальный дистрибутив · 28 июля 2012 года · Dim-S SoftWare</strong></p>
-
-  <p>
-    <a href="#о-продукте">О продукте</a> ·
-    <a href="#быстрый-старт">Быстрый старт</a> ·
-    <a href="#история-и-память">История</a> ·
-    <a href="#лицензии-и-авторство">Лицензии</a>
-  </p>
+  <img src="docs/screenshots/splash.png" alt="DevelStudio XL splash screen" width="640">
+  <h1>DevelStudio XL — Beta 3.1</h1>
+  <p>A visual PHP development environment for Windows, powered by SoulEngine.</p>
+  <p><a href="https://github.com/everysoftware/develstudio-xl/releases/tag/v3.3.3.1">Download Beta 3.1</a> · <a href="history.txt">Version history</a></p>
 </div>
 
-## О продукте
+DevelStudio XL lets you build desktop applications with a visual form designer, reusable components, and PHP event handlers. This repository preserves the XL distribution, including the IDE scripts, runtime libraries, and example projects.
 
-DevelStudio (PHP Devel Studio) позволяет создавать настольные приложения с графическим интерфейсом на PHP. Среда объединяет визуальный конструктор форм, компоненты интерфейса, редактор PHP-кода и инструменты сборки приложений. В основе работы с окнами и компонентами лежит движок SoulEngine.
+**Original version release:** January 27, 2020.
 
-В репозитории сохранён оригинальный дистрибутив **DevelStudio 3.0 Beta 2**, последней официальной версии от разработчиков. Это архив продукта с его библиотеками, примерами и файлами среды.
+**Internal version:** `3.3.3.1`.
 
-### Возможности
+![Visual form designer, component palette, and object inspector](docs/screenshots/form-designer.png)
 
-- Визуальное создание окон, настройка свойств компонентов и обработка событий на PHP.
-- Работа с файлами, каталогами, INI-настройками, диалогами и буфером обмена.
-- Рисование, оформление интерфейса, анимация и работа с потоками.
-- Встроенный браузер на Chromium и мультимедийные библиотеки.
-- Расширения PHP для баз данных, сетевых запросов, архивов и других задач.
-- Готовые примеры проектов для изучения среды и её компонентов.
+## Features
 
-### Что появилось в Beta 2
+- Visual form design with component properties, events, and an object inspector.
+- PHP code editor with syntax highlighting, completion, search, and an actions panel.
+- Project scripts and an add-on package manager.
+- UI, file, system, networking, and multimedia components.
+- Application build tools, including an option to combine output into a single executable.
+- Bundled demo projects and reusable PHP scripts.
 
-Согласно оригинальному [журналу изменений](history.txt):
+### Changes in Beta 3.1
 
-- Компонент «Переносчик Файлов» для переноса файлов из проводника в приложение и пример его использования.
-- Функции буфера обмена для копирования файлов и изображений, а также пример работы с ними.
-- Исправление события «консольное сообщение» у Chromium.
+According to the bundled [changelog](history.txt), this version fixes the code editor actions panel regression introduced in Beta 3, restores the previous text property editor design, and includes minor fixes.
 
-## Быстрый старт
+## Getting started
 
-1. Скачайте репозиторий через **Code > Download ZIP** и распакуйте архив либо клонируйте его:
+1. Download **DevelStudio XL Beta 3.1.zip** from the [Beta 3.1 release](https://github.com/everysoftware/develstudio-xl/releases/tag/v3.3.3.1).
+2. Extract the complete archive to a folder on Windows.
+3. Launch `DevelStudio XL.exe` from that folder.
+4. Open a `.dvs` example from `demos/`, or create a project, add components, and write PHP event handlers.
+5. Run your project from the IDE and use its build tools to produce an application.
 
-   ```sh
-   git clone https://github.com/everysoftware/develstudio.git
-   ```
+Keep the bundled DLLs and the `core/`, `system/`, and `ext/` directories alongside the executable. The distribution includes its PHP runtime; a separate PHP installation is not needed for this workflow. Compatibility with current Windows versions has not been verified. This is a Windows application; native macOS and Linux execution is not provided.
 
-2. В Windows запустите [DevelStudio.exe](DevelStudio.exe) из папки дистрибутива.
-3. Откройте один из проектов `.dvs` в папке [demos](demos), чтобы познакомиться с конструктором и кодом событий.
+To inspect the distribution and IDE scripts locally:
 
-Сохраняйте структуру папок: исполняемые файлы используют поставляемые рядом библиотеки и каталоги `core`, `system` и `ext`. Дистрибутив содержит 32-разрядные исполняемые файлы Windows; совместимость с современными версиями ОС отдельно не проверялась.
+```sh
+git clone https://github.com/everysoftware/develstudio-xl.git
+cd develstudio-xl
+```
 
-### Примеры в комплекте
+This repository includes prebuilt Windows binaries and historical PHP scripts. It does not provide a verified, complete build procedure for rebuilding all native binaries from source.
 
-В [demos](demos) находятся проекты, посвящённые буферу обмена, переносу файлов, диалогам, рисованию, встроенному браузеру, группировке объектов, оформлению списков, мультиязычности и другим возможностям студии.
+## Screenshots
 
-## Содержимое репозитория
+### PHP code editor
 
-| Путь | Назначение |
+![PHP event handler editor and actions panel](docs/screenshots/php-editor.png)
+
+### Scripts and packages
+
+| Project scripts | Add-on packages |
 | --- | --- |
-| `DevelStudio.exe` | Запуск среды разработки |
-| `soulEngine.exe`, `phpUtils.exe`, `php5ts.dll` | Движок и вспомогательные компоненты дистрибутива |
-| [`core/`](core) | PHP-модули и конфигурация SoulEngine |
-| [`system/`](system) | Формы, скрипты, компоненты и инструменты самой среды |
-| [`ext/`](ext) | Поставляемые расширения PHP |
-| [`demos/`](demos) | Примеры проектов |
-| [`locales/`](locales) | Файлы локализации Chromium |
-| [`history.txt`](history.txt) | Оригинальный журнал изменений |
-| [`readme.txt`](readme.txt) | Оригинальные сведения об авторах и лицензиях |
-| [`logo.png`](logo.png) | Логотип DevelStudio |
+| ![Project script selection](docs/screenshots/project-scripts.png) | ![Installed packages dialog](docs/screenshots/packages.png) |
 
-Оригинальные текстовые файлы могут использовать кодировку Windows-1251. Файлы дистрибутива сохранены с исходными окончаниями строк.
+### Components and credits
 
-## История и память
-
-| Дата | Событие |
+| Additional components | About dialog |
 | --- | --- |
-| **28 июля 2012 года** | Выход DevelStudio 3.0 Beta 2, последней официальной версии от разработчиков. |
-| **30 августа 2015 года** | Выход моей первой сборки DevelStudio. В память об этом дне датирован архивный коммит. |
+| ![Additional component palette](docs/screenshots/components.png) | ![DevelStudio XL about dialog](docs/screenshots/about.png) |
 
-Здесь размещена **оригинальная DevelStudio**, а не моя сборка. Дата памятного коммита посвящена началу моей собственной истории со студией и не является датой выпуска оригинального дистрибутива.
+Screenshots are supplied as reference images of the interface. Some visible labels and branding may differ from the Beta 3.1 build.
 
-Спасибо Дмитрию Зайцеву, создателям и сообществу DevelStudio за инструмент, который стал частью нашей истории.
+## Repository contents
 
-Иван Стасевич
+| Path | Purpose |
+| --- | --- |
+| `DevelStudio XL.exe` | IDE launcher |
+| `soulEngine.exe`, `phpUtils.exe`, `php5ts.dll` | Runtime and supporting tools |
+| `core/` | SoulEngine PHP modules and configuration |
+| `system/` | IDE forms, scripts, components, and build tools |
+| `ext/` | Bundled PHP extensions |
+| `demos/` | Example applications |
+| `locales/` | Chromium localization resources |
+| `docs/screenshots/` | Interface screenshots |
+| [history.txt](history.txt) | Historical changelog, in Russian |
+| [readme.txt](readme.txt) | Distribution credits and licensing notes |
 
-## Лицензии и авторство
+Historical text files may use Windows-1251. Distribution files retain their original line endings.
 
-В оригинальном [readme.txt](readme.txt) указаны следующие условия:
+## Authorship and history
 
-| Часть продукта | Лицензия / условия |
+**DevelStudio XL author and modification developer: Ivan Alexandrovich Stasevich (Стасевич Иван Александрович), Every Software.**
+
+Ivan previously used the pseudonym **Dmitry Alekseevich Skripov (Скрипов Дмитрий Алексеевич)**. That name, or the abbreviated credit **Dima Skripov**, may therefore appear in the bundled application, scripts, and historical documentation. These credits refer to the same person.
+
+The original DevelStudio and SoulEngine were created by **Dmitry Gennadyevich Zaytsev (Зайцев Дмитрий Геннадьевич), Dim-S SoftWare**. XL builds on that work. The distribution credits **Nikita Podvirny** and **Andrey Kusov** as modification testers.
+
+Beta 3.1 (internal version `3.3.3.1`) was released on **January 27, 2020**. This version was previously labeled **Final**. The name **Beta 3.1** avoids confusion with a subsequent version.
+
+## Licensing
+
+The bundled [readme.txt](readme.txt) describes the following terms:
+
+| Part | Stated license or terms |
 | --- | --- |
 | SoulEngine (`core/`) | BSD |
-| PHP Devel Studio 3.x (`system/`) | GPL v3.0, с исключениями ниже |
-| `system/models/compile.phb`, `system/models/codegen.phb`, `system/blanks/loader.phb` | Исключены из указанной лицензии среды; по оригинальному README их разрешено распространять без ограничений |
+| PHP Devel Studio 3.x (`system/`) | GPL v3.0, with the exceptions below |
+| `system/models/compile.phb`, `system/models/codegen.phb`, `system/blanks/loader.phb` | Excluded from the IDE license above; the bundled README permits unrestricted redistribution of these files |
 
-При использовании движка, среды или её PHP-модулей авторы требуют указывать первоисточник (SoulEngine или DevelStudio) и лицензию в исходном коде. У сторонних библиотек и расширений могут быть собственные условия; сведения выше описывают части продукта, перечисленные в оригинальном README.
+The distribution requires attribution to SoulEngine or DevelStudio and identification of the license in source code when using the engine, IDE, or its PHP modules. Third-party binaries and extensions retain their respective license terms. This summary follows the distribution's licensing notes and does not assign a single license to every bundled file.
 
-**Идея и реализация:** Зайцев Дмитрий Геннадьевич.
-
-**Dim-S SoftWare (c) 2012.**
-
-Исторические контакты из дистрибутива (актуальность не проверялась):
-
-- Сайт: `develstudio.ru`
-- Форум: `community.develstudio.ru`
-- E-mail: `dz@dim-s.net`
+Dim-S SoftWare © 2012 · Every Software © 2020.

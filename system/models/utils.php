@@ -2,10 +2,11 @@
 
 function str_replace_once($search, $replace, $subject) {
     $firstChar = strpos($subject, $search);
+	
     if($firstChar !== false) {
-        $beforeStr = substr($subject,0,$firstChar);
-        $afterStr = substr($subject, $firstChar + strlen($search));
-        return $beforeStr.$replace.$afterStr;
+        $beforeStr = substr($subject, 0, $firstChar);
+        $afterStr = substr($subject, ($firstChar + strlen($search)));
+        return $beforeStr . $replace . $afterStr;
     } else {
         return $subject;
     }
@@ -15,17 +16,21 @@ class myUtils {
  
     static $forms; // [$name]
     
-    static function formProp($file, $prop, $def = false){
-        
+    static function formProp($file, $prop, $def = false)
+	{
+        if (!is_file($file))
+			return;
+		
         $arr = file($file);
-        foreach ($arr as $i=>$line){
+        foreach ($arr as $i => $line) {
             
-            if (substr(trim($line),0,6)=='object' && $i>0)
+            if (substr(trim($line), 0, 6) == 'object' && $i > 0)
                 return $def;
             
             $info = explode(' = ',$line);
-            if (trim($info[0])==$prop){
-                
+			
+            if (trim($info[0]) == $prop)
+			{
                 return trim($info[1]);
             }
         }
@@ -33,19 +38,21 @@ class myUtils {
         return $def;
     }
     
-    static function delProp($str, $prop){
+    static function delProp($str, $prop)
+	{
         $arr   = explode(_BR_, $str);
         $index = false;
         
-        foreach ($arr as $i=>$line){
+        foreach ($arr as $i => $line) {
             
             $info = explode(' = ',$line);
-            if (trim($info[0])==$prop){
+            if (trim($info[0]) == $prop)
+			{
                 $index = $i;
                 break;
             }
             
-            if (substr(trim($line),0,6)=='object' && $i>0)
+            if (substr(trim($line), 0, 6) == 'object' && $i > 0)
                 break;
         }
         
@@ -55,19 +62,21 @@ class myUtils {
         return implode(_BR_, $arr);        
     }
     
-    static function replaceProp($str, $prop, $value){
+    static function replaceProp($str, $prop, $value)
+	{
         $arr   = explode(_BR_, $str);
         $index = false;
         
-        foreach ($arr as $i=>$line){
+        foreach ($arr as $i => $line)
+		{
             
             $info = explode(' = ',$line);
-            if (trim($info[0])==$prop){
+            if (trim($info[0]) == $prop){
                 $index = $i;
                 break;
             }
             
-            if (substr(trim($line),0,6)=='object' && $i>0)
+            if (substr(trim($line), 0, 6) == 'object' && $i > 0)
                 break;
         }
         
@@ -76,18 +85,29 @@ class myUtils {
         
         return implode(_BR_, $arr);        
     }
-    
+
     static function loadFormDFM($file, $form = false){
         
         global $fmEdit, $_sc, $myProperties, $APPLICATION, $projectFile;
         
         if (!$form)
             $form = $fmEdit;
-        
+		
         $form->hide();
+		
+		if ($objs = $form->componentList) {
+			
+			foreach ($objs as $obj) {
+				if (!method_exists ($obj, 'free') || ($obj instanceof TSizeCtrl)) 
+					continue;
+				
+				$obj->free();
+			}
+		}
         
         $str = file_get_contents($file);
         
+		
         $str = str_replace_once('Visible = True','Visible = False',$str);
         $str = str_ireplace('fsMDIChild','fsNormal',$str);
         $str = str_ireplace('fsStayOnTop','fsNormal',$str);
@@ -98,7 +118,8 @@ class myUtils {
         $str = str_ireplace('bsSingle','bsNone', $str);
         $str = str_ireplace('bsToolWindow','bsNone',$str);
         $str = str_ireplace('bsSizeToolWin','bsNone',$str);
-        		
+        
+		
         dfm_read('',$form, $str);
        
         $form->formStyle   = fsNormal;
@@ -115,12 +136,14 @@ class myUtils {
         $form->caption = $cap;
         $components = $form->componentList;
         
-        foreach ($components as $i=>$el){
+        foreach ($components as $i => $el)
+		{
             
             $class = rtii_class($el->self);
             $real_class = __rtii_class($el->self);
                     
-            if (!in_array($class,array('TEvents','TSizeCtrl','TTabSheet'))){
+            if (!in_array($class, array('TEvents', 'TSizeCtrl', 'TTabSheet')))
+			{
                 //$_sc->registerTarget($el);
                
                 if ($el instanceof __TNoVisual){
@@ -136,33 +159,35 @@ class myUtils {
                     $el->__updateDesign();
                 
                 
-            } elseif ($class=='TEvents') {        
+            } elseif ($class == 'TEvents') {        
                
                 // это для формата старых объектов...
-                if ($real_class != 'TEvents'){
+                if ($real_class != 'TEvents')
                     $el = convertOldEvents($el);
-                }
+				
            }
         }
        
-        c('fmMain')->caption = 'DevelStudio '.DV_YEAR.' ['.basenameNoExt($projectFile).']';
+	   self::saveForm();
+	   
+        c('fmMain')->caption = 'DevelStudio XL - '.basenameNoExt($projectFile);
         c('fmMain->statusBar')->simpleText = replaceSr($projectFile);
        
         form_parent($form->self, c('fmMain->pDockMain')->self);
         $form->show();
     }
-
-    static function loadForCache($form = false, $no_clear_sc = false){
-        
+	
+    static function loadForCache($form = false, $no_clear_sc = false)
+	{
         global $_sc;
         
         if (!$form)
             $form = $GLOBALS['fmEdit'];
         
-        
-        if ($_sc && !$no_clear_sc){
+        if (is_a ($_sc, 'TSizeCtrl') && !$no_clear_sc)
+		{
             $_sc->free();
-	    $_sc = false;
+			$_sc = false;
         }
         
         $form->onMouseDown = 'myDesign::mouseDown';
@@ -170,24 +195,12 @@ class myUtils {
         $form->onMouseUp   = 'myDesign::mouseUp';
         $form->onCanResize = 'myDesign::lockEditForm';
         $form->onResize    = 'myDesign::resizeEditForm';
-        
-        
-        $_sc = new TSizeCtrl($form);
-        $_sc->showGrid = (bool)myOptions::get('sc','showGrid',false);
-        $_sc->gridSize = myOptions::get('sc','gridSize',8);
-        $_sc->btnColor = myOptions::get('sc','btnColor',clBlack);
-        
-        $_sc->onSizeMouseDown = 'myDesign::selectComponent';
-        $_sc->onEndSizeMove   = 'myDesign::endSizeMove';
-        $_sc->onStartSizeMove = 'myDesign::startSizeMove';
-        
-        $_sc->popupMenu= c('fmMain->editorPopup');
-            
-        $_sc->enable   = true;
-         
+
+		$_sc = self::createSizeCtrl ($form);
         $targets = $form->componentList;
+		
         foreach ($targets as $el){
-            if (!$el->isClass(array('TEvents','TTabSheet','TSizeCtrl'))){
+            if (!$el->isClass(array('TEvents', 'TTabSheet', 'TSizeCtrl'))) {
                 
                 $_sc->registerTarget($el);
             }
@@ -195,73 +208,97 @@ class myUtils {
         
         c('fmMain->shapeSize')->w = $form->w + 17;
         c('fmMain->shapeSize')->h = $form->h + 17;
-         
-         
-        /*foreach ($targets_ex as $el){
-            $_sc->addTarget($el);
-        } */
+
     }
-    
-    static function saveFormDFM($file){
+	
+	static function createSizeCtrl ($form)
+	{
+		global $_sc;
+		
+        $_sc = new TSizeCtrl ($form);
+		
+        $_sc->showGrid = (bool) myOptions::get('sc', 'showGrid', false);
+        $_sc->gridSize = myOptions::get('sc', 'gridSize', 8);
+        $_sc->btnColor = myOptions::get('sc', 'btnColor', clBlack);
         
+        $_sc->onSizeMouseDown = 'myDesign::selectComponent';
+        $_sc->onEndSizeMove   = 'myDesign::endSizeMove';
+        $_sc->onStartSizeMove = 'myDesign::startSizeMove';
+		$_sc->OnDuringSizeMove = 'myDesign::duringSizeMove2';
+		$_sc->onDblClick = 'myDesign::dblClick';
+        
+        $_sc->popupMenu = c('fmMain->editorPopup');
+            
+        $_sc->enable   = true;
+		
+		return $_sc;
+	}
+    
+    static function saveFormDFM($file)
+	{
         global $fmEdit, $_sc;
         
         $targets_ex = $_sc->targets_ex;
         
-        if ( $_sc ){
-            $_sc->clearTargets();
+        if (is_a ($_sc, 'TSizeCtrl')) {
+			$_sc->clearTargets();
+			
             $_sc->free();
             $_sc = false;
         }
-        
-        //$fmEdit->borderStyle = myProject::getPropForm('borderStyle','bsSizeable');
+
         dfm_write($file, $fmEdit);
-        //$fmEdit->borderStyle = bsNone;
-        
+
         self::loadForCache($fmEdit);
-        foreach ($targets_ex as $el){
-            $_sc->addTarget($el);
-        }
+		
+		if(!empty($targets_ex)) // fix bug
+			foreach ($targets_ex as $el) {
+				$_sc->addTarget($el);
+			}
         
         $str = file_get_contents($file);
-        $str = str_replace_once('Visible = True','Visible = False',$str);
+        $str = str_replace_once('Visible = True', 'Visible = False', $str);
         $str = str_replace_once('BorderStyle = bsNone',
                                 'BorderStyle = '.myProject::getPropForm('borderStyle', 'bsSizeable'),
                                 $str);
         
-        if (self::formProp($file,'Width',null)!==null){
-            
-            $str = self::replaceProp($str,'Width',' ClientWidth = '. $fmEdit->Width );
-            $str = self::replaceProp($str,'Height',' ClientHeight = '. $fmEdit->clientHeight );
+        if (self::formProp ($file, 'Width', null) !== null)
+		{
+            $str = self::replaceProp($str, 'Width', ' ClientWidth = '. $fmEdit->Width);
+            $str = self::replaceProp($str, 'Height', ' ClientHeight = '. $fmEdit->clientHeight);
         }
         
-        file_put_contents($file, $str);
+		if (is_writable($file))
+			file_put_contents($file, $str);
     }
     
-    static function loadForm($name){
-        
+   static function loadForm($name)
+   {
         global $fmMain, $_sc, $projectFile, $myInspect, $fmEdit, $formSelected, $_FORMS, $myProperties, $myEvents;
-        $file = dirname($projectFile) .'/'. $name . '.dfm';
+		
+        $file = dirname($projectFile) . '/' . $name . '.dfm';
         
-            /****** event *****/
-            if (!CApi::doEvent('onLoadForm',array('name'=>$name))) return;
-            /****** ---- *****/
+		/****** event *****/
+		if (!CApi::doEvent('onLoadForm', array('name' => $name))) 
+			return;
+		/****** ---- *****/
         
         myProperties::unFocusPanel(); // fix
         
-        foreach ((array)$_FORMS as $i=>$el)
+        foreach ((array)$_FORMS as $i => $el)
             if (strtolower($el) == strtolower($name)){
                 $formSelected = $i;
                 c('fmMain->tabForms')->tabIndex = $i;
             }
         
         $myEvents->last_self = ''; // fix bug 
-        $l_name = strtolower($name); // fix bug ...      
-        
-        if (self::$forms[$l_name]){
-            
-            $fmEdit->hide();
-            $fmEdit->name = '';
+        $l_name = strtolower($name); // fix bug ... 
+		
+		$fmEdit->hide();
+		$fmEdit->name = '';
+			
+        if (self::$forms[$l_name])
+		{
             self::$forms[$l_name]->show();
             $fmEdit = self::$forms[$l_name];
             $cap = $fmEdit->caption;
@@ -271,26 +308,21 @@ class myUtils {
             self::loadForCache($fmEdit);
             
             $fmEdit->repaint();
-            
-        } else {
-            
-            
-            $fmEdit->hide();
-            $fmEdit->name = '';
+			
+        } 
+		else {
             $fmEdit = new TForm;
             $fmEdit->position = poDesigned;
-            $fmEdit->h = 50;
-            $fmEdit->w = 50;
-            $fmEdit->x = 10;
-            $fmEdit->y = 10;
-            //self::loadFormDFM(SYSTEM_DIR . '/blanks/form.dfm', $fmEdit);
             self::loadFormDFM($file, $fmEdit);
             $fmEdit->x = 10;
             $fmEdit->y = 10;
             
+			$fmEdit->clientHeight = 400;
+            $fmEdit->clientWidth = 504;
+			
             self::$forms[$l_name] = $fmEdit;
             self::loadForCache($fmEdit);
-            
+
             $fmEdit->repaint();
             $fmEdit->show();
         }
@@ -301,7 +333,7 @@ class myUtils {
 
         eventEngine::setForm();    
 		
-        myDesign::formProps();
+        myDesign::formProps(true); // #1 set
         
 		$myProperties->setProps();
 		
@@ -319,39 +351,42 @@ class myUtils {
         global $myProject, $projectFile, $formSelected, $_FORMS;
         
         if (!$name || is_numeric($name))
-            $name = $_FORMS[$formSelected];        
+            $name = $_FORMS[$formSelected];   
+
+		/****** event *****/
+		if (!CApi::doEvent('onSaveForm', array('name' => $name)))
+			return;
+		/****** ---- *****/
         
-        
-            /****** event *****/
-            if (!CApi::doEvent('onSaveForm',array('name'=>$name))) return;
-            /****** ---- *****/
-        
-        $file = dirname($projectFile) .'/'. $name . '.dfm';
+        $file = dirname($projectFile) . '/' . $name . '.dfm';
         
         myProject::saveFormInfo();
         self::saveFormDFM($file);
         //eventEngine::updateIndexes();
         
-            /****** event *****/
-            if (!CApi::doEvent('onSaveFormAfter',array('name'=>$name))) return;
-            /****** ---- *****/
+		/****** event *****/
+		if (!CApi::doEvent('onSaveFormAfter',array('name'=>$name))) return;
+		/****** ---- *****/
     }
     
     static function deleteForm($name = false){
         global $projectFile, $formSelected, $_FORMS, $_sc;
         
-        if (count($_FORMS)==1) return;
+        if (count($_FORMS) == 1) 
+			return messageBox (t('Could not delete single form').'!', t('Error'), MB_OK + MB_ICONERROR);
         
         if (!$name || is_numeric($name))
             $name = $_FORMS[$formSelected];
             
-        if ( !confirm(t('Вы точно хотите удалить форму "'.$name.'"?')) ) return;    
+        if (!confirm(t('Are you sure you want to delete the form') . ' "'.$name.'"?')) 
+			return;    
         
         /****** event *****/
-        if (!CApi::doEvent('onDelForm',array('name'=>$name))) return;
+        if (!CApi::doEvent('onDelForm', array('name' => $name))) 
+			return;
         /****** ---- *****/
         
-        c('fmMain->tabForms')->tabs->delete($formSelected);
+        c('fmMain->tabForms')->tabs->delete ($formSelected);
         if ($formSelected == 0)
             $last_form = $_FORMS[1];
         else
@@ -363,8 +398,9 @@ class myUtils {
         if (file_exists(dirname($projectFile) .'/'. $name . '.dfm'))
             unlink(dirname($projectFile) .'/'. $name . '.dfm');
         
-        foreach ($_FORMS as $i=>$el)
-            if (strtolower($el)==strtolower($name)) unset($_FORMS[$i]);
+        foreach ($_FORMS as $i => $el)
+            if (strtolower($el) == strtolower($name)) 
+				unset($_FORMS[$i]);
         
         unset(eventEngine::$DATA[strtolower($name)]);
         
@@ -380,11 +416,13 @@ class myUtils {
         self::loadForm($last_form);
         
         /****** event *****/
-        if (!CApi::doEvent('onDelFormAfter',array('name'=>$name))) return;
+        if (!CApi::doEvent('onDelFormAfter', array('name' => $name))) 
+			return;
         /****** ---- *****/
     }
     
-    static function cloneForm($name = false){
+    static function cloneForm($name = false)
+	{
         global $projectFile, $formSelected, $_FORMS, $myProject;
         
         if (!$name || is_numeric($name))
@@ -403,8 +441,8 @@ class myUtils {
         /****** ---- *****/
             
         $index = c('fmMain->tabForms')->tabIndex;
-        c('fmMain->tabForms',1)->addPage($new_name);
-        c('fmMain->tabForms',1)->tabIndex = $index;
+        c('fmMain->tabForms')->addPage($new_name);
+        c('fmMain->tabForms')->tabIndex = $index;
         
         $dfm_file = dirname($projectFile) .'/'. $name . '.dfm';
         $dfm_file2= dirname($projectFile) .'/'. $new_name . '.dfm';
@@ -421,75 +459,84 @@ class myUtils {
         /****** ---- *****/
     }
     
-    static function formExists($name){
+    static function formExists($name)
+	{
         
         $name = strtolower($name);
         global $_FORMS, $formSelected;
             foreach ($_FORMS as $el)
-                if (strtolower($el)==$name)
+                if (strtolower($el) == $name)
                     return true;
         
         return false;
     }
     
-    static function renameForm($name = false){
-        global $projectFile, $formSelected, $_FORMS, $myProject;
+    static function renameForm ($name = false)
+	{
+        global $projectFile, $formSelected, $_FORMS, $myProject, $_sc;
         
         if (!$name || is_numeric($name))
             $name = $_FORMS[$formSelected];
           
-        $new_name = inputText(t('Rename this form'),t('New form name'), $name);
+        $new_name = inputText(t('Rename this form'), t('New form name'), $name);
+		
         if ($new_name)
-        if (eregi('^([a-z]{1})([a-z0-9\_]+)$',$new_name)){
-            
-            global $_FORMS, $formSelected;
-            foreach ($_FORMS as $el){
-                if (strtolower($el)==strtolower($new_name)){
-                    msg(t('Form %s already exists in project',$el));
-                    return false;
-                }
-            }
+			if (eregi('^([a-z]{1})([a-z0-9\_]+)$', $new_name)) {
+
+				foreach ($_FORMS as $el) {
+					if ($el == $new_name) {
+						MessageBox (t('Form %s already exists in project', $el), t('Rename this form'), MB_ICONERROR + MB_OK);
+						return false;
+					}
+				}
     
-        /****** event *****/
-        if (!CApi::doEvent('onRenameForm',array('name'=>$name,'new_name'=>$new_name))) return;
-        /****** ---- *****/
-        
-        $dfm_file = dirname($projectFile) .'/'. $name . '.dfm';
-        $dfm_file2= dirname($projectFile) .'/'. $new_name . '.dfm';
-        if (file_exists($dfm_file2))
-            unlink($dfm_file2);
-        
-        rename($dfm_file, $dfm_file2);
-        myDesign::groupChangeFormName($name, $new_name);
-        myDesign::eventChangeFormName($name, $new_name);
-        
-            $k = array_search($name, $_FORMS);
-            $_FORMS[$k] = $new_name;
-            $id = c('fmMain->tabForms')->tabIndex;
-            c('fmMain->tabForms')->tabs->setLine($k,$new_name);
-            c('fmMain->tabForms')->tabIndex = $id;
-            $myProject->formsInfo[$new_name] = $myProject->formsInfo[$name];
-            unset($myProject->formsInfo[$name]);
-            
-            /****** event *****/
-            if (!CApi::doEvent('onRenameFormAfter',array('name'=>$name,'new_name'=>$new_name))) return;
-            /****** ---- *****/
-        
+				/****** event *****/
+				if (!CApi::doEvent('onRenameForm', array('name' => $name,'new_name' => $new_name))) 
+					return;
+				/****** ---- *****/
+			
+				$dfm_file = dirname($projectFile) .'/'. $name . '.dfm';
+				$dfm_file2 = dirname($projectFile) .'/'. $new_name . '.dfm';
+				if (file_exists($dfm_file2))
+					unlink($dfm_file2);
+				 
+				if (file_exists($dfm_file)) // fix bug
+					rename($dfm_file, $dfm_file2);
+				
+				myDesign::groupChangeFormName($name, $new_name);
+				myDesign::eventChangeFormName($name, $new_name);
+				
+				$k = array_search($name, $_FORMS);
+				$_FORMS[$k] = $new_name;
+				
+				$id = c('fmMain->tabForms')->tabIndex;
+				c('fmMain->tabForms')->tabs->setLine($k, $new_name);
+				c('fmMain->tabForms')->tabIndex = $id;
+				$myProject->formsInfo[$new_name] = $myProject->formsInfo[$name];
+				unset($myProject->formsInfo[$name]);
+				
+				$_sc->clearTargets(); // f. b.
+				myDesign::formProps(true); // fix bug
+			
+				/****** event *****/
+				if (!CApi::doEvent('onRenameFormAfter', array('name' => $name,'new_name' => $new_name))) 
+					return;
+				/****** ---- *****/
         }
     }
     
-    static function openProject($file){
+    static function openProject($file) {
         
         myProject::open($file);
     }
     
-    static function saveProject(){
+    static function saveProject() {
         
         myProject::save();
     }
     
     
-    static function run(){
+    static function run() {
         
         /****** event *****/
         if (!CApi::doEvent('onRun')) return;
@@ -502,23 +549,7 @@ class myUtils {
         if (!CApi::doEvent('onRunAfter')) return;
         /****** ---- *****/
     }
-    
-    
-    static function runDebug(){
-        
-        /****** event *****/
-        if (!CApi::doEvent('onRunDebug')) return;
-        /****** ---- *****/
-        
-        self::stop();
-        myCompile::start(true, true);
-        c('fmRunDebug')->show();
-        
-        /****** event *****/
-        if (!CApi::doEvent('onRunDebugAfter')) return;
-        /****** ---- *****/
-    }
-    
+
     static function stop(){
         
         /****** event *****/
@@ -527,14 +558,14 @@ class myUtils {
         
         global $projectFile;
         Kill_Task(basenameNoExt($projectFile).'.exe');
-        c('fmRunDebug')->hide();
-        
+
         /****** event *****/
         if (!CApi::doEvent('onStopAfter')) return;
         /****** ---- *****/
     }
     
-    static function createForm($name){
+    static function createForm ($name)
+	{
         
         global $projectFile, $_FORMS, $myProject;
         
@@ -542,7 +573,7 @@ class myUtils {
             msg(t('Blank form is not found: /blanks/form.dfm'));
             
         if (!file_exists(dirname($projectFile)))
-            mkdir(dirname($projectFile),0777,true);
+            mkdir(dirname($projectFile), 0777, true);
         
         
         copy(SYSTEM_DIR . '/blanks/form.dfm', dirname($projectFile) .'/'. $name . '.dfm');
@@ -551,6 +582,7 @@ class myUtils {
         $info ['position'] = 'poScreenCenter';
         $info ['windowState'] = 'wsNormal';
         $info ['formStyle'] = 'fsNormal';
+		$info ['borderStyle'] = 'bsSizeable'; // - fix
         $info ['i_close'] = true;
         $info ['i_min']   = true;
         $info ['i_max']   = true;
@@ -563,43 +595,59 @@ class myUtils {
         self::saveProject();
     }
     
-    static function newForm(){
-        
-        $name = inputText(t('Create new form'),t('Form name'));
+    static function newForm()
+	{
+       global $_FORMS, $formSelected;
+		
+		$x = 1;
+		$newName = 'Form' . $x;
+		
+		while (in_array ('Form' . $x, $_FORMS))
+		{
+			$x++;
+			$newName = 'Form'.$x;
+		}
+	 
+		$name = inputText(t('Create new form'), t('Form name'), $newName);
+		
+        // $name = inputText(t('Create new form'),t('Form name'));
         
         if ($name)
-        if (eregi('([a-z0-9\_]+)',$name)){
-            global $_FORMS, $formSelected;
-            foreach ($_FORMS as $el){
-                if (strtolower($el)==strtolower($name)){
-                    msg(t('Form %s already exists in project',$el));
-                    return false;
-                }
-            }
-            
-            /****** event *****/
-            if (!CApi::doEvent('onNewForm',array('name'=>$name))) return;
-            /****** ---- *****/
-            
-            self::saveForm();
-            self::createForm($name); // создаем форму из бланка...
-            self::loadForm($name); // загружаем форму в проект...
-            
-            /****** event *****/
-            if (!CApi::doEvent('onNewFormAfter',array('name'=>$name))) return;
-            /****** ---- *****/
-        }
+			if (eregi('([a-z0-9\_]+)',$name))
+			{
+				foreach ($_FORMS as $el)
+				{
+					if (strtolower($el) == strtolower($name))
+					{
+						MessageBox (t('Form %s already exists in project', $el), t('Create new form'), MB_OK + MB_ICONWARNING);
+						return false;
+					}
+				}
+				
+				/****** event *****/
+				if (!CApi::doEvent('onNewForm',array('name'=>$name))) return;
+				/****** ---- *****/
+				
+				self::saveForm();
+				self::createForm($name); // создаем форму из бланка...
+				self::loadForm($name); // загружаем форму в проект...
+				
+				/****** event *****/
+				if (!CApi::doEvent('onNewFormAfter',array('name'=>$name))) return;
+				/****** ---- *****/
+			}
     }
     
     static function leftForm(){
         
         global $_FORMS, $formSelected;
         
-        if ($formSelected == 0) return;
+        if ($formSelected == 0) 
+			return;
         
-            /****** event *****/
-            if (!CApi::doEvent('onLeftForm')) return;
-            /****** ---- *****/
+		/****** event *****/
+		if (!CApi::doEvent('onLeftForm')) return;
+		/****** ---- *****/
         
         self::saveForm($_FORMS[$formSelected]);
         
@@ -615,7 +663,8 @@ class myUtils {
             /****** ---- *****/
     }
     
-    static function rightForm(){
+    static function rightForm()
+	{
         
         global $_FORMS, $formSelected;
         
@@ -630,13 +679,13 @@ class myUtils {
         $tmp = $_FORMS[$formSelected];
         $_FORMS[$formSelected]   = $_FORMS[$formSelected+1];
         $_FORMS[$formSelected+1] = $tmp;
-        c('fmMain->tabForms',1)->tabs->exchange($formSelected, $formSelected+1);
+        c('fmMain->tabForms')->tabs->exchange($formSelected, $formSelected+1);
         
         self::loadForm($tmp);
         
-            /****** event *****/
-            if (!CApi::doEvent('onRightFormAfter')) return;
-            /****** ---- *****/
+		/****** event *****/
+		if (!CApi::doEvent('onRightFormAfter')) return;
+		/****** ---- *****/
     }
     
     static function formList(){
@@ -647,7 +696,7 @@ class myUtils {
         $fmFormList->x = cursor_pos_x();
         $fmFormList->y = cursor_pos_y();
         
-        c('fmFormList->list')->text = implode(_BR_,$_FORMS);
+        c('fmFormList->list')->text = implode(_BR_, $_FORMS);
         c('fmFormList->list')->itemIndex = $formSelected;
         c('fmFormList->list')->onDblClick = 'myUtils::clickLoadForm';
         c('fmFormList->list')->onClick    = 'myUtils::listClick';

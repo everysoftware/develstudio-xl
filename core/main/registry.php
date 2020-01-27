@@ -14,19 +14,19 @@ global $_c;
 
 // Reserved Key Handles. 
 
-  $_c->HKEY_CLASSES_ROOT     = 0x80000000;
-  $_c->HKEY_CURRENT_USER     = 0x80000001;
-  $_c->HKEY_LOCAL_MACHINE    = 0x80000002;
-  $_c->HKEY_USERS            = 0x80000003;
-  $_c->HKEY_PERFORMANCE_DATA = 0x80000004;
-  $_c->HKEY_CURRENT_CONFIG   = 0x80000005;
-  $_c->HKEY_DYN_DATA         = 0x80000006;
-  
-  $_c->STRING    = 0;
-  $_c->DATE_TIME = 1;
-  $_c->BOOL      = 2;
-  $_c->DWORD     = 3;
-  $_c->CURRENCY  = 4;
+$_c->HKEY_CLASSES_ROOT     = 0x80000000;
+$_c->HKEY_CURRENT_USER     = 0x80000001;
+$_c->HKEY_LOCAL_MACHINE    = 0x80000002;
+$_c->HKEY_USERS            = 0x80000003;
+$_c->HKEY_PERFORMANCE_DATA = 0x80000004;
+$_c->HKEY_CURRENT_CONFIG   = 0x80000005;
+$_c->HKEY_DYN_DATA         = 0x80000006;
+
+$_c->STRING    = 0;
+$_c->DATE_TIME = 1;
+$_c->BOOL      = 2;
+$_c->DWORD     = 3;
+$_c->CURRENCY  = 4;
 
 class TRegistry {
     

@@ -2,13 +2,22 @@
 
 $result = array();
 
-
+// TFont Methods
+$result[] = array(
+                  'CAPTION'=>t('Font Assign'),
+                  'PROP'=>'font->assign',
+                  'INLINE'=>'font->assign ( TFont font )',
+                  );
 $result[] = array(
                   'CAPTION'=>t('addPage'),
                   'PROP'=>'addPage',
                   'INLINE'=>'addPage ( string pageCaption )',
                   );
-
+$result[] = array(
+                  'CAPTION'=>t('setLine'),
+                  'PROP'=>'setLine',
+                  'INLINE'=>'tabs->setLine ( string pageCaption, string newCaption )',
+                  );
 $result[] = array(
                   'CAPTION'=>t('indexOfTabXY'),
                   'PROP'=>'indexOfTabXY',

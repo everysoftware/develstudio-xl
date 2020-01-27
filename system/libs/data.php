@@ -1,13 +1,9 @@
 <?
 
 function iblockclass_sortlist_uasort($a, $b){
-	
-	//if (!is_array($a) && !is_object($a))
+
 	$a1 = BlockData::toNormalType($a[$GLOBALS['iblockclass_sortlist_sort']]);
-	
-	//if (!is_array($b) && !is_object($b))
 	$b1 = BlockData::toNormalType($b[$GLOBALS['iblockclass_sortlist_sort']]);
-	
 	
 	if ($a1==$b1) return 0;
 	
@@ -24,21 +20,17 @@ class BlockData {
 		
 		if (is_numeric($value))
 			return (float)$value;
-		
-		/*
-		if (self::isDateTime($value)){
-			return strtotime($value);
-		}*/
-		
+
 		return (string)$value;
     }
     
     static function isDateTime($str){
 		try {
-		$tmp = new DateTime($str);
+			$tmp = new DateTime($str);
 		} catch (Exception $e) {
 			return false;
 		}
+		
 		return true;
     }
     
@@ -54,10 +46,11 @@ class BlockData {
     
     static function getItems($arr, $value, $name = 'ID'){
 		if (!is_array($arr)) return array();
-		
 		$result = array();
+		
 		foreach ($arr as $item){
-			if ($item[$name] == $value) $result[]=$item;
+			if ($item[$name] == $value) 
+				$result[]=$item;
 		}
 		
 		return $result;

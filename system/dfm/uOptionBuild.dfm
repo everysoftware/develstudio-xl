@@ -9,7 +9,8 @@ object fmProjectOptions: TfmProjectOptions
   Font.Charset = RUSSIAN_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'Tahoma'
+  Font.Name = 'Segoe UI'
+  Font.Size = 8
   Font.Style = []
   OldCreateOrder = False
   Position = poScreenCenter
@@ -171,6 +172,11 @@ object fmProjectOptions: TfmProjectOptions
         Height = 233
         Anchors = [akLeft, akTop, akRight, akBottom]
         TabOrder = 1
+		object mod_desc: TRichEdit
+		Align = alClient
+		ReadOnly = True
+		ScrollBars = ssBoth
+		end
       end
     end
   end

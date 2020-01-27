@@ -18,7 +18,7 @@ if ( $loader ){
 	fclose($fh);
 	
 	global $LOADER;
-	$LOADER = new DS_Loader;
+	$LOADER = new SELoader;
 	
 } else
 	die();

@@ -13,7 +13,7 @@ $n = array();
   $n['COMMAND'] = 'LoadForm';  
   $n['TEXT'] = 'Load Form'; 
   $n['DESCRIPTION'] = 'Load Form';
-  $n['INLINE'] = 'To load %pr1% form with mode %pr2%';
+  $n['INLINE'] = 'To load %pr1% form with mode %pr2%'; // untranslated text 
   $n['SECTION'] = 'app';
   $n['SORT'] = 110;
        

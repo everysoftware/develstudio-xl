@@ -22,7 +22,12 @@ $result[] = array(
                   'INFO'=>'%func%($self)',
                   'ICON'=>'onclose',
                   );
-
+/* $result[] = array(
+                  'CAPTION'=>t('On Destroy'),
+                  'EVENT'=>'onDestroy',
+                  'INFO'=>'%func%($self)',
+                  'ICON'=>'ondestroy',
+                  ); */
 $result[] = array(
                   'CAPTION'=>t('On Close Query'),
                   'EVENT'=>'onCloseQuery',
@@ -68,6 +73,12 @@ $result[] = array(
                   'EVENT'=>'onResize',
                   'INFO'=>'%func%($self)',
                   'ICON'=>'onresize',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('On Can Resize'),
+                  'EVENT'=>'onCanResize',
+                  'INFO'=>'%func%($self)',
+                  'ICON'=>'oncanresize',
                   );
 $result[] = array(
                   'CAPTION'=>t('On Paint'),

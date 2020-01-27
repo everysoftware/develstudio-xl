@@ -1,15 +1,97 @@
 <?
 
+function searchList ($needle) 
+{
+	global $_components;
+	
+	// pre($_components);
+	$cp = c('fmComponents->list');
+	$needle = strtolower($needle);
 
-class myDesign {
-    
-    static function splitterLeftSize($self){
-        
-    }
-    
-    static function formName(){
-        
+	foreach ($cp->groups as $gr)
+	{
+		_c($gr)->free();
+		
+		$cp->groups = array();
+		$cp->items = array();
+	}
+
+	$componentClasses = array();
+	$groups = $cp->groups;
+	
+	foreach ($_components as $c)
+	{
+		if (strpos(strtolower(' '.$c['CAPTION'] .' - '. $c['CLASS']), $needle) ||
+			strpos(strtolower(' '.$c['GROUP']), $needle) ||
+			strpos(strtolower(' '.t('gr_'.$c['GROUP'])), $needle)) 
+		{
+			if (!in_array($c['GROUP'], $groups))
+			{
+				$cp->addSection($c['GROUP'], t('gr_'.$c['GROUP']));
+				$groups[] = $c['GROUP'];
+			}
+			
+			$btn = $cp->addButton($c['GROUP']);
+			$componentClasses [$btn->self] = $c;
+			$btn->caption = $c['CAPTION'];
+			$btn->hint = $c['CAPTION'] . ' - ' . $c['CLASS'];
+			$btn->imageIndex = myImages::getImgID($c['CLASS']);
+			
+			if ($btn->imageIndex == -1)
+				$btn->imageIndex = myImages::getImgID('component');
+			
+		}
+	}
+	
+	myVars::set2 ($componentClasses, 'componentClasses');
+}
+
+function resetList()
+{
+	global $_components;
+	$cp = c('fmComponents->list');
+	
+	foreach ($cp->groups as $gr)
+	{
+		_c($gr)->free();
+		$cp->groups = array();
+		$cp->items = array();
+	}
+
+	$componentClasses = array();
+	$groups = c('fmComponents->list')->groups;
+	
+	foreach ($_components as $c)
+	{
+		if (!in_array($c['GROUP'], $groups))
+		{
+			$cp->addSection($c['GROUP'], t('gr_'.$c['GROUP']));
+			$groups[] = $c['GROUP'];
+		}
+		
+		$btn = $cp->addButton($c['GROUP']);
+		$componentClasses[$btn->self] = $c;
+		$btn->caption    = $c['CAPTION'];
+		$btn->hint       = $c['CAPTION'] . ' - ' . $c['CLASS'];
+		$btn->imageIndex = myImages::getImgID($c['CLASS']);
+		
+		if ($btn->imageIndex == -1)
+			$btn->imageIndex = myImages::getImgID('component');
+	}
+	
+	myVars::set2($componentClasses, 'componentClasses');
+	c('fmMain->list')->selectedList = explode(',', myOptions::get('components', 'groups', 'main'));
+}
+
+
+
+class myDesign 
+{
+
+    static function formName()
+	{
         global $_FORMS, $formSelected;
+		
         return $_FORMS[$formSelected];
     }
     
@@ -30,26 +112,29 @@ class myDesign {
         
         return array();
     }
-    
+	
     // добавляет выделенные элементы в группу...
-    static function addGroup(){
-        
-        global $_sc;
+    static function addGroup()
+	{
         $group   = array();
+	
+        global $_sc;
         $targets = $_sc->targets_ex;
         $arr  = (array)myProject::cfg('_grouping');
         
         
-        foreach ($targets as $el){
+        foreach ($targets as $el)
+		{
             
-            if (count(self::getGroup($el))==0){
+            if (sizeof(self::getGroup($el)) == 0){
                 
                 self::delObjFromGroups($el);
                 $group[] = $el->name;
             }
         }
         
-        if (count($group)>0){
+        if (count($group) > 0)
+		{
             
             $arr[self::formName()][] = $group;
             
@@ -57,9 +142,9 @@ class myDesign {
         }
     }
     
-    static function groupChangeFormName($name, $new_name){
-        
-        $arr  = (array)myProject::cfg('_grouping');
+    static function groupChangeFormName($name, $new_name)
+	{
+        $arr  = (array) myProject::cfg('_grouping');
         
         $arr[$new_name] = $arr[$name];
         unset($arr[$name]);
@@ -67,38 +152,42 @@ class myDesign {
         myProject::cfg('_grouping',$arr);   
     }
     
-    static function eventChangeFormName($name, $new_name){
-        
+    static function eventChangeFormName($name, $new_name)
+	{
         eventEngine::$DATA[strtolower($new_name)] = eventEngine::$DATA[strtolower($name)];
+		
         unset(eventEngine::$DATA[strtolower($name)]);
     }
     
-    static function changeName($obj, $new_name){
-        
+    static function changeName($obj, $new_name)
+	{
         global $fmEdit;
-        if ( $fmEdit->findComponent($new_name) ) return;
+		
+        if ($fmEdit->findComponent ($new_name)) 
+			return;
         
         self::groupChangeObjName($obj->name, $new_name);
         eventEngine::changeName($obj->name, $new_name);
         
         $obj->name = $new_name;
-        //TEvents::searchEvent($obj, $fmEdit, false); // fix bug
-        
+  
         myInspect::refreshItem($obj);
-        myInspect::selectObject($obj);
+        // myInspect::selectObject($obj);
         myInspect::genList($obj);
     }
     
-    static function groupChangeObjName($name, $new_name){
-        
+    static function groupChangeObjName($name, $new_name)
+	{
         $arr  = (array)myProject::cfg('_grouping');
         
-        if (!$name) return;
+        if (!$name) 
+			return;
         
-        foreach ((array)$arr[self::formName()] as $i=>$group){
-            
-            foreach ($group as $j=>$x_name)
-                if (strtolower($x_name)==$name){
+        foreach ((array)$arr[self::formName()] as $i => $group)
+		{
+            foreach ($group as $j => $x_name)
+                if (strtolower($x_name) == $name)
+				{
                    
                     $arr[self::formName()][$i][] = $new_name;
                     unset($arr[self::formName()][$i][$j]);
@@ -110,18 +199,20 @@ class myDesign {
     }
     
     // удаляет объект из всех групп
-    static function delObjFromGroups($obj){
-        
+    static function delObjFromGroups($obj)
+	{ 
         $arr  = (array)myProject::cfg('_grouping');
         $name = strtolower($obj->name);
         
-        if (!$name) return;
+        if (!$name) 
+			return;
         
-        foreach ((array)$arr[self::formName()] as $i=>$group){
-            
-            foreach ($group as $j=>$x_name)
-                if (strtolower($x_name)==$name){
+        foreach ((array)$arr[self::formName()] as $i => $group)
+		{
+            foreach ($group as $j => $x_name)
+                if (strtolower($x_name) == $name){
                     unset($arr[self::formName()][$i][$j]);
+					
                     $arr[self::formName()][$i] = array_values($arr[self::formName()][$i]);
                 }
         }
@@ -129,19 +220,21 @@ class myDesign {
         myProject::cfg('_grouping',$arr);
     }
     
-    static function unGroup(){
-        
+    static function unGroup()
+	{
         global $_sc, $myProperties;
         
         $arr  = (array)myProject::cfg('_grouping');
         $name = strtolower($myProperties->selObj->name);
         
-        if (!$name) return;
+        if (!$name) 
+			return;
         
-        foreach ((array)$arr[self::formName()] as $i=>$group){
+        foreach ((array)$arr[self::formName()] as $i => $group)
+		{
             
             foreach ($group as $x_name)
-                if (strtolower($x_name)==$name){
+                if (strtolower($x_name) == $name){
                     unset($arr[self::formName()][$i]);
                     $arr[self::formName()] = array_values($arr[self::formName()]);
                     
@@ -151,20 +244,21 @@ class myDesign {
         }
     }
     
-    static function getClassInfo($class){
-        
+    static function getClassInfo($class)
+	{
         global $componentClasses;
         return BlockData::getItem($componentClasses, $class, 'CLASS');
     }
     
-    static function selectClass($panel, $btn){
-        
+    static function selectClass($panel, $btn)
+	{
         global $componentClasses;
+		
         myVars::set($componentClasses[$btn], 'selectedClass');
     }
     
-    static function inspectGroup($obj, $gen = true){
-        
+    static function inspectGroup($obj, $gen = true)
+	{
         global $fmEdit;
         
         if ($gen)
@@ -172,64 +266,70 @@ class myDesign {
         
         $group = self::getGroup($obj);
         
-        foreach ((array)$group as $name){
+        foreach ((array)$group as $name)
+		{
             
             $el = $fmEdit->findComponent($name);
             self::inspectElement($el, false);
         }
     }
     
-    static function inspectElement($obj, $gen = true){
-        
+    static function inspectElement($obj, $gen = true)
+	{ 
         global $myProperties, $myEvents, $myInspect, $_sc, $selectedClass, $_componentPanel;
         
         if ($gen)
-        $_sc->clearTargets();
+			$_sc->clearTargets();
         
         $_sc->addTarget($obj);
         
-        if ($gen){
-        if ($selectedClass){
-            $_componentPanel->unSelect();
-            $selectedClass = false;
-        }               
+        if ($gen)
+		{
+			if ($selectedClass)
+			{
+				$_componentPanel->unSelect();
+				$selectedClass = false;
+			}               
             
-            $myProperties->generate($obj->self,c('fmMain->tabProps',1));
+            $myProperties->generate($obj->self,c('fmMain->tabProps'));
             $myEvents->_generate($obj);
-            
+			
+            myHistory::go();
         }
-        
-        if ($gen)  
-        myHistory::go();
+
     }
     
-    static function countComponentsByClass($class){
-        
+    static function countComponentsByClass($class)
+	{
         global $fmEdit;
+		
         $components = $fmEdit->componentList;
         $result     = 0;
-        foreach ($components as $el){
-            
+		
+        foreach ($components as $el)
+		{
             if ($el->isClass($class))
-                $result++;
+                ++$result;
         }
         
         return $result;
     }
     
-    static function getNoExistsNameIndex($class){
-        
+    static function getNoExistsNameIndex($class)
+	{
         global $fmEdit;
         
-        if (is_object($class)) $class = $class->className;
+        if ($class instanceof TObject) 
+			$class = $class->className;
+		
         $classInfo = self::getClassInfo($class); // информация о класса...
         
         $name = $classInfo['NAME'];
         $i = 1;
         $to = vsprintf($classInfo['NAME'].'%s', $i);
         
-        while (is_object($fmEdit->findComponent($to))){
-            
+        while (is_object($fmEdit->findComponent($to)))
+		{
             $i++;
             $to = vsprintf($classInfo['NAME'].'%s', $i);
         }
@@ -237,27 +337,30 @@ class myDesign {
         return $i;
     }
     
-    static function getNoExistsName($class){
-        
+    static function getNoExistsName($class)
+	{
         $i = self::getNoExistsNameIndex($class);
         $classInfo = self::getClassInfo($class); // информация о класса...
+		
         return vsprintf($classInfo['NAME'].'%s', $i);
     }
     
-    static function isWinControl($obj){
-        
+    static function isWinControl($obj)
+	{
         global $fmEdit, $_sc, $_componentPanel, $_winControls;
         
-        return in_array(rtii_class($obj->self),$_winControls);
+        return in_array(rtii_class($obj->self), $_winControls);
     }
     
-    static function lastComponent(){
-        
+    static function lastComponent()
+	{
         global $fmEdit;
         
         $result = $fmEdit;
         $components = $fmEdit->componentList;
-        foreach ($components as $el){
+		
+        foreach ($components as $el)
+		{
             
             if ($el->name)
                 $result = $el;
@@ -265,25 +368,21 @@ class myDesign {
     
         return $result;
     }
-    
-    static function registerComponent($obj){
-        
-        
-    }
-    
-    static function createComponent($x = 20, $y = 20, $parent = nil, $w = false, $h = false){
-        
+
+    static function createComponent($x = 20, $y = 20, $parent = nil, $w = false, $h = false)
+	{
         global $fmEdit, $_sc, $_componentPanel, $_winControls, $selectedClass;
-        
-        
+
         $c = myVars::get('selectedClass');
-        if ($c['CLASS'] == 'TCursor') return;
+        if ($c['CLASS'] == 'TCursor') 
+			return;
         
         $_sc->clearTargets();
-        if ($c){
-            
+		
+        if ($c)
+		{
             if ($c['IS_ONE'] && self::countComponentsByClass($c['CLASS'])>0){
-                msg(t('This object class %s must be one on form',$c['CLASS']));
+                MessageBox(t('This object class %s must be one on form', $c['CLASS']), '', MB_ICONWARNING);
                 
                 myVars::set(false, 'selectedClass');
                 
@@ -296,21 +395,24 @@ class myDesign {
             }
                         
             $class = $c['CLASS'];
-
-            $obj = new $class($fmEdit);
+			
+			if(class_exists($class))
+				$obj = new $class($fmEdit);
             
-            if (($parent->self!=$fmEdit->self) && ($obj instanceof __TNoVisual)){
+            if (($parent->self != $fmEdit->self) && ($obj instanceof __TNoVisual))
+			{
           
                 $x     += getAbsoluteX($parent->self, $fmEdit->self);
                 $y     += getAbsoluteY($parent->self, $fmEdit->self);
                 $parent = $fmEdit;
+				
             } else {
             
                 $parent = (is_object($parent) &&
-                            in_array(rtii_class($parent->self),$_winControls)) ? $parent : $fmEdit;
+                            in_array(rtii_class($parent->self), $_winControls)) ? $parent : $fmEdit;
                 
-                if ($parent instanceof TPageControl){
-                    
+                if ($parent instanceof TPageControl)
+				{
                     $y = $y - ($parent->h - $parent->activePage->h);
                     $parent = $parent->activePage;
                 }
@@ -319,7 +421,8 @@ class myDesign {
             $id = self::getNoExistsNameIndex($obj);
             $obj->name = vsprintf($c['NAME'].'%s', $id);            
             
-            foreach ((array)$c['PROPS'] as $prop=>$value){
+            foreach ((array) $c['PROPS'] as $prop => $value)
+			{
                 $obj->$prop = $value;
             }
          
@@ -331,6 +434,7 @@ class myDesign {
                      
             if ($w)
                 $w = $w + $w % $_sc->gridSize;
+			
             if ($h)
                 $h = $h + $h % $_sc->gridSize;
             
@@ -341,23 +445,23 @@ class myDesign {
             $obj->top  = $y;
 
             if ($c['W'] && !$w){
-                //$w = $c['W'] * $_sc->gridSize;
                 $w = $c['W'] * 7;
                 $w+= $w % $_sc->gridSize;
             }
             
             if ($c['H'] && !$h){
-                //$h = $c['H'] * $_sc->gridSize;
                 $h = $c['H'] * 7;
                 $h+= $h % $_sc->gridSize;
             }
 
             if ($obj instanceof __TNoVisual){
                 
-            } else {
+            } 
+			else {
                 $obj->w = round($w / $_sc->gridSize) * $_sc->gridSize;
                 $obj->h = round($h / $_sc->gridSize) * $_sc->gridSize;
             }
+			
             /////////////////
             
             $obj->parent = $parent;
@@ -369,18 +473,11 @@ class myDesign {
             
             $obj->winControl = $c['WINCONTROL'];
             
-            if ($class == 'TPageControl'){
-                
-                $obj->addPage(t('page%s',1));//->onMouseDown = 'myDesign::objMouseDown';
-                $obj->addPage(t('page%s',2));//->onMouseDown = 'myDesign::objMouseDown';
-                $obj->addPage(t('page%s',3));//->onMouseDown = 'myDesign::objMouseDown';
-            }
-            
-            if ($class == 'TTabControl'){
-                
-                $obj->addPage(t('page%s',1));
-                $obj->addPage(t('page%s',2));
-                $obj->addPage(t('page%s',3));
+            if ($class == 'TPageControl' || $class == 'TTabControl')
+			{
+                $obj->addPage(t('page%s', 1));
+                $obj->addPage(t('page%s', 2));
+                $obj->addPage(t('page%s', 3));
             }
             
             $obj->onMouseDown     = 'myDesign::objMouseDown';
@@ -394,13 +491,12 @@ class myDesign {
             
             
             global $myProperties, $myEvents, $myInspect;
-            $myProperties->generate($obj->self,c('fmPropsAndEvents->tabProps',1));
+            $myProperties->generate($obj->self, c('fmPropsAndEvents->tabProps'));
             $myEvents->generate($obj);
             $myInspect->addItem($obj);
             
             $_sc->addTarget($obj);
-            myInspect::selectObject($obj);
-            
+
             self::showPopup();
             
             myVars::set($obj->self, 'targetSelected');
@@ -415,124 +511,121 @@ class myDesign {
         return false;
     }
     
-    static function selectComponent($self, $target, $x, $y){
-        
+    static function selectComponent($self, $target, $x, $y)
+	{
         global $_sc, $selectedClass, $myProperties, $fmEdit, $APPLICATION;
         $obj = _c($target);
         
         self::showPopup();
         
-        if ($selectedClass){
+        if ($selectedClass)
+		{
             if (self::isWinControl($obj)){
                 $tmp = self::createComponent($x, $y, $obj);
-            } else {
+				
+            } 
+			else {
                 $a_x = getAbsoluteX($obj->self, $fmEdit->self);
                 $a_y = getAbsoluteY($obj->self, $fmEdit->self);
                 self::createComponent($x + $a_x, $y + $a_y, $fmEdit);
             }
             
-        } else {
+        } 
+		else {
         
-            setTimeout(50,"myDesign::_selectComponent($self, $target, $y, $y);");
-            //myDesign::_selectComponent($self, $target, $y, $y);
+            setTimeout(50, "myDesign::_selectComponent($self, $target, $y, $y);");
         }
     }
     
-    static function _selectComponent($self, $target, $x, $y){
-        
-        
+    static function _selectComponent($self, $target, $x, $y)
+	{
         global $_componentPanel, $_sc, $selectedClass, $myProperties, $fmEdit, $APPLICATION;
         
         $obj = _c($target);
-           
-        myInspect::selectObject($obj);
+
         self::showPopup();
         myVars::set($target, 'targetSelected');
         
-        if ($selectedClass && self::isWinControl($obj)){
-
+        if ($selectedClass && self::isWinControl($obj))
+		{
             self::createComponent($x, $y, $obj);
-        } else {
-            
-            // $c = myVars::get('selectedClass');
-            if ($selectedClass){
+			
+        } 
+		else {
+
+            if ($selectedClass)
+			{
                 $_componentPanel->unSelect();
                 $selectedClass = false;
-            } else {
-                    
+				
+            } 
+			else {
                 $_sc->addTarget($obj, false);
                 global $myProperties, $myEvents;
                 
-                $myProperties->generate($target,c('fmPropsAndEvents->tabProps',1));
+                $myProperties->generate($target, c('fmPropsAndEvents->tabProps'));
                 $myEvents->generate($obj);
-                
-                //self::inspectElement(_c($target));
-                self::inspectGroup($obj,false);
+
+                self::inspectGroup($obj, false);
             }
         }
         
     }
     
-    static function startSizeMove($self, $state){
-        
+    static function startSizeMove($self, $state)
+	{
         global $_sc;
         self::showPopup();
         
-        if ($state == 1){
+        if ($state == 1)
+		{
             myHistory::addXY($_sc->targets_ex);
             
-        } elseif ($state == 2){
+        } 
+		elseif ($state == 2) {
             myHistory::addWH($_sc->targets_ex);
         }
-        
+		        
         $targets = $_sc->targets_ex;
-        foreach ($targets as $el){
-            
+        foreach ($targets as $el)
+		{
             $childs = $el->childComponents();
+			
             foreach ($childs as $child)
                 if (!($child instanceof TTabSheet))
-                $_sc->deleteTarget($child);
+					$_sc->deleteTarget($child);
         }
         
         myVars::set(true, '__sizeAndMove');    
     }
     
-    static function endSizeMove($self, $state){
-        
+    static function endSizeMove($self, $state)
+	{
         global $_sc, $myProperties;
        
         $targets = $_sc->targets_ex;
-        foreach ($targets as $el){
+		
+        foreach ($targets as $el)
+		{
             if (method_exists($el,'__updateDesign'))
                 $el->__updateDesign();
         }
-        
-        myInspect::selectObject(_c(myVars::get('targetSelected')));
+
         $myProperties->updateProps();
         $_sc->update();
         
             
         myVars::set(false, '__sizeAndMove');
     }
-    
-    static function duringSizeMove($self, $dx, $dy, $state){
-        
-        global $targetSelected;
-        $obj = _c($targetSelected);
-        
-        if ($obj instanceof __TNoVisual) return;
-        myInspect::selectObject($obj,
-                                $dx + control_x($targetSelected,null), $dy + control_y($targetSelected,null));
-    }
 
-    static function objMouseDown($self, $button, $shift, $x, $y){
-        
+    static function objMouseDown($self, $button, $shift, $x, $y)
+	{ 
         self::showPopup();
         self::selectComponent(nil, $self, $x, $y);
     }
     
-    static function mouseDown($self, $button, $shift, $x, $y){
-        
+    static function mouseDown($self, $button, $shift, $x, $y)
+	{
         global $_sc, $_designSel, $fmEdit, $fmMain, $_componentPanel, $selectedClass;
         
         
@@ -541,10 +634,9 @@ class myDesign {
         self::showPopup();
         
         myVars::set(0, 'targetSelected');
-        myInspect::selectObject(0);
-        
-        
-        if ($button == 1){
+
+        if ($button == 1)
+		{
             $_componentPanel->unSelect();
             $selectedClass = false;
             myVars::set(true, 'popupShow');
@@ -552,39 +644,35 @@ class myDesign {
             self::formProps(true);
             $_sc->clearTargets();
             return;
-        } else {
+			
+        } 
+		else {
             myVars::set(true, 'isMouseDown');
         }
-        
-       // c('fmMain')->text = $button;
-        
-        myInspect::selectFmEdit();
+
         if ($_designSel)
             $_designSel->free();   
         
-            myVars::set($x, '_startX');
-            myVars::set($y, '_startY');
-            
-            myVars::set(cursor_pos_x(), '_startAX');
-            myVars::set(cursor_pos_y(), '_startAY');
+		myVars::set($x, '_startX');
+		myVars::set($y, '_startY');
+		
+		myVars::set(cursor_pos_x(), '_startAX');
+		myVars::set(cursor_pos_y(), '_startAY');
     }
     
-    static function mouseMove($self, $shift, $x, $y){
-        
+    static function mouseMove($self, $shift, $x, $y)
+	{
         global $_designSel, $fmEdit, $_startAY, $_startAX, $isMouseDown;
-        
-            //$ax = $_designSel->x;
-            //$ay = $_designSel->y;
-            if ($isMouseDown && abs($_startX-$x)>10 && abs($_startY-$y)>10){
+
+            if ($isMouseDown && abs($_startX-$x) > 10 && abs($_startY-$y) > 10){
                 
                 if (!$_designSel){
-                    //$fmEdit->doubleBuffer = true;
                     $_designSel = new TForm;
                     $_designSel->hide();
                     $_designSel->AlphaBlend = true;
                     $_designSel->Color = clBlack;
                     $_designSel->FormStyle = fsStayOnTop;
-                    $_designSel->AlphaBlendValue = 170;
+                    $_designSel->AlphaBlendValue = 150;
                     $_designSel->BorderStyle = bsNone;
                     $_designSel->x = cursor_pos_x();
                     $_designSel->y = cursor_pos_y();
@@ -619,20 +707,22 @@ class myDesign {
             }
     }
     
-    static function mouseUp($self, $button, $shift, $x, $y){
-        
+    static function mouseUp($self, $button, $shift, $x, $y)
+	{
         global $_designSel, $selectedClass, $_sc, $fmEdit, $myEvents, $myProperties;
         
         myVars::set(false, 'isMouseDown');
         myVars::set(true, '__sizeAndMove');
         
         $_sc->clearTargets();
-        if (!$_designSel && $button!=1){
-            
+		
+        if (!$_designSel && $button <> 1)
+		{
             if ($selectedClass) {
                 
                 self::createComponent($x, $y, $fmEdit);        
-            } else {
+            } 
+			else {
                 myDesign::formProps();
             }
             
@@ -640,8 +730,8 @@ class myDesign {
             return false;
         }
         
-        if ($_designSel){
-            //$A =& $_designSel;
+        if ($_designSel)
+		{
             $_designSel->hide();
             
             $ax = myVars::get('_startX');
@@ -660,17 +750,22 @@ class myDesign {
             }
             
         self::showPopup();
-        if ($selectedClass) {
+		
+        if ($selectedClass) 
+		{
             self::createComponent($ax, $ay, $fmEdit, $w, $h);
-        } else {
+        } 
+		else {
             
             $i = 0;
             $components = $fmEdit->componentList;
             foreach ($components as $el){
                 
-                if (!$el->name || in_array(rtii_class($el->self),array('TEvents','TSizeCtrl'))) continue;
+                if (!$el->name || in_array(rtii_class($el->self), array('TEvents', 'TSizeCtrl'))) 
+					continue;
                 
-                if (self::inArea($el->self, $ax, $ay, $w, $h)){
+                if (self::inArea($el->self, $ax, $ay, $w, $h))
+				{
                     $i++;
                     $_sc->addTarget($el);
                     if ($i==1){
@@ -681,7 +776,8 @@ class myDesign {
                 }
             }
             
-            if ($i==0){
+            if ($i == 0)
+			{
                 myDesign::formProps();
             }
         }
@@ -697,38 +793,42 @@ class myDesign {
         self::showPopup();
     }
     
-    static function inArea($self, $x, $y, $w, $h){
-        
-        //$self = $CTRL->self;
+    static function inArea($self, $x, $y, $w, $h)
+	{
         $tmp['x'] = getAbsoluteX($self, $GLOBALS['fmEdit']->self);
         $tmp['y'] = getAbsoluteY($self, $GLOBALS['fmEdit']->self);
         $tmp['w'] = control_w($self, null);
         $tmp['h'] = control_h($self, null);
+		
         return Geometry::collision2D($tmp, array('x'=>$x,'y'=>$y,'w'=>$w,'h'=>$h));
     }
     
-    static function formProps($clear = false){
-        global $myProperties,$myEvents,$fmEdit;
+    static function formProps($clear = false)
+	{
+        global $myProperties, $myEvents, $fmEdit;
 		
         self::showPopup();
        
-        if ($clear){
+        if ($clear)
+		{
             $myProperties->selObj = false;
             $myEvents->selObj = false;
         }
         
-        $myProperties->generate($fmEdit->self,c('fmPropsAndEvents->tabProps',1));
+        $myProperties->generate($fmEdit->self, c('fmPropsAndEvents->tabProps'));
 
         $myEvents->_generate($fmEdit);
 
     }
     
-    static function deleteObject($obj){
-        
-        if (link_null($obj->self)) return;
+    static function deleteObject($obj)
+	{
+        if (link_null($obj->self)) 
+			return;
         
         global $fmEdit, $_sc, $myInspect;
         
+		//self::deleteDlls ($obj);
         self::delObjFromGroups($obj);
         eventEngine::delEvent($obj->name);
         
@@ -742,14 +842,12 @@ class myDesign {
             self::deleteObject($child);
         
         $obj->free();
+
     }
-    
     static function keyDelete(){
         
         myVars::set(0, 'popupShow');
 
-        //if (!self::canDoIt()) return;
-        
         global $_sc, $fmEdit, $myInspect;
         $components = $_sc->targets_ex;
         
@@ -758,43 +856,31 @@ class myDesign {
         foreach ($components as $el){
             self::deleteObject($el);
         }
-        
-        
+
         $obj = self::lastComponent();
         
         global $myProperties, $myEvents, $myInspect;
         
-        $myProperties->generate($obj->self,c('fmPropsAndEvents->tabProps',1));
+        $myProperties->generate($obj->self, c('fmPropsAndEvents->tabProps'));
         $myEvents->generate($obj);
         
         if ($obj->self != $fmEdit->self)
-        $_sc->addTarget($obj);
-        
+			$_sc->addTarget($obj);
+
         myInspect::generate($fmEdit);
+		
     }
     
-    static function canDoIt(){
-        
-        if ( c('fmMain->tmpEdit',1)->focused )
+    static function canDoIt()
+	{       
+        if ( c('fmMain->tmpEdit')->focused || c('fmComponents')->focused || c('fmComponents->list')->focused || c('fmPropsAndEvents->eventList')->focused || c('fmPropsAndEvents->tabEvents')->focused )
             return true;
-        
-        if ( c('fmComponents',1)->focused )
-            return true;
-        
-        if ( c('fmComponents->list',1)->focused )
-            return true;
-        
-        if ( c('fmPropsAndEvents->eventList',1)->focused )
-            return true;
-        
-        if ( c('fmPropsAndEvents->tabEvents',1)->focused )
-            return true;
-        
-        
+
         return false;
     }
     
-    static function editorPopup(){
+    static function editorPopup()
+	{
         global $_sc, $fmEdit, $popupShow, $myProperties;
         
         self::showPopup();
@@ -802,83 +888,90 @@ class myDesign {
         $components = $_sc->targets_ex;
         
         c('fmMain->itemLock')->checked = false;
-        if (count($components)==0) return;
+		
+        if (count($components) == 0)
+			return;
         
         $selObj = $myProperties->selObj;
         
-        c('fmMain->itemLock',1)->checked  = $selObj->tag==2012;
-        с('fmMain->itemGroup',1)->caption = count(self::getGroup($selObj))>0 ?
+        c('fmMain->itemLock')->checked  = ($selObj->tag == 2012);
+        с('fmMain->itemGroup')->caption = count(self::getGroup($selObj)) > 0 ?
                                             t('Ungroup') : t('Group');
     }
     
-    static function hidePopup(){
-        
+    static function hidePopup()
+	{
         global $popupShow;
         $popupShow = false;
     }
     
-    static function showPopup(){
-        
+    static function showPopup()
+	{
         setEditorHotKeys();
         myProperties::unFocusPanel();
 
         c('fmMain->tmpEdit')->setFocus();
     }
     
-    static function groupComponent(){
-        
+    static function groupComponent()
+	{
         global $myProperties;
         
         $obj = $myProperties->selObj;
         
-        if (count(self::getGroup($obj))>0){
+        if (count(self::getGroup($obj)) > 0) {
             self::unGroup();
         }
         else
             self::addGroup();
     }
     
-    static function lockComponent(){
-        
+    static function lockComponent()
+	{
         global $_sc, $fmEdit;
         $components = $_sc->targets_ex;
         
-        if (count($components)==0) return;
+        if (count($components) == 0) 
+			return;
         
         $selObj = current($components);
         
-        $new_tag = $selObj->tag==2012 ? 0 : 2012;
+        $new_tag = ($selObj->tag == 2012) ? 0 : 2012;
         foreach ($components as $el)
             $el->tag = $new_tag;
         
         $_sc->updateBtns();        
     }
     
-    static function keyCopy($self = 0, $cut = false){
-        
+    static function keyCopy($self = 0, $cut = false)
+	{
         myVars::set(0, 'popupShow');
-        if (!self::canDoIt()) return;
+        if (!self::canDoIt()) 
+			return;
         
         global $_sc, $fmEdit;
         
         $components = $_sc->targets_ex;
         
         $unlinks = array();
-        foreach ($components as $el){
+        foreach ($components as $el)
+		{
             $childs = $el->childComponents();
+			
             foreach ($childs as $child)
                 $unlinks[] = $child->self;
         }
         
-        foreach ($components as $x=>$el)
-            if (in_array($el->self, $unlinks)) unset($components[$x]);
+        foreach ($components as $x => $el)
+            if (in_array($el->self, $unlinks)) 
+				unset($components[$x]);
         
         $components = array_values($components);
         myCopyer::toBufferList($components, $cut);
     }
     
-    static function keyPaste(){
-        
+    static function keyPaste()
+	{
         myVars::set(0, 'popupShow');
         //if (!self::canDoIt()) return;
         
@@ -900,45 +993,56 @@ class myDesign {
             $parentObj = $fmEdit;
         
         $objs = myCopyer::pasteFromBuffer($parentObj, $fmEdit);
-        $s    = current($objs);
-        $s    = $s['cmp'];
+		
+		if(!empty($s))
+			$s = current($objs);
+		
+        $s = $s['cmp'];
         
-        foreach ($objs as $el){
-            
-            if (method_exists($el['cmp'],'__updateDesign')) $el['cmp']->__updateDesign();
-            if (method_exists($el['cmp'],'__pasteDesign')) $el['cmp']->__pasteDesign();
-            
-            //if (count($objs)<=12)
-                $myInspect->addItem($el['cmp']);
-            
-            $_sc->addTarget($el['cmp']);
-            
-            foreach ($el['childs'] as $x=>$child){
-                    
-                if (method_exists($child,'__updateDesign')) $child->__updateDesign();
-                if (method_exists($child,'__pasteDesign')) $child->__pasteDesign();
-                $myInspect->addItem($child);
-                //if ($child instanceof TTabSheet) pre($child);
-                $_sc->registerTarget($child);
-            }
-        }
+		if(!empty($objs))
+			foreach ($objs as $el) {
+				
+				if (method_exists($el['cmp'], '__updateDesign')) 
+					$el['cmp']->__updateDesign();
+				if (method_exists($el['cmp'], '__pasteDesign')) 
+					$el['cmp']->__pasteDesign();
+				
+				//if (count($objs)<=12)
+					$myInspect->addItem($el['cmp']);
+				
+				$_sc->addTarget($el['cmp']);
+				
+				if(!empty($el['childs'])) {
+					foreach ($el['childs'] as $x => $child) {
+							
+						if (method_exists($child, '__updateDesign')) 
+							$child->__updateDesign();
+						if (method_exists($child, '__pasteDesign')) 
+							$child->__pasteDesign();
+						
+						$myInspect->addItem($child);
+						$_sc->registerTarget($child);
+					}
+				}
+			}
         
-        if ($s){
-            
+        if ($s)
+		{
             $myEvents->generate($s);
-            $myProperties->generate($s, c('fmPropsAndEvents->tabProps',1));
+            $myProperties->generate($s, c('fmPropsAndEvents->tabProps'));
             self::keyCopy();
         }
         
         myVars::set(false, '__sizeAndMove');
+		
         if ($objs)
             self::keyCopy();
         
         return;
     }
     
-    static function keyCut(){
-        
+    static function keyCut()
+	{
         myVars::set(0, 'popupShow');
         //if (!self::canDoIt()) return;
         
@@ -949,8 +1053,8 @@ class myDesign {
         myInspect::generate($fmEdit);
     }
     
-    static function szRefresh(){
-    
+    static function szRefresh()
+	{
         global $fmEdit, $_FORMS, $formSelected, $_sc,
                 $targetSelected, $myEvents, $myProperties;
         
@@ -960,7 +1064,7 @@ class myDesign {
         foreach ($targets as $el)
             $components[] = $el->name;
        
-        lockWindowUpdate(c('fmPropsAndEvents->tabProps',1)->handle);
+        lockWindowUpdate(c('fmPropsAndEvents->tabProps')->handle);
         myUtils::saveForm();
         myUtils::loadForm($_FORMS[$formSelected]);
         
@@ -971,36 +1075,57 @@ class myDesign {
         $el = $fmEdit->findComponent($selectedName);
         myVars::set($el->self,'targetSelected');
         $myEvents->generate($el);
-        $myProperties->generate($el->self, c('fmPropsAndEvents->tabProps',1));
+        $myProperties->generate($el->self, c('fmPropsAndEvents->tabProps'));
         lockWindowUpdate(0);
     }
     
-    static function toFront(){
-        
+    static function toFront()
+	{
         myVars::set(0, 'popupShow');
         
         global $_sc;
-        $components = $_sc->targets_ex;
-        foreach ($components as $el){
+
+        foreach ($_sc->targets_ex as $el)
             $el->toFront();
-        }
         
     }
     
-    static function toBack(){
-        
+    static function toBack()
+	{
         myVars::set(0, 'popupShow');
         
         global $_sc;
-        $components = $_sc->targets_ex;
-        foreach ($components as $el){
+
+        foreach ($_sc->targets_ex as $el)
             $el->toBack();
-        }
         
     }
-    
-    static function tabFormClick($self, $button, $shift, $x, $y){
+	
+    static function findComponent()
+	{
+        myVars::set(0, 'popupShow');
         
+        global $_sc, $fmEdit;
+		
+		$name = inputText(t('Find component'), t('Component name'), '', false);
+		
+		if ($name != mrCancel)
+        if ($name = trim ($name))
+		{
+			if (is_object ($fmEdit->findComponent($name)))
+			{
+				$_sc->clearTargets();
+				$_sc->addTarget ($fmEdit->findComponent($name));
+			} 
+			else {
+				MessageBox(t('Component not found!'), '', MB_ICONERROR);
+			}
+		}
+        
+    }
+	
+    static function tabFormClick($self, $button, $shift, $x, $y)
+	{
         global $_FORMS, $formSelected, $historyIndex;
         
         $index_ex = c('fmMain->tabForms')->indexOfTabXY($x, $y);
@@ -1008,7 +1133,8 @@ class myDesign {
         
         $index = c('fmMain->tabForms')->tabIndex;
         
-        if ($index == $formSelected) return false;
+        if ($index == $formSelected) 
+			return false;
         
         myUtils::saveForm();
         $formSelected = $index;
@@ -1016,57 +1142,45 @@ class myDesign {
         $historyIndex = 0;
     }
     
-    static function objsInspectEdited($self, $item, &$s){
-        
-        
+    static function objsInspectEdited($self, $item, &$s)
+	{
         global $fmEdit, $myInspect;
         
-        if (!eregi('^[a-z]{1}[a-z0-9\_]*$',$s))
-                return $s = (_c($item)->caption);
+        if (!eregi('^[a-z]{1}[a-z0-9\_]*$', $s))
+            return $s = (_c($item)->caption);
         
         $obj = $myInspect->getObj(_c($item));
         $last = $obj->name;
         $obj->name = $s;
         $myInspect->refreshItem($obj);
         
-        if ($last==$obj->name){
+        if ($last == $obj->name){
             $s = $last;
         }
-    }
+    }   
     
-    
-    static function refreshForm(){
-        
+    static function refreshForm()
+	{
         global $fmEdit, $_sc;
         $fmEdit->repaint();
         $_sc->clearTargets();
         myDesign::formProps();
     }
-    
-    static function lockEditForm($self,$w,$h,$can){
-        
-    }
-    
-    static function resizeEditForm($self){
-        
+
+    static function resizeEditForm($self)
+	{
         global $fmEdit;
         
-        c('fmMain->shapeSize',1)->w = $fmEdit->w + 17;
-        c('fmMain->shapeSize',1)->h = $fmEdit->h + 17; 
+        c('fmMain->shapeSize')->w = $fmEdit->w + 17;
+        c('fmMain->shapeSize')->h = $fmEdit->h + 17; 
     }
     
-    static function itViewsPopup($self){
-        
+    static function itViewsPopup($self)
+	{
         c('fmMain->it_components')->checked = c('fmMain->pComponents')->visible;
         c('fmMain->it_objectinspector')->checked = c('fmMain->pInspector')->visible;
         c('fmMain->it_props')->checked = c('fmMain->pProps')->visible;
         c('fmMain->it_debuginfo')->checked = c('fmMain->pDebugWindow')->visible;
     }
-    
-    
-    static function inspect($self){
-        
-        $form = c('fmInspect');
-        $form->show();
-    }
+
 }

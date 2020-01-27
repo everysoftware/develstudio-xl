@@ -5,8 +5,8 @@ class complete_var_Hints {
     
     
     // возвращаем список для инлайна
-    function getList($lineText){
-        
+    function getList ($lineText)
+	{
         global $_FORMS, $formSelected, $funcInfos, $addFuncs;
         
         $arr['item']   = '';
@@ -17,15 +17,16 @@ class complete_var_Hints {
         $var    = substr($lineText,0, strlen($lineText)-strlen($exText)-2); // "->" -2
         $method = substr($exText, 0, strlen($method)-1); // убираем скобку в конце
         
-        $class = complete_Var_Props::getVarClass($var);
+        $class = complete_Var_Props::getVarClass ($var);
         
-        if (!$class) return;
+        if (!$class) 
+			return;
         
-        $methods = array_merge( myProperties::getMethodsInfo($class), complete_Props::getDynMethodsInfo($class));
-        foreach ($methods as $func){
-            
-            if ($func['PROP']==$method){
-                
+        $methods = array_merge(myProperties::getMethodsInfo($class), complete_Props::getDynMethodsInfo($class));
+        foreach ($methods as $func)
+		{
+            if ($func['PROP'] == $method)
+			{
                 if ($func['INLINE']){
                     $arr['item'] = '->'.$func['INLINE'];
                     $arr['item'] = str_replace(',',';', $arr['item']);
@@ -43,6 +44,6 @@ class complete_var_Hints {
             }
         }
         
-            return false;
+        return false;
     }
 }

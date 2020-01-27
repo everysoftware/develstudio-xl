@@ -1,9 +1,8 @@
 <?
 
 
-class myProperties {
-    
-    
+class myProperties 
+{
     public $panels; // панель свойств компонентов...
     
     public $params;
@@ -13,9 +12,65 @@ class myProperties {
     public $selObj;
     
     public $last_class;
-    
-    function VSFormClick($self){
+	
+	// Ќова€ ф-и€, тип свойтсв: List
+   function createXList(&$param, $class){
         
+        $edt = new TNxButtonItem;
+        $edt->caption = $param['CAPTION'];
+        
+        if ($param['ADD_GROUP'])
+            $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
+		elseif ($param['IS_GUTTER'])
+			$edt = _c($this->panels[$class]['GROUP_GUTTER']->add($edt, $param['CAPTION']));
+        else
+            $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
+        
+        $edt->loadPicture(myImages::get24('Pick'));
+        $edt->buttonWidth = 19;
+		if(trim($param['REAL_PROP'])>'')
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+        $edt->showHint = true;
+        $edt->onButtonClick = 'myProperties::VSListClick';
+        
+        $this->params[$class][$edt->self] =& $param; 
+        $this->elements[$edt->self] = $param;
+    }   
+	
+	
+	
+    function VSListClick($self){
+       
+        global $myProperties, $_sc, $fmEdit;
+        
+        $param = $myProperties->elements[ $self ];
+        $prop  = $param['PROP'];
+		$textto = $param['VALUES'];
+        
+        $dlg = new TListDialog();
+        $dlg->set_value($myProperties->selObj->$prop , $textto );
+        
+        if ($dlg->execute()){
+            
+            $newProp = $dlg->value;
+            $targets = count($_sc->targets_ex) ? $_sc->targets_ex : array($fmEdit);
+
+            foreach ($targets as $link=>$el){
+                if ($el->link_self) $el = _c($el->link_self);
+                $el->$prop = $newProp;
+            }
+            
+            //self::setFontDsgn(_c($self), $font);
+            $_sc->update();  // fix bug
+        }
+        
+        $dlg->free();
+    }  	
+	
+    function VSFormClick($self)
+	{
         global $myProperties, $_sc, $fmEdit;
         
         $param = $myProperties->elements[ $self ];
@@ -24,15 +79,15 @@ class myProperties {
         $form = c($param['PROP']);
     
         self::formShow($self, $form);
-        if ($form->showModal()==mrOk){
-            
+        if ($form->showModal() == mrOk)
+		{
             self::formSelect($self, $form);
         }
         
     }
     
-    function VSImageClick($self){
-        
+    function VSImageClick($self)
+	{
         global $myProperties, $_sc, $fmEdit;
         
         $param = $myProperties->elements[ $self ];
@@ -74,7 +129,7 @@ class myProperties {
         
         $dlg = new TObjectsDialog;
         
-        if ($dlg->execute(false,'',true)){
+        if ($dlg->execute(false, '', true)){
             
             $obj = _c($self);
             $value = $dlg->value;
@@ -97,34 +152,39 @@ class myProperties {
         $prop  = $param['PROP'];
         
         $dlg = new TSizesDialog;
-        $dlg->setSizeControl( '_sc' );
-        $dlg->setObject( $myProperties->selObj );
+        $dlg->setSizeControl('_sc');
+        $dlg->setObject($myProperties->selObj);
         
         if ($dlg->execute()){
             
         }
+		
         $_sc->update();  // fix bug
         $dlg->free();
     }
     
-    function VSFontClick($self){
-       
+    function VSFontClick($self)
+	{
         global $myProperties, $_sc, $fmEdit;
         
-        $param = $myProperties->elements[ $self ];
+        $param = $myProperties->elements[$self];
         $prop  = $param['PROP'];
         
         $dlg = new TFontDialog;
-        $dlg->font->assign( $myProperties->selObj->$prop );
+        // $dlg->font->assign(eval('return $myProperties->selObj->'.$prop.';'));
+		$dlg->font->assign($myProperties->getProp($prop));
         
-        if ($dlg->execute()){
-            
+        if ($dlg->execute())
+		{
             $font  = $dlg->font;
-            $targets = count($_sc->targets_ex) ? $_sc->targets_ex : array($fmEdit);
+            $targets = sizeof($_sc->targets_ex) ? $_sc->targets_ex : array($fmEdit);
 
-            foreach ($targets as $link=>$el){
-                if ($el->link_self) $el = _c($el->link_self);
-                $el->$prop->assign($font);
+            foreach ($targets as $link => $el)
+			{
+                if ($el->link_self) 
+					$el = _c($el->link_self);
+				
+                eval('$el->'.$prop.'->assign($font);');
             }
             
             self::setFontDsgn(_c($self), $font);
@@ -133,6 +193,14 @@ class myProperties {
         
         $dlg->free();
     }
+	
+	function getProp ($prop)
+	{
+		global $myProperties;
+		
+		// костыль чтобы работало.
+		return eval('return $myProperties->selObj->'.$prop.';');
+	}
     
     function VSColorClick($self){
        
@@ -142,20 +210,22 @@ class myProperties {
         $prop  = $param['PROP'];
         
         $dlg = new TDMSColorDialog;
-        $dlg->color = $myProperties->selObj->$prop;
+        $dlg->color = $myProperties->getProp($prop);
         
-        $x = cursor_real_x($dlg->form,10);
-        $y = cursor_real_y($dlg->form,10);
+        $x = cursor_real_x($dlg->form, 10);
+        $y = cursor_real_y($dlg->form, 10);
         
         if ($dlg->execute($x, $y)){
             
             $color  = $dlg->color;
+
             $targets = count($_sc->targets_ex) ? $_sc->targets_ex : array($fmEdit);
             myHistory::add($targets, $prop);
             
             foreach ($targets as $link=>$el){
                 if ($el->link_self) $el = _c($el->link_self);
-                $el->$prop = $color;
+				// pre($prop, $color);
+                eval('$el->'.$prop.' = $color;');
             }
             
             self::setColorDsgn(_c($self), $color);
@@ -167,7 +237,7 @@ class myProperties {
     
     function VSMenuClick($self){
         
-        global $myProperties, $toSetProp, $_sc;
+        global $myProperties, $toSetProp, $_sc, $fmEdit; //, $fmEdit
         if ($toSetProp) return;
         
         $param = $myProperties->elements[ $self ];
@@ -197,7 +267,7 @@ class myProperties {
     
     function VSButtonClick($self){
         
-        global $myProperties, $toSetProp, $_sc;
+        global $myProperties, $toSetProp, $_sc, $fmEdit; // $fmEdit ++
         if ($toSetProp) return;
         
         clearEditorHotKeys();
@@ -206,20 +276,22 @@ class myProperties {
         $prop  = $param['PROP'];
         
         $dlg = new TTextDialog;
-        $dlg->value = $myProperties->selObj->$prop;
-        
+        $dlg->value = $myProperties->getProp($prop);
+
         if ($dlg->execute()){
-            
             c($self)->value = $dlg->value;
             $value = $dlg->value; // f.b.
             
             $targets = count($_sc->targets_ex) ? $_sc->targets_ex : array($fmEdit);
             myHistory::add($targets, $prop);
             
-                foreach ($targets as $self=>$el){
-                    if ($el->link_self) $el = _c($el->link_self);
-                    $el->$prop = $value;
-                }
+			foreach ($targets as $self => $el)
+			{
+				if ($el->link_self) 
+					$el = _c($el->link_self);
+				
+				eval('$el->'.$prop.' = $value;');
+			}
             
             $_sc->update();  // fix bug
         }
@@ -227,77 +299,83 @@ class myProperties {
         $dlg->free();
     }
     
-    function VSEdit($self, $link, $value, $CAN){
-        
+    function VSEdit($self, $link, $value, $CAN)
+	{
         global $myProperties, $_sc, $fmEdit, $toSetProp;
-        if ($toSetProp) return;
+		
+        if ($toSetProp) 
+			return;
         
         clearEditorHotKeys();
         
-        $param = $myProperties->elements[ $link ];
+        $param = $myProperties->elements[$link];
         $prop  = $param['PROP'];
         
         
-        if ($param['TYPE']=='font'){
+        if ($param['TYPE'] == 'font')
+		{
             
-            $font = $myProperties->selObj->$prop;    
-            
+            // $font = $myProperties->selObj->$prop;    
+            $font = $myProperties->getProp($prop);
+			
             self::setFontDsgn(c($link), $font);
             return false;
         }
         
-        if ($param['TYPE']=='color'){
-            
-            $color = $myProperties->selObj->$prop;    
+        if ($param['TYPE'] == 'color')
+		{
+            $color = $myProperties->getProp($prop);
             
             self::setColorDsgn(c($link), $color);
             return false;
         }
         
-        if ($param['TYPE']=='sizes'){
-            
-            $color = $myProperties->selObj->$prop;    
+        if ($param['TYPE'] == 'sizes')
+		{
+            $color = $myProperties->getProp($prop);    
             
             c($link)->value = '('.t('Sizes & Position').')';
             return false;
         }
         
-        if (substr($param['PROP'],0,6)=='cursor'){
+        if (substr($param['PROP'], 0, 6) == 'cursor')
+		{
             
             $value = constant($value);
-        } elseif ($param['TYPE']=='combo'){
-            
-			
-            if ( $param['NO_CONST'] )
-                $value = array_search($value,$param['VALUES']);
+        } elseif ($param['TYPE']=='combo')
+		{
+            /* if ($param['NO_CONST'])
+                $value = array_search($value, $param['VALUES']);
             else {
                 $value = constant($value);
-            }
+            } */
 			
+			$value = $param['NO_CONST'] ? array_search($value, $param['VALUES']) : constant($value);
         }
 				
-        if ($param['PROP']=='modalResult'){
-            
-			if ( !is_numeric($value) ) // fix
-            $value = constant($value);
+        if ($param['PROP']=='modalResult')
+		{
+			if (!is_numeric($value)) // fix
+				$value = constant($value);
         }
 		
 	
-        if ($param['TYPE']=='form'){
-            
+        if ($param['TYPE'] == 'form')
+		{
             c($link)->value  = '('.t('Properties').')';
             return;
         }
         
-        if ($param['PROP']=='name'){
-            
+        if ($param['PROP'] == 'name')
+		{
             global $myProperties;
             $obj = $myProperties->selObj;    
             
             //myHistory::add($obj, $prop);
             
 		
-	    if (!eregi('^[a-z]{1}[a-z0-9\_]*$',$value)){
+			if (!eregi('^[a-z]{1}[a-z0-9\_]*$', $value))
+			{
                 c($link)->value = $value;
                 return;
             }
@@ -309,9 +387,9 @@ class myProperties {
             $targets = count($_sc->targets_ex) ? $_sc->targets_ex : array($fmEdit);
             myHistory::add($targets, $prop);
 			
-            foreach ($targets as $self=>$el){
-                
-                $el->$prop = $value;
+            foreach ($targets as $self => $el)
+			{
+                eval('$el->'.$prop.' = $value;');
             }
             
             $_sc->update();  // fix bug
@@ -321,14 +399,17 @@ class myProperties {
         }
     }
     
-    function VSBarClick($self, $prop, $index){
-        
+    function VSBarClick($self, $prop, $index)
+	{
         global $myProperties, $_sc, $fmEdit, $toSetProp;
-        if ($toSetProp) return;
+		
+        if ($toSetProp) 
+			return;
         
-        $param = $myProperties->elements[ $prop ];
+        $param = $myProperties->elements[$prop];
         
-        if ($param['TYPE']!='check') return;
+        if ($param['TYPE'] != 'check') 
+			return;
         
         $value = _c($prop)->value === t('Yes') ? true : false;
         
@@ -336,15 +417,20 @@ class myProperties {
         $targets = count($_sc->targets_ex) ? $_sc->targets_ex : array($fmEdit);
         myHistory::add($targets, $prop);
         
-        foreach ($targets as $self=>$el){
-            if ($el->link_self) $el = _c($el->link_self);
-            $el->$prop = $value;
+        foreach ($targets as $self=>$el)
+		{
+            if ($el->link_self) 
+				$el = _c($el->link_self);
+			
+            eval('$el->'.$prop.' = $value;');
         }
-        $_sc->update();  // fix bug
+		
+		if ($_sc instanceof TSizeCtrl)
+			$_sc->update();  // fix bug
     }
     
-    function formSelect($self, $form){
-        
+    function formSelect($self, $form)
+	{
         global $myProject, $fmEdit, $formSelected, $_FORMS;
         
         $position     = $form->findComponent('c_position')->items->selected;
@@ -382,9 +468,9 @@ class myProperties {
         myProject::saveFormInfo();
     }
     
-    
-    function formShow($self, $form, $x = true){
-        
+
+    function formShow($self, $form, $x = true)
+	{
         global $myProject, $formSelected, $_FORMS, $fmEdit;
         
         $c_position   = $form->findComponent('c_position');
@@ -415,12 +501,13 @@ class myProperties {
         
         $info = $myProject->formsInfo[$_FORMS[$formSelected]];
         
-        if ($info['position']){
+        if ($info['position'])
+		{
             $c_position->items->selected    = $info['position'];
             $c_windowState->items->selected = $info['windowState'];
             $c_formstyle->items->selected   = $info['formStyle'];
             $c_borderstyle->items->selected   = $info['borderStyle'];
-            
+			
             $c_visible->checked      = (bool)$info['visible'];
             $c_noload->checked       = (bool)$info['noload'];
             $i_close->checked        = $info['i_close'];
@@ -430,6 +517,7 @@ class myProperties {
             $c_position->items->selected    = 'poDesigned';
             $c_windowState->items->selected = 'wsNormal';
             $c_formstyle->items->selected   = 'fsNormal';
+			$c_borderstyle->items->selected = 'bsSizeable'; // fix bug
             $c_visible->checked = false;
             $c_noload->checked = false;
             $i_close->checked   = true;
@@ -441,174 +529,185 @@ class myProperties {
     
     function setFontDsgn($obj, $font){
         
-        $obj->valueFont('name',$font->name);
-        $obj->valueFont('color',$font->color);
-        $obj->valueFont('style',$font->style);
-        $obj->valueFont('charset',$font->charset);
-                
-        $obj->value = $font->name. ','. $font->size .','. toHTMLColor($font->color);
+        $obj->valueFont('name', $font->name);
+        $obj->valueFont('color', $font->color);
+        $obj->valueFont('style', $font->style);
+        $obj->valueFont('charset', $font->charset);
+        $obj->valueFont('pitch', $font->pitch); 
+		$obj->valueFont('orientation', $font->orientation); 
+		$obj->valueFont('height', $font->height); 
+		
+        $obj->value = "{$font->name}, {$font->size} px";
     }
     
     function setColorDsgn($obj, $color){
         
-        $obj->valueFont('color',$color);
-        $obj->value = '['.toHTMLColor($color).']';
+        $obj->valueFont('color', $color);
+        $obj->value = toHTMLColor($color);
+		
     }
     
-    function updateProps(){
-        
+    function updateProps()
+	{
         global $myProperties;
+		
         $myProperties->_setProps(true);
     }
     
-    function _setProps($update = false){
-        
+    function _setProps($update = false)
+	{
         global $_c, $toSetProp;
         $toSetProp = true;
         
         $elements = $this->params[$this->selObj->className];
         
-        foreach ($elements as $self=>$param){
-            
-            if (!$param['TYPE']) continue;
-            
-            if ($update){
-                if (in_array($param['PROP'],array('x','y','w','h','name')) )
-                    $param['UPDATE_DSGN'] = true;
-            }
-            
-            if ($update && !$param['UPDATE_DSGN']) continue;
-            
-            $prop = is_array($param['PROP']) ? $param['PROP'][0] : $param['PROP'];
-            $value = $this->selObj->$prop;
-            
-            $obj = _c($self);
-            
-             
-            if ($param['TYPE']=='combo'){
-                
-                if (substr($param['PROP'],0,6)=='cursor'){
-                    
-                    if (is_string($value))
-                        $index = array_search(constant($value), array_keys($GLOBALS['cursors_meta']));
-                    else
-                        $index = array_search($value, array_keys($GLOBALS['cursors_meta']));
-                    $value = $index;
-                }
-                    
-                if (ereg('^([0-9]+)$',$value)){
-                    $value = (int)$value;
-                    $i = -1;
-                    foreach ($param['VALUES'] as $key => $el){
-                        
-                        $i++;
-                        if ($key == $value) break;
-                    }
-                    
-                    $obj->itemIndex = $i;
-                } else {
-                    if ($param['NO_CONST']){
-                        $lines = explode(_BR_,$obj->text);
-                        $k     = array_search($value, $lines);
-                        
-                        $obj->itemIndex = $k;
-                    }
-                    else
-                        $obj->itemIndex = $_c->$value;
-                }
-            } elseif ($param['TYPE']=='scombo'){
-                
-                $obj->itemIndex = constant($value);
-                
-            } elseif ($param['TYPE']=='check') {
-                
-                $obj->value = $value ? t('Yes') : t('No');
-                //$obj->itemIndex = $value ? 0 : 1;
-               
-            } elseif ($param['TYPE']=='image'){
-                
-                $ovalue = $this->selObj->$prop;
-                
-                if ($ovalue)
-                if (!$ovalue->isEmpty())
-                    $obj->value = '(' . t('image') . ')';
-                else
-                    $obj->value = '(' . t('None') . ')';
-                    
-                
-            } elseif ($param['TYPE']=='font'){
-                
-                self::setFontDsgn($obj, $this->selObj->$prop);
-                
-            } elseif ($param['TYPE']=='color'){
-                
-                self::setColorDsgn($obj, $this->selObj->$prop);
-                
-            } elseif ($param['TYPE']=='form') {
-                
-                $obj->value = '('.t('Properties').')';
-                
-            } elseif ($param['TYPE']=='sizes') {
-                
-                $obj->value = '('.t('Sizes & Position').')';
-                
-            } elseif ($param['TYPE']=='hotkey') {
-                $obj->value = $this->selObj->$prop;
-                
-            } elseif ($param['TYPE']=='components'){
-                
-                $obj->value = $this->selObj->$prop;
-                //$obj->inText = $this->selObj->$prop;
-                /*global $_FORMS, $formSelected;
-                $forms = myProject::getFormsObjects();
-                $items = array();
-                
-                if ($param['ONE_FORM']){
-                    
-                    foreach ($forms[$_FORMS[$formSelected]] as $x)
-                       $items[] = ($x['NAME']); 
-                } else {
-                    
-                    foreach ($forms as $form=>$objs){
-                        $items[] = ($form);
-                        foreach ($objs as $x)
-                            $items[] = ($form.'->'.$x['NAME']);
-                    }
-                }
-                
-                $obj->text = $items;
-                $obj->value = $this->selObj->$prop;*/
-                
-            } elseif ($param['TYPE']=='files') {
-                
-                $items = array();
-                
-                global $projectFile;
-                $files = findFiles(dirname($projectFile), $param['EXT'], $param['RECURSIVE'], true);
-                
-                foreach ($files as $file){
-                    $file = str_replace(array(dirname($projectFile),'//'),array('','//'), $file);
-                    if ($file[0]=='/')
-                        $file[0] = ' '; $file = ltrim($file);
-                    
-                    if (!in_array($file, $items))
-                        $items[] = $file;
-                }
-                
-                $obj->text  = $items;
-                $obj->value = $this->selObj->$prop;
-            
-            } else {
-                //$obj->text = $this->selObj->$prop;
-                $obj->value = (string)$this->selObj->$prop;
-            }
-            
-        }
+		if(!empty($elements))
+		{
+			foreach ($elements as $self => $param)
+			{
+				if (!$param['TYPE']) 
+					continue;
+				
+				if ($update)
+				{
+					if (in_array($param['PROP'], array('x', 'y', 'w', 'h', 'name')))
+						$param['UPDATE_DSGN'] = true;
+				}
+				
+				if ($update && !$param['UPDATE_DSGN']) 
+					continue;
+				
+				$prop = is_array($param['PROP']) ? $param['PROP'][0] : $param['PROP'];
+				if ($prop) // fix bug syntax error, unexpected ';', expecting T_STRING or T_VARIABLE or '{' or '$
+					$value = $this->getProp($prop);
+				
+				$obj = _c($self);
+
+				if ($param['TYPE'] == 'combo')
+				{
+					if (substr($param['PROP'], 0, 6) == 'cursor')
+					{
+						if (is_string($value))
+							$index = array_search(constant($value), array_keys($GLOBALS['cursors_meta']));
+						else
+							$index = array_search($value, array_keys($GLOBALS['cursors_meta']));
+						
+						$value = $index;
+					}
+						
+					if (preg_match('/^([0-9]+)$/', $value))
+					{
+						$value = (int) $value;
+						$i = -1;
+						
+						foreach ($param['VALUES'] as $key => $el)
+						{
+							$i++;
+							if ($key == $value) break;
+						}
+						
+						$obj->itemIndex = $i;
+						
+					} else {
+						if ($param['NO_CONST'])
+						{
+							$lines = explode(_BR_, $obj->text);
+							$k     = array_search($value, $lines);
+							
+							$obj->itemIndex = $k;
+						}
+						else
+							$obj->itemIndex = $_c->$value;
+					}
+				} elseif ($param['TYPE'] == 'scombo')
+				{
+					$obj->itemIndex = constant($value);
+					
+				} elseif ($param['TYPE']=='check') 
+				{
+					$obj->value = $value ? t('Yes') : t('No');
+				   
+				} elseif ($param['TYPE']=='image'){
+					
+					$ovalue = $this->selObj->$prop;
+					
+					if ($ovalue)
+					if (!$ovalue->isEmpty())
+						$obj->value = '(' . t('image') . ')';
+					else
+						$obj->value = '(' . t('None') . ')';
+						
+					
+				} elseif ($param['TYPE']=='font')
+				{
+					
+					self::setFontDsgn($obj, $this->getProp($prop));
+					
+				} elseif ($param['TYPE']=='color')
+				{
+					self::setColorDsgn($obj, $this->getProp($prop));
+
+				} elseif ($param['TYPE'] == 'form') 
+				{
+					
+					$obj->value = '('.t('Properties').')';
+					
+				} elseif ($param['TYPE'] == 'sizes') 
+				{
+					
+					$obj->value = '('. t('Sizes & Position') .')';
+					
+				} elseif ($param['TYPE'] == 'hotkey') 
+				{
+					$obj->value = $this->selObj->$prop;
+					
+				} elseif ($param['TYPE'] == 'components')
+				{
+					
+					$obj->value = $this->selObj->$prop;
+					
+				} elseif ($param['TYPE'] == 'files') 
+				{
+					$items = array();
+					
+					global $projectFile;
+					$dir = $param['DIR'] ? $param['DIR'] : dirname($projectFile);
+					
+					
+					$files = findFiles($dir, $param['EXT'], $param['RECURSIVE'], true);
+					
+					foreach ($files as $file)
+					{
+						$file = str_replace(array($dir, '//'), array('', '//'), $file);
+						
+						if ($file[0] == '/')
+							$file[0] = ' '; $file = ltrim($file);
+						
+						if (!in_array($file, $items))
+							$items[] = $file;
+					}
+					
+					$obj->text  = $items;
+
+					if ($obj->value) // fixed!!!
+						$this->selObj->$prop = $obj->value;
+				
+					$obj->value = $this->selObj->$prop;
+				
+				} else {
+					// (string)
+					$obj->value = $this->getProp($prop);
+				}
+				
+			}
+		
+		}
         
         $toSetProp = false;
     }
     
-    function setProps(){
+    function setProps()
+	{
         global $myProperties; $myProperties->_setProps();
         //setTimeout(25, 'global $myProperties; $myProperties->_setProps()');
     }
@@ -624,14 +723,21 @@ class myProperties {
         $edt = new TNxButtonItem;
         $edt->caption = $param['CAPTION'];
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
+		elseif (isset($param['IS_GUTTER']))
+			$edt = _c($this->panels[$class]['GROUP_GUTTER']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
         $edt->loadPicture(myImages::get24('Pick'));
         $edt->buttonWidth = 19;
-        $edt->hint = $param['CAPTION'];
+        // $edt->hint = $param['CAPTION'];
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
         $edt->onButtonClick = 'myProperties::VSButtonClick';
         
@@ -644,14 +750,19 @@ class myProperties {
         
         $edt = new TNxButtonItem;
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
         $edt->loadPicture(myImages::get24('Pick'));
         $edt->buttonWidth = 19;
-        $edt->hint = $param['CAPTION'];
+        // $edt->hint = $param['CAPTION'];
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
         //$edt->readOnly = true;
         $edt->onButtonClick = 'myProperties::VSMenuClick';
@@ -665,14 +776,19 @@ class myProperties {
         
         $edt = new TNxButtonItem;
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
         $edt->loadPicture(myImages::get24('Pick'));
         $edt->buttonWidth = 19;
-        $edt->hint = $param['CAPTION'];
+        // $edt->hint = $param['CAPTION'];
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
         $edt->value  = '('.t('Properties').')';
         
@@ -686,14 +802,21 @@ class myProperties {
         
         $edt = new TNxButtonItem;
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
+		elseif (isset($param['IS_GUTTER']))
+			$edt = _c($this->panels[$class]['GROUP_GUTTER']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
         $edt->loadPicture(myImages::get24('Pick'));
         $edt->buttonWidth = 19;
-        $edt->hint = $param['CAPTION'];
+        // $edt->hint = $param['CAPTION'];
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
         
         $edt->onButtonClick = 'myProperties::VSColorClick';
@@ -705,13 +828,20 @@ class myProperties {
     function createXFont(&$param, $class){
         
         $edt = new TNxButtonItem;
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
+		elseif (isset($param['IS_GUTTER']))
+			$edt = _c($this->panels[$class]['GROUP_GUTTER']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
         
-        $edt->hint = $param['CAPTION'];
+        // $edt->hint = $param['CAPTION'];
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+
         $edt->showHint    = true;
         $edt->buttonWidth = 19;
         $edt->value       = '('. t('Font options') .')';
@@ -727,21 +857,30 @@ class myProperties {
     function createXNumber(&$param, $class){
         
         $edt = new TNxSpinItem;
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
+		elseif (isset($param['IS_GUTTER']))
+			$edt = _c($this->panels[$class]['GROUP_GUTTER']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
-        if ($class == 'TForm'){
+        if ($class == 'TForm')
+		{
             global $propFormW, $propFormH;
             
-            if ($param['PROP']=='clientWidth')
+            if ($param['PROP'] == 'clientWidth')
                 $propFormW = $edt;
-            if ($param['PROP']=='clientHeight')
+			
+            if ($param['PROP'] == 'clientHeight')
                 $propFormH = $edt;
         }
         
-        $edt->hint = $param['CAPTION'];
+        // $edt->hint = $param['CAPTION'];
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
         
         $this->params[$class][$edt->self] =& $param;
@@ -753,14 +892,19 @@ class myProperties {
         $edt = new TNxButtonItem;
         $edt->caption = $param['CAPTION'];
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
         $edt->loadPicture(myImages::get24('Pick'));
         $edt->buttonWidth = 19;
-        $edt->hint = $param['CAPTION'];
+        // $edt->hint = $param['CAPTION'];
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
         $edt->onButtonClick = 'myProperties::VSButtonClick';
         
@@ -773,14 +917,20 @@ class myProperties {
         $edt = new TNxButtonItem;
         $edt->caption = $param['CAPTION'];
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
         $edt->loadPicture(myImages::get24('Pick'));
         $edt->buttonWidth = 19;
-        $edt->hint = $param['CAPTION'];
+        // $edt->hint = $param['CAPTION'];
+		
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
         $edt->value       = '('. t('None') .')';
         
@@ -795,16 +945,23 @@ class myProperties {
         $edt = new TNxComboBoxItem;
         $edt->caption = $param['CAPTION'];
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
+		elseif (isset($param['IS_GUTTER']))
+			$edt = _c($this->panels[$class]['GROUP_GUTTER']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
         
         if (count($param['VALUES']))
             $edt->text = $param['VALUES'];
-        
-        $edt->hint = $param['CAPTION'];
+		
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";        
+        // $edt->hint = $param['CAPTION'];
+
         $edt->showHint = true;
         //_c($tmp)->onButtonClick = 'myProperties::VSButtonClick';
         $this->params[$class][$edt->self] =& $param;
@@ -832,12 +989,17 @@ class myProperties {
       
         $edt = new TNxButtonItem;
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
-        $edt->hint = $param['CAPTION'];   
+        // $edt->hint = $param['CAPTION'];   
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint    = true;
         $edt->buttonWidth = 19;
         $edt->loadPicture(myImages::get24('Pick'));
@@ -853,12 +1015,17 @@ class myProperties {
         $edt = new TNxComboBoxItem;
         $edt->caption = $param['CAPTION'];
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
-        $edt->hint = $param['CAPTION'];
+        //$edt->hint = $param['CAPTION'];
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
 
         $this->params[$class][$edt->self] =& $param;
@@ -869,8 +1036,10 @@ class myProperties {
         
         $edt = new TNxCheckBoxItem;
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
+		elseif (isset($param['IS_GUTTER']))
+			$edt = _c($this->panels[$class]['GROUP_GUTTER']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
@@ -879,7 +1048,12 @@ class myProperties {
         $edt->TextKind = 'tkCustom';
         $edt->TrueText = t('Yes');
         $edt->FalseText = t('No');
-        $edt->hint = $param['CAPTION'];
+		
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint = true;
         
         //_c($tmp)->onButtonClick = 'myProperties::VSButtonClick';
@@ -891,17 +1065,21 @@ class myProperties {
         
         $edt = new TNxButtonItem;
         
-        if ($param['ADD_GROUP'])
+        if (isset($param['ADD_GROUP']))
             $edt = _c($this->panels[$class]['GROUP_ADD']->add($edt, $param['CAPTION']));
+		elseif (isset($param['IS_GUTTER']))
+			$edt = _c($this->panels[$class]['GROUP_GUTTER']->add($edt, $param['CAPTION']));
         else
             $edt = _c($this->panels[$class]['GROUP']->add($edt, $param['CAPTION']));
         
-        
-        $edt->hint = $param['CAPTION'];
-        
+		if(isset($param['REAL_PROP']))
+			$edt->hint = $param['CAPTION']." [->{$param['REAL_PROP']}]";
+		else
+			$edt->hint = $param['CAPTION']." [->{$param['PROP']}]";
+		
         $edt->showHint    = true;
         $edt->buttonWidth = 19;
-        $edt->value       = '('.t('Sizes & Position').')';;
+        $edt->value       = '('.t('Sizes & Position').')';
         
         $edt->loadPicture(myImages::get24('Pick'));
         
@@ -994,14 +1172,13 @@ class myProperties {
         myInspect::updateSelected();   
     }
     
-    public function _generateClass($class){
-        
+    public function _generateClass($class)
+	{
         global $componentProps, $fmMain;
-        
-            
-        if (!isset($this->panels[$class])){
-            
-            $panel = new TNextInspector( $fmMain );
+
+        if (!isset($this->panels[$class]))
+		{
+            $panel = new TNextInspector($fmMain);
             $panel->parent = c('fmPropsAndEvents->tabProps');
             $panel->align  = 'alClient';
             $panel->enableVisualStyles = true;
@@ -1017,42 +1194,50 @@ class myProperties {
             $this->panels[$class]['PANEL'] = $panel;
             $this->panels[$class]['GROUP'] = $gr;
                 
-            if ($class!='TForm'){
+            if ($class != 'TForm') 
+			{
                 $componentProps[$class] =
-                array_merge(array(array('CAPTION'=>t('Name'),'TYPE'=>'Name','PROP'=>'name','ADD_GROUP'=>true)),
+                array_merge(array(array('CAPTION'=>t('Name'), 'TYPE'=>'Name', 'PROP'=>'name', 'ADD_GROUP'=>true)),
                             (array)$componentProps[$class]);
+							
                 $componentProps[$class] = array_values($componentProps[$class]);
             }
             
-            if (is_array($componentProps[$class])){
-                    
-                $create_addgr = false;
-            foreach ($componentProps[$class] as &$prop){
-                    
-                if (!$prop['TYPE']) continue;
+            if (is_array($componentProps[$class]))
+			{
+				foreach ($componentProps[$class] as &$prop)
+				{
+					if (isset($prop['TYPE']))
+					if (!$prop['TYPE']) 
+						continue;
+										
+					if (!isset($gr3)/* && $prop['IS_GUTTER']*/ && $class == 'TSynEdit')
+					{
+						$gr3 = new TNxToolbarItem;
+						$gr3->caption = t('gr_gutter');
+						
+						$panel->addItem(null, $gr3);
+						
+						$this->panels[$class]['GROUP_GUTTER'] = $gr3;
+					}
+					
+					if (!isset($gr2) && $prop['ADD_GROUP'])
+					{
+						$gr2 = new TNxToolbarItem;
+						$gr2->caption = t('gr_additional');
+						$panel->addItem(null, $gr2);
+						
+						$this->panels[$class]['GROUP_ADD'] = $gr2;
+					}
+
                 
-                if (!$create_addgr && $prop['ADD_GROUP']){
-                    $gr2 = new TNxToolbarItem;
-                    $gr2->caption = t('gr_additional');
-                    $panel->addItem(null, $gr2);
-                    
-                    $this->panels[$class]['GROUP_ADD'] = $gr2;
-                    $create_addgr = true;
-                }
-                
-                if (method_exists($this,'createX'.$prop['TYPE'])){
-                        
-                        $method = 'createX'.$prop['TYPE'];
-                        $this->$method($prop, $class);
-                        
-                        if ($prop['TYPE']=='font'){
-                            $xprop = array('CAPTION'=>t('Font color'), 'TYPE'=>'color', 'PROP'=>'fontColor');
-                            $method = 'createX'.$xprop['TYPE'];
-                            $this->$method($xprop, $class);
-                        }
-                }
-            }
-            }
+					if (method_exists ($this, 'createX'.$prop['TYPE']))
+					{
+							$method = 'createX'.$prop['TYPE'];
+							$this->$method($prop, $class);
+					} 
+				} 
+			}
                
                 $this->panels[$class]['EL']  = $this->elements;
         }
@@ -1128,7 +1313,9 @@ class myProperties {
     }
     
     static function fixSpliterMoved($self){
-        
-        c('fmPropsAndEvents->tabProps',1)->repaint();
+		if (c('fmPropsAndEvents->tabProps') instanceof DebugClass)
+			return;
+		
+        c('fmPropsAndEvents->tabProps')->repaint();
     }
 }

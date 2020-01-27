@@ -1,13 +1,15 @@
 <?
+
 /*
   
   SoulEngine ImageList Library
   
-  2009 ver 0.2
+  2019 ver 0.3
   
-  Dim-S Software (c) 2009
+  Dim-S Software, Every Software (c) 2019
   
 */
+
 global $_c;
 
 // ImageType
@@ -15,7 +17,7 @@ $_c->itImage = 0;
 $_c->itMask  = 1;
 
 // DrawingStyle
-$_c->setConstList (array('dsFocus', 'dsSelected', 'dsNormal', 'dsTransparent'), 0);
+$_c->setConstList(array('dsNormal', 'dsFocused', 'dsSelected', 'dsTransparent'),0);
 
 class TImageList extends TControl {
     

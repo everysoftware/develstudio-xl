@@ -1,105 +1,116 @@
 <?
 
-class myProject {
-    
+class myProject 
+{
     public $formsInfo;
     public $config;
     public $add_info;
     
-    static function registerFileType(){
-        
+    static function registerFileType()
+	{
         $_e = err_status(false);
-        registerFileType('dvs', dirname(EXE_NAME).'/DevelStudio.exe');
-        registerFileType('msppr', dirname(EXE_NAME).'/DevelStudio.exe');
-        registerFileType('dspak', dirname(EXE_NAME).'/DevelStudio.exe');
-        registerFileType('zipdspak', dirname(EXE_NAME).'/DevelStudio.exe');
-        registerFileType('dvsexe', dirname(EXE_NAME).'/DevelStudio.exe');
+		
+        registerFileType('dvs', dirname(EXE_NAME).'/DevelStudio XL.exe');
+        registerFileType('msppr', dirname(EXE_NAME).'/DevelStudio XL.exe');
+        registerFileType('dspak', dirname(EXE_NAME).'/DevelStudio XL.exe');
+        registerFileType('zipdspak', dirname(EXE_NAME).'/DevelStudio XL.exe');
+        registerFileType('dvsexe', dirname(EXE_NAME).'/DevelStudio XL.exe');
+		
         err_status($_e);
     }
     
-    static function openLsProject(){
-        
+    static function openLsProject()
+	{ 
         global $_PARAMS;
         global $projectFile;
-        
-        //delay(200);
-        setTimeout( 10000, 'myProject::registerFileType()' );
+
+        setTimeout (10000, 'myProject::registerFileType()');
         
         $fileName = replaceSl($_PARAMS[2]);
-        //pre($fileName);
-        if (file_exists($fileName)){
+		$ext = fileExt($fileName);
 
-            if (fileExt($fileName)=='dvs'){
-                if (!self::openFromDVS($fileName)){
+        if (file_exists($fileName))
+		{
+            if ($ext == 'dvs') {
+                if (!self::openFromDVS($fileName)) {
                     myProject::open( $projectFile );
                 }
-            } elseif (fileExt($fileName)=='msppr')
+				
+            } elseif ($ext == 'msppr')
                 self::open($fileName);
-            elseif(fileExt($fileName)=='dspak' || fileExt($fileName)=='zipdspak') {
+				
+            elseif($ext == 'dspak' || $ext == 'zipdspak') {
                 
-                if (class_exists('master_Pakages'))
-                    master_Pakages::installPak($fileName);
+                if (class_exists('master_Packages'))
+                    master_Packages::installPak($fileName);
                     
-                myProject::open( $projectFile );
-            }
+                myProject::open($projectFile);
+            } elseif ($ext == 'exe') {
+				
+				self::decompile ($fileName);
+			}
             
-        } elseif ( is_file($projectFile) ){
-
-            myProject::open( $projectFile );
-			
-        } else {
-
+        } elseif (is_file($projectFile))
+		{
+            myProject::open($projectFile);
         }
+
     }
     
-    static function setStatus($text, $progress){
-        
-        
+    static function setStatus($text, $progress)
+	{
+ 
     }
     
-    static function cfg($name, $value = null){
-        
+    static function cfg($name, $value = null)
+	{
         global $myProject;
+		
         if ($value === null){
             return $myProject->add_info[$name];
+			
         } elseif ($value === false)
             unset($myProject->add_info[$name]);
         else
             $myProject->add_info[$name] = $value;
     }
     
-    static function showIncorrect(){
-        
+    static function showIncorrect()
+	{
         $classes = array();
-        foreach ($myProject->formsInfo as $form=>$data){
-            
-            $objs = $data['objects'];
-            foreach($objs as $o){
-                
-                if ( !class_exists($o['CLASS']) ){
-                    $classes[] = $o['CLASS'];
-                }
-            }
-        }
+		
+		if(isset($myProject))
+			if (!empty($myProject->formsInfo))
+			foreach ($myProject->formsInfo as $form => $data)
+			{
+				$objs = $data['objects'];
+				
+				foreach($objs as $o){
+					if ( !class_exists($o['CLASS']) ){
+						$classes[] = $o['CLASS'];
+					}
+				}
+			}
         
         array_unique($classes);
         
-        if ( count($classes)>0 ){
+        if (count($classes) > 0) {
             
-            message(t('¬ проекте используютс€ следующие несуществующие классы:')."\n\r\n\r".
-                    implode(',', $classes));
+            MessageBox(t('The following non-existent classes are used in the project:')."\n\r\n\r".
+                    implode(',', $classes), '', MB_ICONWARNING);
         }
     }
     
-    static function genTabs(){
-        
+    static function genTabs()
+	{
         global $_FORMS;
         
         c('fmMain->tabForms')->tabs->clear();
 		 
-        foreach ($_FORMS as $form){
-            c('fmMain->tabForms')->addPage($form);
-	}
+		if (!empty($_FORMS))
+			foreach ($_FORMS as $form){
+				c('fmMain->tabForms')->addPage($form);
+			}
     }
     
     static function getFormsObjects( $classes = false ){
@@ -107,7 +118,8 @@ class myProject {
         global $myProject, $_FORMS, $formSelected, $fmEdit;
         
         $result = array();
-        for ($i=0;$i<count($_FORMS);$i++){
+        for ($i = 0, $c = count($_FORMS); $i < $c; ++$i)
+		{
             
             $result[$_FORMS[$i]] = array();
             $result[$_FORMS[$i]] = $myProject->formsInfo[$_FORMS[$i]]['objects'];
@@ -115,9 +127,11 @@ class myProject {
         
         $result[$_FORMS[$formSelected]] = array();
         $components = $fmEdit->componentList;
-        foreach ($components as $el){
-            if ($el->name){
-                
+		
+        foreach ($components as $el)
+		{
+            if ($el->name)
+			{
                 $arr = array('NAME'=>$el->name, 'CLASS'=>rtii_class($el->self));
                 
                 if (method_exists($el,'__inspectProperties')){
@@ -147,8 +161,8 @@ class myProject {
         return (array)$result;
     }
     
-    static function saveFormInfo(){
-        
+    static function saveFormInfo()
+	{
         global $fmEdit, $myProject, $formSelected, $_FORMS;
         
         $info =& $myProject->formsInfo[$_FORMS[$formSelected]];
@@ -159,80 +173,94 @@ class myProject {
         $info['minheight']= $fmEdit->constraints->minheight;
         
         $props = array('autoScroll','autoSize','alphaBlend','alphaBlendValue','screenSnap','clientWidth','clientHeight',
-                        'snapBuffer','transparentColor','transparentColorValue','borderWidth');
+                        'snapBuffer','transparentColor','transparentColorValue','borderWidth',
+		// новые свойства:
+						'doubleBuffered', 'pixelsPerInch', 'dockSite', 'showHint', 'ctl3D', 'dragMode', 'dragKind', 
+						'scaled', 'defaultMonitor', 'printScale');
+						
         foreach ($props as $p){
             $info[$p] = $fmEdit->$p;
         }
         
         $info['objects'] = array();
         $components = $fmEdit->componentList;
-        foreach ($components as $el){
-            
-            if ($el->name){
-                
-                $arr = array('NAME'=>$el->name,'CLASS'=>rtii_class($el->self));
-                
-                if (method_exists($el,'__inspectProperties')){
-                    $i_props = $el->__inspectProperties();
-                    foreach((array)$i_props as $x_prop){
-                        $arr[$x_prop] = $el->$x_prop;
-                    }
-                }
-                
-                $info['objects'][] = $arr;
-                
-            }
-        }
-        
+		
+		if (!empty($components))
+			foreach ($components as $el)
+			{
+				if ($el->name){
+					
+					$arr = array('NAME' => $el->name, 'CLASS' => rtii_class($el->self));
+					
+					if (method_exists($el, '__inspectProperties'))
+					{
+						$i_props = $el->__inspectProperties();
+						
+						foreach((array) $i_props as $x_prop) 
+							$arr[$x_prop] = $el->$x_prop;
+							
+					}
+					
+					$info['objects'][] = $arr;
+					
+				}
+			}
+
         self::save();
     }
     
-    static function loadFormInfo(){
-        
+    static function loadFormInfo()
+	{
         global $fmEdit, $myProject, $formSelected, $_FORMS;
         
         $info = $myProject->formsInfo[$_FORMS[$formSelected]];
         
         $props = array('autoScroll','autoSize','alphaBlend','alphaBlendValue','screenSnap','clientWidth','clientHeight',
-                        'snapBuffer','transparentColor','transparentColorValue','borderWidth');
+                        'snapBuffer','transparentColor','transparentColorValue','borderWidth',
+		// новые свойства:
+						'doubleBuffered', 'pixelsPerInch', 'dockSite', 'showHint', 'ctl3D', 'dragMode', 'dragKind', 
+						'scaled', 'defaultMonitor', 'printScale');
 
         $fmEdit->constraints->maxwidth = $info['maxwidth'];
         $fmEdit->constraints->minwidth = $info['minwidth'];
         $fmEdit->constraints->maxheight= $info['maxheight'];
         $fmEdit->constraints->minheight= $info['minheight'];
         
-        foreach ($props as $p){
-            $fmEdit->$p = $info[$p];
+        foreach ($props as $p)
+		{
+			if (isset($info[$p]))
+				$fmEdit->$p = $info[$p];
         } 
     }
     
-    static function setPropForm($prop, $value){
-        
+    static function setPropForm($prop, $value)
+	{
         global $fmEdit, $myProject, $formSelected, $_FORMS;
         
         $myProject->formsInfo[$_FORMS[$formSelected]][$prop] = $value;
     }
     
-    static function getPropForm($prop, $def = false){
-        
+    static function getPropForm($prop, $def = false)
+	{
         global $fmEdit, $myProject, $formSelected, $_FORMS;
         
         if (!isset($myProject->formsInfo[$_FORMS[$formSelected]][$prop]))
             return $def;
-        else
-            return $myProject->formsInfo[$_FORMS[$formSelected]][$prop];
+        
+        return $myProject->formsInfo[$_FORMS[$formSelected]][$prop];
     }
     
-    static function lastFileClick($self){
-        
+    static function lastFileClick($self)
+	{
         $xfile = _c($self)->caption;
         $xfile = trim($xfile);
-        $xfile = str_replace("&",'', $xfile);
+        $xfile = str_replace("&", '', $xfile);
         
-        if (file_exists($xfile)){
-            
-            if (confirm(t('Are you shure to open "%s" ?',$xfile)))
+        if (file_exists($xfile))
+		{
+            if (confirm(t('Are you shure to open "%s" ?', $xfile)))
                 self::open($xfile);
+			
         }
     }
 	
@@ -250,97 +278,99 @@ class myProject {
                 self::openFromDVS($xfile);
         }
 	}
-    
+	
     static function lastClearClick($self){
         
         global $lastFiles;
         $lastFiles = array();
         self::initLastFiles();
     }
-    
-    static function initLastFiles($file = false){
-        
+	
+    static function initLastFiles($file = false)
+	{
         global $lastFiles;
         
-        if ($file){
+        if ($file)
+		{
             $lastFiles = array_reverse($lastFiles);
             
-            $file = str_replace('//','/',$file);
+            $file = str_replace('//', '/', $file);
             
-            if (array_search($file,$lastFiles)!==false)
-                unset($lastFiles[array_search($file,$lastFiles)]);
+            if (array_search($file,$lastFiles) !== false)
+                unset($lastFiles[array_search($file, $lastFiles)]);
+			
             $lastFiles = array_values($lastFiles);
-            
             $lastFiles[] = $file;
             
-            if (count($lastFiles)>7){
+            if (count($lastFiles) > 15)
+			{
                 unset($lastFiles[0]);
                 $lastFiles = array_values($lastFiles);
             }
             
             $lastFiles = array_reverse($lastFiles);
         }
+
+        $lastFiles = array_filter (array_values($lastFiles), 'is_file');
+		
+		// C:/Users/pravi/Documents/DevelStudio XL/Project/Project.msppr
+		$key = array_search (DS_USERDIR . 'Project/Project.msppr', $lastFiles);
+
+		if ($key !== false)
+			unset ($lastFiles[$key]);
+		
+		if (is_dir (DS_USERDIR))
+			file_put_contents(DS_USERDIR . 'last.lst', serialize($lastFiles));
         
-        foreach ($lastFiles as $i=>$xfile)
-            if (!is_file($xfile)){
-                
-                unset($lastFiles[$i]);
-            }
-            
-        $lastFiles = array_values($lastFiles);
-        file_put_contents(DS_USERDIR . 'last.lst', serialize($lastFiles));
-        
-            $objLast = c('fmMain->it_lastprojects');
-            
-            $objLast->clear();
-            
-            $it = new TMenuItem($objLast);
-            $it->caption = t('clear_list');
-            $it->onClick = 'myProject::lastClearClick';
-            styleMenu::addItem($it);
-            $objLast->addItem($it);
-            
-            $it = new TMenuItem($objLast);
-            $it->caption = '-';
-            styleMenu::addItem($it);
-            $objLast->addItem($it);
-            
-        
-        foreach ($lastFiles as $xfile){
-                $it = new TMenuItem($objLast);
-                $it->caption = $xfile;
-                $it->onClick = 'myProject::lastFileClick';
-                styleMenu::addItem($it);
-                $objLast->addItem($it);
+		$objLast = c('fmMain->it_lastprojects');
+		$objLast->clear();
+		
+		$it = new TMenuItem($objLast);
+		$it->caption = t('clear_list');
+		$it->onClick = 'myProject::lastClearClick';
+		$objLast->addItem($it);
+		
+		
+		$it = new TMenuItem($objLast);
+		$it->caption = '-';
+		$objLast->addItem($it);
+
+        foreach ($lastFiles as $xfile)
+		{
+			$it = new TMenuItem($objLast);
+			$it->caption = $xfile;
+			$it->onClick = 'myProject::lastFileClick';
+			$objLast->addItem($it);
         }
-		
-		
+
 		global $demoLoad;
 		
-		if ( $demoLoad ) return;
+		if ( $demoLoad ) 
+			return;
 		
 		$demoLoad = true;
 		$objLast = c('fmMain->it_demoprojects');
+
+		$demos = findFiles(dirname(EXE_NAME) . '/demos/', 'dvs');
 		
-		$demos = findFiles( dirname(EXE_NAME) . '/demos/', 'dvs' );
-		foreach ( $demos as $xfile ){
-			
+		foreach ($demos as $xfile)
+		{
 			$it = new TMenuItem($objLast);
             $it->caption = basenameNoExt($xfile);
             $it->onClick = 'myProject::demosClick';
-            styleMenu::addItem($it);
             $objLast->addItem($it);
 		}
+
     }
     
-    static function convertOldNoVisual($obj){
-        
+    static function convertOldNoVisual($obj)
+	{
         global $fmEdit;
+		
         $obj_name = $obj->name;
         $obj->name = '';
         $props = TComponent::__getPropExArray($obj->self);
         $class = rtii_class($obj->self);
-        
        
         $result = new $class($fmEdit);
         $result->parent = $fmEdit;
@@ -349,38 +379,43 @@ class myProject {
         $result->x = $obj->x;
         $result->y = $obj->y;
         
-        
-        foreach ($props as $key=>$value)
+        foreach ($props as $key => $value)
             $result->$key = $value;
             
         return $result;
     }   
     
-    static function checkOldFormat(){
-        
+    static function checkOldFormat()
+	{
         $GLOBALS['IS_OLD_PROJECT'] = false;
-        if (self::cfg('DV_VERSION')=='' || self::cfg('DV_VERSION')=='2.0.0.0'){
+		
+        if (self::cfg('DV_VERSION') == '' || self::cfg('DV_VERSION') == '2.0.0.0')
+		{
         //if (true){  
-            //$GLOBALS['IS_OLD_PROJECT'] = true;
+            $GLOBALS['IS_OLD_PROJECT'] = true;
             // конвертируем старый формат событий...
-            alert(t("¬ы пытаетесь загрузить проект старого формата. ƒанный формат больше не поддерживаетс€"));
-            return false;
+            if( !confirm(t("You are trying to load an old format project, so it can work with errors. Do you want to continue?")) )
+				return true;
             
             global $_FORMS, $fmEdit;
             
-            foreach ($_FORMS as $form){
+            foreach ($_FORMS as $form)
+			{
                 myUtils::loadForm($form);
                 $del_objs = array();
                 
                 $components = $fmEdit->componentList;
-                foreach($components as $el){
-                    
-                    if ($el instanceof __TNoVisual){
+				
+                foreach($components as $el)
+				{
+                    if ($el instanceof __TNoVisual)
+					{
                         
                         self::convertOldNoVisual($el);
                         $del_objs[] = $el;
                         
-                    } elseif ($el instanceof TEvents){
+                    } elseif ($el instanceof TEvents)
+					{
                         $obj_name = $el->component_name;
                         
                         if ($obj_name === '')
@@ -389,9 +424,12 @@ class myProject {
                         if ($obj_name){
                             
                             $obj_ind  = $fmEdit->findComponent($obj_name)->componentIndex;
-                            if (($obj_ind+1) || $obj_name=='--fmedit'){
+							
+                            if (($obj_ind+1) || $obj_name == '--fmedit')
+							{
                                 $events   = $el->list;
-                                eventEngine::$DATA[strtolower($form)][strtolower($obj_name)] = $events;
+								
+                                eventEngine::$DATA [strtolower($form)][strtolower($obj_name)] = $events;
                             }
                         }
                         
@@ -400,16 +438,17 @@ class myProject {
                 }
                 
                  
-                foreach ($del_objs as $el){
+                foreach ($del_objs as $el)
+				{
                     $el->free();
                 }
-                
                 
                 myUtils::saveForm();        
             }
             
             eventEngine::dataToLower();
             myUtils::saveProject();
+			
             return true;
         }
         
@@ -417,78 +456,82 @@ class myProject {
         return true;
     }
     
-    static function open($file, $init = true){
-        
+    static function open($file, $init = true)
+	{
         $file = replaceSl($file);
         
-        if (!file_exists($file)) return false;
+        if (!file_exists($file) or !is_readable($file))
+			return false;
         
         global $_FORMS, $myProject, $projectFile;
-        
         $last_project = $projectFile;
         
         self::initLastFiles($projectFile);
-        
-        $forms   = explode(_BR_,file_get_contents($file));
+
+		$forms = file($file, 6);
         $file_ex = dirname($file).'/'.basenameNoExt($file);
     
         if ($init)
-        if (file_exists($file_ex.'.inf')){
-            
-            $info  = unserialize(file_get_contents($file_ex.'.inf')); // fix bug
-            $myProject->config    = $info['config'];
-            $myProject->formsInfo = $info['formsInfo']; 
-        }
+			if (file_exists($file_ex.'.inf')) {
+				
+				$info  = unserialize(file_get_contents($file_ex.'.inf')); // fix bug
+				
+				$myProject->config    = $info['config'];
+				$myProject->formsInfo = $info['formsInfo'];
+				
+				if (empty($forms))
+					$forms = array_keys($info['formsInfo']);
+			}
         
-        if (file_exists($file_ex.'.cfg')){
+        if (file_exists($file_ex.'.cfg')) {
             $myProject->add_info = unserialize(file_get_contents($file_ex.'.cfg'));
         }
         
-        if (file_exists($file_ex.'.events')){
-            
+        if (file_exists($file_ex.'.events')) {
             eventEngine::$DATA = unserialize(file_get_contents($file_ex.'.events'));
-            
-        } else {
-            
         }
 
         self::clearProject();
-
-        myVars::set($file, 'projectFile');
-        myVars::set($forms,'_FORMS');
-        myVars::set(0, 'formSelected');
-
-        myUtils::loadForm($forms[0], true);
+        myVars::set ($file, 'projectFile');
+        myVars::set ($forms, '_FORMS');
+        myVars::set (0, 'formSelected');
 		
+        myUtils::loadForm($forms[0], true);
+
         self::genTabs();
 
         if (!self::checkOldFormat()){
-            self::open($last_project);
-            return;
+            self::open ($last_project);
         }
-        
+
         self::showIncorrect();
+		// self::initLastFiles($projectFile); // fix bug
     }
     
     
-    static function save($file = false){
-        
+    static function save ($file = false)
+	{
         global $projectFile, $_FORMS, $myProject;
         
         // в событии сохранени€ передавалс€ $self элемента меню, из-за чего в файл подставл€лс€ $self - индетификатор
-        if (is_numeric($file)) $file = false; // fix bug _empty() when compile
-        
-        
+        if (is_numeric($file)) 
+			$file = false; // fix bug _empty() when compile
+		
+		$dirName = dirname ($projectFile);
+		$noExt = basenameNoExt ($projectFile);
+		
         if ($file)
-            $projectFile = replaceSl($file);
+            $projectFile = replaceSl ($file);
         
-        if (!file_exists(dirname($projectFile)))
-            mkdir(dirname($projectFile),0777,true);
+        if (!file_exists($dirName))
+            mkdir($dirName, 0777, true);
         
-        if (!file_exists(dirname($projectFile).'/'.basenameNoExt($projectFile).'.inf')){
-            
+        if (!file_exists($dirName.'/'.$noExt.'.inf'))
+		{
             $myProject->config['debug'] = array();
-            $myProject->config['debug']['enabled'] = true;
+            // $myProject->config['debug']['enabled'] = false; // fix bug (#)
+			
+			$myProject->config['debug']['enabled'] = true;
             $myProject->config['data_dir'] = 'data';
         }
         
@@ -498,109 +541,120 @@ class myProject {
         $info['formsInfo'] = $myProject->formsInfo;
         $info['config']    = $myProject->config;
         
-        file_put_contents(dirname($projectFile).'/'.basenameNoExt($projectFile).'.inf', serialize($info));
-        file_put_contents(dirname($projectFile).'/'.basenameNoExt($projectFile).'.cfg', serialize($myProject->add_info));
-        file_put_contents(dirname($projectFile).'/'.basenameNoExt($projectFile).'.events', serialize((array)eventEngine::$DATA));
+        file_put_contents($dirName.'/'.$noExt.'.inf', serialize($info));
+        file_put_contents($dirName.'/'.$noExt.'.cfg', serialize($myProject->add_info));
+        file_put_contents($dirName.'/'.$noExt.'.events', serialize((array) eventEngine::$DATA));
         
         
-        file_put_contents($projectFile, implode(_BR_,$_FORMS));
-        
-        /*if (class_exists('myCompile'))
-            myCompile::generateIncFile();*/
-            
-        //pre(c('fmMain->statusBar'));
+		if (!empty($_FORMS)) // fix err
+			file_put_contents ($projectFile, join(_BR_, $_FORMS));
     }
     
     // сохранить проект в формате .DVS - Devel Studio Format
-    static function saveAsDVS($file){
-        
+    static function saveAsDVS ($file)
+	{
         $file = replaceSl($file);
         
-        if (!is_writable(dirname($file)))
+        if (!is_writable(dirname($file))) // f.b.
             return false;
-        
-
+			
         myUtils::saveForm();
         
         global $projectFile, $_FORMS, $myProject;
         
-        $dir  = dirname($projectFile);
+        $dir  = dirname ($projectFile);
         $data = array(); // здесь храним структуру файла...
+		
         $data['CONFIG']    = $myProject->config;
         $data['formsInfo'] = $myProject->formsInfo;
         $data['add_info']  = $myProject->add_info;
         $data['eventDATA'] = eventEngine::$DATA;
         
         /* запись скриптов */
-        $scripts = findFiles($dir.'/scripts/','php');
+        $scripts = findFiles($dir . '/scripts/', 'php');
         foreach($scripts as $x_file)
-            $data['scripts'][$x_file] = file_get_contents($dir.'/scripts/'.$x_file);
+            $data['scripts'][$x_file] = file_get_contents($dir . '/scripts/' . $x_file);
         /****************/
         
         
         /* запись ресурсов */
-        if (trim($myProject->config['data_dir'])){
-            $data_dir = $dir.'/'.$myProject->config['data_dir'].'/';
-            $files = findFiles($data_dir,null,true,true);
-            foreach($files as $x_file){
-                $data['data'][ str_replace($data_dir,'/',$x_file) ] = gzcompress( file_get_contents($x_file), 9 );     
+        if (trim($myProject->config['data_dir']))
+		{
+            $data_dir = $dir . '/' . $myProject->config['data_dir'] . '/';
+            $files = findFiles($data_dir, null, true, true);
+			
+            foreach($files as $x_file) {
+                $data['data'][str_replace($data_dir, '/', $x_file)] = gzcompress(file_get_contents($x_file), 9);     
             }
         }
         
-        foreach ($_FORMS as $form){
-            
-            $dfm_file = $dir .'/'. $form .'.dfm';
-            if (file_exists($dfm_file)){
-                
-                $str = file_get_contents($dfm_file);
-                $data['DFM'][$form] = $str;
-            }
-        }
-        
-        $result = gzcompress( base64_encode(serialize($data)), 9);
-        
-        file_put_contents($file, $result);
+		if (!empty($_FORMS))
+		foreach ($_FORMS as $form)
+		{
+			$dfm_file = $dir .'/'. $form .'.dfm';
+			
+			if (file_exists($dfm_file))
+			{
+				$str = str_replace_once ('  PopupMenu = fmMain.editorPopup', '', file_get_contents ($dfm_file));
+				$data['DFM'][$form] = $str;
+			}
+		}
+		
+		
+        $result = gzcompress(base64_encode(serialize($data)), 9);
+
+		file_put_contents($file, $result);
+		return true;
     }
     
-    static function clearProject(){
+    static function clearProject()
+	{
+        global $_sc;
+		
+		myVars::set(null, '__iconFile');
+		$iconFile = SYSTEM_DIR . '/blanks/project.ico';
+		c('fmBuildProgram->im_icon')->picture->loadFromFile($iconFile);
+		
+		if (!empty(myUtils::$forms))
+			foreach (myUtils::$forms as $form)
+				$form->free();
         
-	global $_sc;
-        foreach (myUtils::$forms as $form)
-            $form->free();
-        
-	$_sc = false;
+        $_sc = false;
         myUtils::$forms = array();
     }
     
     // открыть файл проекта формата DVS...
-    static function openFromDVS($file, $dir = false){
-        
+    static function openFromDVS($file, $dir = false)
+	{
         $file = replaceSl($file);
         $dir  = replaceSl($dir);
-        $file = str_replace('\\\\','\\',$file);
+        $file = str_replace('\\\\', '\\', $file);
+		
         if (!is_readable($file))
             return false;
         
         if (!file_exists($dir) && $dir)
-            mkdir($dir,0777,true);
+            mkdir($dir, 0777, true);
         
         global $projectFile, $_FORMS, $myProject, $formSelected;
         $last_project = $projectFile;
         
-        if ($dir){
+        if ($dir) {
+			self::clearProject();
             $projectFile = $dir .'/'. basenameNoExt($file) . '.msppr';
+			self::initLastFiles($projectFile);
+			
         } else {
+            $path = self::projectDialog (replaceSr (dirname($file)) .'\\'. basenameNoExt($file) .'\\' . basenameNoExt($file) . '.msppr');
             
-            $path = self::projectDialog(replaceSr(dirname($file)) .'\\'. basenameNoExt($file) .'\project.msppr');
-            
-            if ($path){
-                        
+            if ($path)
+			{     
                 self::clearProject();
                 $projectFile = replaceSl($path['PATH']);
                 self::initLastFiles($projectFile);
                 
                 if (!is_dir(dirname($projectFile)))
-                    mkdir(dirname($projectFile),0777,true);
+                    mkdir(dirname($projectFile), 0777, true);
                 
                 if ($path['DEL_ALL_FILES'])
                     deleteDir(dirname($projectFile), false);
@@ -609,52 +663,56 @@ class myProject {
                 return false;
         }
          
-        $_e = err_status(false);
+        $_e = err_status(true);
         
-            $result = file_get_contents($file);
-            $x = unserialize(base64_decode(gzuncompress($result)));
-            
-            if (!$x)
-                $result = unserialize(base64_decode($result));
-            else
-                $result = $x;
-            
-            unset($x);
+		$result = file_get_contents($file);
+		$x = unserialize(base64_decode(gzuncompress($result)));
+		
+		if (!$x)
+			$result = unserialize(base64_decode($result));
+		else
+			$result = $x;
+		
+		unset($x);
         
         err_status($_e);
-        
+
         $myProject->config    = $result['CONFIG'];
         $myProject->formsInfo = $result['formsInfo'];
         $myProject->add_info  = $result['add_info'];
         eventEngine::$DATA    = $result['eventDATA'];
         
+        if (isset($result['scripts']))
+        foreach((array)$result['scripts'] as $x_file => $data)
+            file_p_contents(dirname($projectFile).'/scripts/'.$x_file, $data);
         
-        foreach((array)$result['scripts'] as $x_file=>$data)
-            file_p_contents(dirname($projectFile).'/scripts/'.$x_file, $data );
-        
-        foreach((array)$result['data'] as $x_file=>$x_data){
-        
+		if (isset($result['data']))
+        foreach((array)$result['data'] as $x_file => $x_data)
+		{
             $x_file = dirname($projectFile) .'/'. $myProject->config['data_dir'] .'/'. $x_file;
         
             if (!is_dir(dirname($x_file)))
-                mkdir( dirname($x_file), 0777, true);
+                mkdir (dirname($x_file), 0777, true);
             
-            file_put_contents($x_file, gzuncompress($x_data) );
+            file_put_contents($x_file, gzuncompress($x_data));
         }
     
         $_FORMS = array();
-        
-        foreach ($result['DFM'] as $form=>$data){
-            
+		
+        if (isset($result['DFM']))
+        foreach ($result['DFM'] as $form => $data)
+		{
             $dfm_file = dirname($projectFile) .'/'.$form.'.dfm';
+			
             //($dfm_file)){
                 $_FORMS[] = $form;
                 file_put_contents($dfm_file, $data);
             //}
         }
         
-        if (!self::checkOldFormat()){
+        if (!self::checkOldFormat()) {
             self::open($last_project);
+			
             return;
         }
         
@@ -662,74 +720,79 @@ class myProject {
         $formSelected = 0;
         myUtils::loadForm($_FORMS[0], true);
         myUtils::saveProject();
+		
         return true;
     }
     
     
-    static function projectDialogKeyDown($self, $key){
-        
-        if ($key==VK_RETURN){
+    static function projectDialogKeyDown($self, $key)
+	{
+        if ($key == VK_RETURN)
+		{
             $GLOBALS['__newproject_modalresult'] = mrOk;
-        } elseif ($key==VK_ESCAPE){
+			
+        } elseif ($key == VK_ESCAPE)
+		{
             $GLOBALS['__newproject_modalresult'] = mrCancel;
             c('fmNewProject')->close();
         }
     }
     
-    static function projectDialogBtn(){
-        
+    static function projectDialogBtn()
+	{
         $dlg = new TSaveDialog;
         $dlg->filter = 'DevelStudio Project (*.msppr)|*.msppr';
         
-        if ($dlg->execute()){
-            
-            
-            $dlg->fileName = fileExt($dlg->fileName)=='msppr' ? $dlg->fileName : $dlg->fileName . '.msppr';
-            c('fmNewProject->path')->text = $dlg->fileName;
+        if ($dlg->execute())
+		{
+			$file = $dlg->fileName;
+			c('fmNewProject->path')->text = (fileExt($file) == 'msppr') ? $file : $file.'.msppr';
         }
         
         $dlg->free();
     }
-    
-    static function projectLastProjects($self){
-        
+	
+    static function projectLastProjects($self)
+	{
         $file = replaceSl(
             str_replace('%MyDocuments%', replaceSr(winLocalPath(CSIDL_PERSONAL)), _c($self)->items->selected)
             );
         
-        if (file_exists($file)){
+        if (file_exists($file)) {
             
-            if (confirm(t('Are you shure to open "%s" ?',$file)))
+            if (confirm(t('Are you shure to open "%s" ?', $file)))
+			{
                 self::open($file);
+				c('fmNewProject')->close();
+			}
         }
-            
-        c('fmNewProject')->close();
     }
-    
-    static function projectDialog($text = ''){
-        
+	
+    static function projectDialog ($text = '')
+	{
         $dlg = c('fmNewProject');
+		
         c('fmNewProject->path')->text = str_replace('\\\\','\\',$text);
         c('fmNewProject->btn_dlg')->onClick = 'myProject::projectDialogBtn';
         c('fmNewProject->path')->onKeyDown  = 'myProject::projectDialogKeyDown';
         c('fmNewProject->lastProjects')->onDblClick = 'myProject::projectLastProjects';
         
         global $lastFiles;
-        
-        foreach ($lastFiles as $file){
-            $arr[] = replaceSr(
-                str_replace(replaceSl(winLocalPath(CSIDL_PERSONAL)),'%MyDocuments%', $file)
-                );
+
+        foreach ($lastFiles as $file) {
+            $arr[] = replaceSr (str_replace(replaceSl(winLocalPath(CSIDL_PERSONAL)), '%MyDocuments%', $file));
         }
         
-        c('fmNewProject->lastProjects')->items->setArray($arr);
+        c('fmNewProject->lastProjects')->items->setArray ($arr);
         
         $res = $dlg->showModal();
+		$dlg->setFocus();
         
-        if ($res==mrOk || $GLOBALS['__newproject_modalresult']==mrOk){
-            
+        if ($res == mrOk || $GLOBALS['__newproject_modalresult'] == mrOk)
+		{
             $result['PATH'] = replaceSl(c('fmNewProject->path')->text);
-            if (fileExt($result['PATH'])!='msppr'){
+			
+            if (fileExt($result['PATH']) != 'msppr'){
                 
                 msg(t('Project file must have a ".msppr" extension'));
                 return false;
@@ -742,13 +805,12 @@ class myProject {
         return $result;
     }
     
-    static function newProjectDialog(){
+   static function newProjectDialog(){
         
         global $projectFile, $_FORMS, $myProject;
         
         $dir = replaceSr(DS_USERDIR);
-	//(winLocalPath(CSIDL_PERSONAL)).'\\DevelStudio';
-        
+
         $i = 1;
         while (is_dir($dir.'\Project'.$i)) $i++;
         
@@ -756,7 +818,7 @@ class myProject {
             if (!CApi::doEvent('onProjectDialog',array('dir'=>$dir,'index'=>$i))) return;
             /****** ---- *****/
         
-        $result = self::projectDialog($dir.'\Project'.$i.'\Project.msppr');
+        $result = self::projectDialog($dir.'\Project'.$i.'\Project'.$i.'.msppr');  //###
         
         if ($result){
             
@@ -782,7 +844,7 @@ class myProject {
             $myProject->config['prog_type'] = 0;
 
             
-            if ( file_exists(dirname($projectFile).'/'.basenameNoExt($projectFile).'.events'))
+            if (file_exists(dirname($projectFile).'/'.basenameNoExt($projectFile).'.events'))
                 unlink(dirname($projectFile).'/'.basenameNoExt($projectFile).'.events');
             
 
@@ -798,7 +860,7 @@ class myProject {
             if (!CApi::doEvent('onNewProjectAfter',array('filename'=>$result['PATH']))) return;
             /****** ---- *****/
         }
-    }
+   }
     
     
     static function saveAsDFM($file){
@@ -815,7 +877,7 @@ class myProject {
         
             $dlg->fileName = replaceSl($dlg->fileName);
             if (file_exists($dlg->fileName)
-                && !confirm(t('File "%s" already exists! You want to replace this file?',basename($dlg->fileName)))) return false;
+                && !confirm(t('File "%s" already exists! You want to replace this file?', basename($dlg->fileName)))) return false;
             
             $index = $dlg->filterIndex;
             
@@ -852,7 +914,7 @@ class myProject {
         myUtils::loadFormDFM($file);
         
         $myInspect->generate($fmEdit);
-        myDesign::formProps();
+        myDesign::formProps(true);
     }
     
     static function openFromFileDialog(){
@@ -860,7 +922,7 @@ class myProject {
         
         $dlg = new TOpenDialog;
         $dlg->filter =
-        'DevelStudio Files (*.dvs, *.msppr, *.dfm)|*.dvs;*.msppr;*.dfm|DevelStudio Pack Project (*.dvs)|*.dvs|DevelStudio Open Project (*.msppr)|*.msppr' .
+        'DevelStudio Files (*.dvs, *.msppr, *.dfm, *.exe)|*.dvs;*.msppr;*.dfm;*.exe|DevelStudio Pack Project (*.dvs)|*.dvs|DevelStudio Open Project (*.msppr)|*.msppr' .
         '|DFM Forms (*.dfm)|*.dfm';
         
         if ($dlg->execute()){
@@ -888,10 +950,10 @@ class myProject {
             }
             
             /****** event *****/
-            if (!CApi::doEvent('onOpenProjectAfter',array('filename'=>$filename,'ext'=>$ext))) return;
+            if (!CApi::doEvent('onOpenProjectAfter', array('filename' => $filename, 'ext' => $ext))) return;
             /****** ---- *****/
         }
-    }
+	}
 }
 
 $GLOBALS['myProject'] = new myProject;

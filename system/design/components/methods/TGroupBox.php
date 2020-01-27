@@ -2,8 +2,13 @@
 
 $result = array();
 
-
-
+// TFont Methods
+$result[] = array(
+                  'CAPTION'=>t('Font Assign'),
+                  'PROP'=>'font->assign',
+                  'INLINE'=>'font->assign ( TFont font )',
+                  );
+				  
 $result[] = array(
                   'CAPTION'=>t('setFocus'),
                   'PROP'=>'setFocus()',

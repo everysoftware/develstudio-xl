@@ -8,17 +8,7 @@ $result[] = array(
                   'PROP'=>'control',
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('font'),
-                  'TYPE'=>'font',
-                  'PROP'=>'font',
-                  'CLASS'=>'TFont',
-                  );
-
-$result[] = array('CAPTION'=>t('Font color'), 'PROP'=>'font->color');
-$result[] = array('CAPTION'=>t('Font size'), 'PROP'=>'font->size');
-$result[] = array('CAPTION'=>t('Font style'), 'PROP'=>'font->style');
-
+PropertiesList::add ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Pen'),
                   'TYPE'=>'pen',

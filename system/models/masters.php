@@ -1,12 +1,12 @@
 <?
 
 
-class myMasters {
-    
+class myMasters 
+{
     const UTIL_DIR = '/utils/';
     
-    static function generate(){
-        
+    static function generate()
+	{
         $utils = findDirs(SYSTEM_DIR . self::UTIL_DIR);
         
         foreach ($utils as $code)
@@ -15,15 +15,16 @@ class myMasters {
     
     static function createMaster($code){
         
-        if (!eregi('([a-z0-9\_]+)',$code)) return false;
+        if (!eregi('([a-z0-9\_]+)', $code)) 
+			return false;
         
         $dir = SYSTEM_DIR . self::UTIL_DIR . $code;
         
-        /// פאיכ ÿחûךא
         Localization::inc($dir . '/lang');
         
-        if (file_exists($dir . '/info.php')){
-            $info = include $dir . '/info.php';
+        if (file_exists($dir . '/info.php'))
+		{
+            $info = include_once $dir . '/info.php';
             
             $it = new TMenuItem(c('fmMain'));
             $it->caption = $info['CAPTION'];
@@ -37,24 +38,28 @@ class myMasters {
                 $it->loadPicture($dir.'/icon.gif');
             
             c('fmMain->it_Utils')->addItem($it);
-            $it->onClick = function() use ($code, $info){
+			
+            $it->onClick = function() use ($code, $info)
+			{
                 call_user_func('master_'.$code.'::open', $info['MSP_PROJECT']);
             };
         }
         
-        if (file_exists($dir.'/class.php')){
-            include $dir .'/class.php';
-        }
+        if (file_exists($dir.'/class.php'))
+            include_once $dir .'/class.php';
         
-        if (file_exists($dir.'/class.phz'))
-            bcompiler_load($dir.'/classs.phz');
+        /* if (file_exists($dir.'/class.phz'))
+            bcompiler_load($dir.'/classs.phz'); */
         
-        foreach ((array)$info['FORMS'] as $form){
-            if (file_exists($dir.'/'.$form.'.dfm')){   
-                $frm = TForm::loadFromFile(self::UTIL_DIR .$code.'/'. $form, true);
-                $frm->name = 'mst_' . $code;
+		if (isset($info['FORMS']))
+        foreach ((array) $info['FORMS'] as $form)
+		{
+            if (file_exists($dir.'/'.$form.'.dfm'))
+			{				
+                $form = TForm::loadFromFile(self::UTIL_DIR . $code . '/' . $form, true);
+                $form->name = 'mst_' . $code;
             }
         }
     }
-    
+
 }

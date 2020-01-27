@@ -6,11 +6,10 @@ object fmNewProject: TfmNewProject
   Caption = '{New Project}'
   ClientHeight = 355
   ClientWidth = 502
-  Color = clBtnFace
   Font.Charset = RUSSIAN_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'Tahoma'
+  Font.Name = 'Segoe UI'
   Font.Style = []
   OldCreateOrder = False
   Position = poScreenCenter
@@ -46,7 +45,7 @@ object fmNewProject: TfmNewProject
       Font.Charset = RUSSIAN_CHARSET
       Font.Color = clWindowText
       Font.Height = -11
-      Font.Name = 'Tahoma'
+      Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
     end
@@ -86,6 +85,7 @@ object fmNewProject: TfmNewProject
       Caption = '{ok}'
       ModalResult = 1
       TabOrder = 3
+	  Cursor = crHandPoint
     end
     object BitBtn2: TBitBtn
       Left = 288
@@ -96,6 +96,7 @@ object fmNewProject: TfmNewProject
       Caption = '{cancel}'
       ModalResult = 2
       TabOrder = 4
+	  Cursor = crHandPoint
     end
     object startup: TCheckBox
       Left = 16
@@ -126,6 +127,7 @@ object fmNewProject: TfmNewProject
       ParentShowHint = False
       ShowHint = True
       TabOrder = 7
+	  Cursor = crHandPoint
     end
   end
 end

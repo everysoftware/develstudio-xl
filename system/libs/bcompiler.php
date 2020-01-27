@@ -81,7 +81,9 @@ class DS_bCompiler {
     function compile($file, $cfile){
         
         $err_log = TEMP_DIR.'/dsbcompiler_errors.log';
-        unlink($err_log);
+		
+		if (is_file($err_log))
+			unlink($err_log);
         
         
         kill_task('phpUtils.exe');
@@ -93,13 +95,15 @@ class DS_bCompiler {
         shell_execute_wait2($xfile, $params, 'open', SW_HIDE);
         //shell_execute_wait($command, false, SW_SHOW);
         
-        if ( file_exists($err_log) )
+        if (file_exists($err_log))
             $result = file_get_contents($err_log);
         else {
             $result = '';
         }
         
-        unlink($err_log);
+		if (is_file($err_log))
+			unlink($err_log);
+		
         return $result;
     }
 }

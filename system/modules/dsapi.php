@@ -7,14 +7,12 @@
 class DSApi {
     
     static function __doStartBeforeFunc(){
-        
+
         foreach((array)$GLOBALS['___startFunctionsBefore'] as $func)
             eval($func.';');
     }
     
     static function __doStartFunc(){
-        
-        //pre((array)$GLOBALS['___startFunctions']);
         foreach((array)$GLOBALS['___startFunctions'] as $func)
             eval($func.';');
     }
@@ -93,7 +91,8 @@ class DSApi {
     // инициализирует форму по опциям $info
     static function initForm($fmEdit, $info){
         
-        if (!$info) return false;
+        if (!$info) 
+			return false;
         
         $fmEdit->constraints->maxwidth = $info['maxwidth'];
         $fmEdit->constraints->minwidth = $info['minwidth'];
@@ -117,8 +116,10 @@ class DSApi {
         $icons = array();
         if ($info['i_close'] || !isset($info['i_close']))
             $icons[] = 'biSystemMenu';
+		
         if ($info['i_min'] || !isset($info['i_min']))
             $icons[] = 'biMinimize';
+		
         if ($info['i_max'] || !isset($info['i_max']))
             $icons[] = 'biMaximize';
         
@@ -190,7 +191,7 @@ class DSApi {
                                 $el->register();
                         }
                         
-                        if ($x =='oncreate'){
+                        if ($x == 'oncreate'){
                             if ( $GLOBALS['LOADER']->isStart )
                                 __exEvents::callCode($form->self, 'oncreate');
                             else

@@ -27,6 +27,8 @@ object fmSizesPosition: TfmSizesPosition
       Width = 129
       Height = 17
       Caption = '{to Left side}'
+	  Hint = 'akLeft'
+	  ShowHint = True
       TabOrder = 0
     end
     object c_top: TCheckBox
@@ -35,6 +37,8 @@ object fmSizesPosition: TfmSizesPosition
       Width = 129
       Height = 17
       Caption = '{to Top}'
+	  Hint = 'akTop'
+	  ShowHint = True
       TabOrder = 1
     end
     object c_right: TCheckBox
@@ -43,6 +47,8 @@ object fmSizesPosition: TfmSizesPosition
       Width = 129
       Height = 17
       Caption = '{to Right side}'
+	  Hint = 'akRight'
+	  ShowHint = True
       TabOrder = 2
     end
     object c_bottom: TCheckBox
@@ -51,6 +57,8 @@ object fmSizesPosition: TfmSizesPosition
       Width = 129
       Height = 17
       Caption = '{to Bottom}'
+	  Hint = 'akBottom'
+	  ShowHint = True
       TabOrder = 3
     end
   end

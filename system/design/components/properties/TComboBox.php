@@ -14,28 +14,10 @@ $result[] = array(
                   'TYPE'=>'text',
                   'PROP'=>'text',
                   );
-$result[] = array(
-                  'CAPTION'=>t('font'),
-                  'TYPE'=>'font',
-                  'PROP'=>'font',
-                  'CLASS'=>'TFont',
-                  );
-
-$result[] = array('CAPTION'=>t('Font color'), 'PROP'=>'font->color');
-$result[] = array('CAPTION'=>t('Font size'), 'PROP'=>'font->size');
-$result[] = array('CAPTION'=>t('Font style'), 'PROP'=>'font->style');
-
-
-$result[] = array(
-                  'CAPTION'=>t('items'),
-                  'TYPE'=>'',
-                  'PROP'=>'items',
-                  'CLASS'=>'TStrings',
-                  );
-
-$result[] = array('CAPTION'=>t('Items count'), 'PROP'=>'items->count');
-$result[] = array('CAPTION'=>t('Items lines'), 'PROP'=>'items->lines');
-$result[] = array('CAPTION'=>t('Items selected'), 'PROP'=>'items->selected');
+				  
+PropertiesList::add ('Font', &$result);
+PropertiesList::add('Items', &$result);
+PropertiesList::add('DefaultVisual', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Item Index'),
@@ -57,7 +39,6 @@ $result[] = array(
                   'TYPE'=>'color',
                   'PROP'=>'color',
                   );
-
 $result[] = array(
                   'CAPTION'=>t('Style'),
                   'TYPE'=>'combo',
@@ -65,6 +46,48 @@ $result[] = array(
                   'VALUES'=>array('csDropDown', 'csSimple', 'csDropDownList', 'csOwnerDrawFixed','csOwnerDrawVariable'),
                   );
 
+PropertiesList::add('Bevel', &$result);				  
+$result[] = array(
+                  'CAPTION'=>t('Max Length'),
+                  'TYPE'=>'number',
+                  'PROP'=>'maxLength',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Char Case'),
+                  'TYPE'=>'combo',
+                  'PROP'=>'charCase',
+                  'VALUES'=>array('ecLowerCase', 'ecNormal', 'ecUpperCase'),
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Ctl3D'),
+                  'TYPE'=>'check',
+                  'PROP'=>'ctl3D',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Auto Close Up'),
+                  'TYPE'=>'check',
+                  'PROP'=>'autoCloseUp',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Auto Complete'),
+                  'TYPE'=>'check',
+                  'PROP'=>'autoComplete',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Auto Complete Delay'),
+                  'TYPE'=>'number',
+                  'PROP'=>'autoCompleteDelay',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Auto Drop Down'),
+                  'TYPE'=>'check',
+                  'PROP'=>'autoDropDown',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Sorted'),
+                  'TYPE'=>'check',
+                  'PROP'=>'sorted',
+                  );
 $result[] = array(
                   'CAPTION'=>t('Hint'),
                   'TYPE'=>'text',
@@ -80,39 +103,5 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Cursor'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'cursor',
-                  'VALUES'=>$GLOBALS['cursors_meta'],
-                  'ADD_GROUP'=>true,
-                  );
 
-$result[] = array(
-                  'CAPTION'=>t('Sizes and position'),
-                  'TYPE'=>'sizes',
-                  'PROP'=>'',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Enabled'),
-                  'TYPE'=>'check',
-                  'PROP'=>'aenabled',
-                  'REAL_PROP'=>'enabled',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('visible'),
-                  'TYPE'=>'check',
-                  'PROP'=>'avisible',
-                  'REAL_PROP'=>'visible',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array('CAPTION'=>t('p_Left'), 'PROP'=>'x','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('p_Top'), 'PROP'=>'y','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('Width'), 'PROP'=>'w','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('Height'), 'PROP'=>'h','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
 return $result;

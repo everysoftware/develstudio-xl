@@ -2,15 +2,15 @@
 
 class AOP_CodeParser
 {
-    var $init;
-    var $length;
+    public $init;
+    public $length;
 
-    var $code;
-    var $tokens;
+    public $code;
+    public $tokens;
 
-    var $index;
-    var $invalidTokens;
-    var $validTokens;
+    public $index;
+    public $invalidTokens;
+    public $validTokens;
 
     function AOP_CodeParser($sCode)
     {
@@ -25,7 +25,7 @@ class AOP_CodeParser
         // Initial CLOSETAG
         $this->length = count($this->tokens) - 1; // count() - 1: possible PHP Tag Close
 
-        if (count($this->tokens) > 0) {
+        if (sizeof($this->tokens) > 0) {
             // Correcting OPENTAG
             if (!is_array($this->tokens[0]) && $this->tokens[0] == "<") {
                 // 3: PHP Tag Open - 0 => <, 1 => ?, 2 => php
@@ -323,35 +323,37 @@ class PHPSyntax {
         return null;
     }
     
-    public function getLine($code, $find){
-        
+    public function getLine ($code, $find)
+	{
         $code = explode(_BR_, $code);
-        foreach ($code as $line=>$text)
-            if (stripos($text, $find)!==false)
+		
+        foreach ($code as $line => $text)
+            if (stripos ($text, $find) !== false)
                 return $line+1;
             
         return null;
     }
     
-    public function isString($sym, $line){
-        
-        
+    public function isString ($sym, $line)
+	{
+
         if (!$this->slashes){
             
-            if ($this->quotes_type && $this->quotes_type == $sym){
+            if ($this->quotes_type && $this->quotes_type == $sym)
+			{
                 $this->quotes_type = '';
                 $result = false;
             
-            } elseif (strpos($this->quotes, $sym)!==false){
+            } elseif (strpos($this->quotes, $sym) !== false)
+			{
                 $this->quotes_type = $sym;
                 $this->quotes_line = $line;
                 $result = true;
             } else {
-                $result = $this->quotes_type!='';
+                $result = $this->quotes_type != '';
             }
             
         } else {
-            
             if ($this->quotes_type)
                 $result = true;
             else
@@ -366,21 +368,27 @@ class PHPSyntax {
         return $result;
     }
     
-    public function checkSkoba($code){
+    public function checkSkoba ($code)
+	{
         
         $result = '';
-        for ($i=0;$i<strlen($code);$i++){
+		$c = strlen($code);
+		
+        for ($i=0;$i<$c;$i++){
             
             $s = $code[$i];
             
-            if ($s=="\n") $this->line++;
+            if ($s == "\n") 
+				$this->line++;
             
-            if ($this->isString($s, $this->line)) continue;
+            if ($this->isString($s, $this->line)) 
+				continue;
+			
             $result .= $s;
             
             $k = $this->getSkoba($s);
-            if ($k!==null){
-                
+            if ($k !== null)
+			{
                 $type = strpos($this->skoba[$k], $s);
                 
                 if ($type) // закрывающий...
@@ -397,16 +405,14 @@ class PHPSyntax {
         return $result;
     }
     
-    public function checkVars($code, $org_code){
-        
+    public function checkVars ($code, $org_code)
+	{
         $code = str_replace(_BR_,' ', $code);
         preg_match_all('/\$([a-z0-9\_\!\@\#\&]*)/i', $code, $arr);
-       
-       
+
         foreach ((array)$arr[1] as $var){
-            
-            if (!eregi('^([a-z\_]{1})([a-z0-9\_]*)$', $var)){
-                
+            if (!eregi('^([a-z\_]{1})([a-z0-9\_]*)$', $var))
+			{
                 $line = $this->getLine($org_code, '$'.$var);
                 $this->addError(E_ERROR, self::E_STR_VARNAME, $line, '$'.$var);
             }
@@ -414,26 +420,26 @@ class PHPSyntax {
     }
     
     
-    public function checkDivZero($code, $org_code){
-        
+    public function checkDivZero ($code, $org_code)
+	{
         $tmp = str_replace(_BR_,' ', $code);
         preg_match_all('/([0-9\) ]+\/0)[ \)]*\;{1,}/i', $tmp, $arr);
        
        
         foreach ((array)$arr[0] as $expr){
-                
-                $line = $this->getLine($code, $expr);
-                $this->addError(E_WARNING, self::E_STR_DIV_ZERO, $line, $expr);
+			$line = $this->getLine($code, $expr);
+			$this->addError(E_WARNING, self::E_STR_DIV_ZERO, $line, $expr);
         }
     }
     
-    public function checkIfEquall($code, $org_code){
+    public function checkIfEquall ($code, $org_code)
+	{
         
-        $tmp = str_replace(_BR_,' ', $code);
+        $tmp = str_replace(_BR_, ' ', $code);
         preg_match_all('/([ ]+|^)(\}?elseif|while|do|if)[ ]+\((.*)\)/i', $tmp, $arr);
        
-        foreach ((array)$arr[3] as $i=>$expr){
-            
+        foreach ((array)$arr[3] as $i => $expr)
+		{
             if (eregi('([a-z0-9\*\+\/\-\%\$\@\) ]+)=([ a-z0-9\*\+\/\-\%\$\@\!\(]+)', $expr)){
                 $line = $this->getLine($code, $expr);
                 if ($line)
@@ -444,8 +450,8 @@ class PHPSyntax {
     
     
     
-    public function checkObjects($code, $org_code){
-        
+    public function checkObjects ($code, $org_code)
+	{
         $tmp = str_replace(_BR_,' ', $org_code);
         preg_match_all('/c\(\"([a-z\_0-9\-\>]+)\"\)/i', $tmp, $arr);
         preg_match_all('/c\(\\\'([a-z\_0-9\-\>]+)\\\'\)/i', $tmp, $arr2);
@@ -453,9 +459,11 @@ class PHPSyntax {
         
         $arr[1] = array_merge($arr[1], $arr2[1]);
         
-        foreach ((array)$arr[1] as $obj_name){
+        foreach ((array)$arr[1] as $obj_name)
+		{
             
-            if (in_array($obj_name, $check_objs)) continue;
+            if (in_array($obj_name, $check_objs)) 
+				continue;
             
             $class = complete_Props::getClass($obj_name);
             if (!$class){
@@ -468,12 +476,13 @@ class PHPSyntax {
         }
     }
     
-    public function addError($type, $msg, $line = -1, $prs = array()){
-        
-        $this->errors[] = array('type'=>$type, 'msg'=>$msg, 'line'=>$line, 'prs'=>$prs);
+    public function addError ($type, $msg, $line = -1, $prs = array())
+	{
+        $this->errors[] = array('type' => $type, 'msg' => $msg, 'line' => $line, 'prs' => $prs);
     }
     
-    public function initErrors(){
+    public function initErrors()
+	{
         
         if ($this->quotes_type){
             $this->addError(E_ERROR, self::E_STR_QUOTES, $this->quotes_line);
@@ -482,10 +491,12 @@ class PHPSyntax {
         
         foreach ((array)$this->skoba_index as $k=>$value){
             
-            if ($value!==0){
+            if ($value !== 0){
                 
                 $line = $this->skoba_lines[$k];
-                switch ($k){
+				
+                switch ($k)
+				{
                     case 0: $msg = self::E_STR_SKOBA_1; break;
                     case 1: $msg = self::E_STR_SKOBA_2; break;
                     case 2: $msg = self::E_STR_SKOBA_3; break;
@@ -496,8 +507,8 @@ class PHPSyntax {
         }
     }
     
-    public function check($code){
-        
+    public function check ($code)
+	{
         $this->errors = array();
         
         $result = $this->checkSkoba($code);
@@ -509,22 +520,27 @@ class PHPSyntax {
         $this->initErrors();
     }
     
-    static function clearSkobki($code){
+    static function clearSkobki ($code)
+	{
         
         $tmp = new PHPSyntax;
         $result = $tmp->checkSkoba($code);
         unset($tmp);
+		
         return $result;
     }
     
-    static function analizFile($file, $doc_root = false){
+    static function analizFile ($file, $doc_root = false)
+	{
         
-        $code   = ( file_get_contents($file) );
+		if(is_file($file))
+			$code   = (file_get_contents($file));
+		
         return self::analiz($code, $doc_root);
     }
     
-    static function analiz($code, $doc_root = false){
-        
+    static function analiz ($code, $doc_root = false)
+	{
         if (!$doc_root)
             $doc_root = DOC_ROOT;
         
@@ -540,82 +556,104 @@ class PHPSyntax {
         
         $index_skoba   = 0; // {}
         $index_skoba2  = 0; // ()
-    
-        //$code   = ( file_get_contents($file) );
+
         $source = $code; //self::clearSkobki($code);
         
-        $syn = new AOP_CodeParser($source);
+        $syn = new AOP_CodeParser ($source);
         $last_sec = T_PUBLIC;
-        foreach ($syn->tokens as $i=>$token){
-           
-            if (is_array($token)){
-                
+		
+        foreach ($syn->tokens as $i => $token)
+		{
+            if (is_array($token))
+			{ 
                 list($id, $name) = $token;
                 
-                if (in_array($id,array(T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC)))
-                    $last_sec = $id;                
-                
-                if ($syn->tokens[$i-2][0]==T_CLASS){
-                    $result['classes'][$name] = array('name'=>$name, 'methods'=>array(),'construct'=>false);
+                if (in_array($id, array (T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_VAR))) {
+					if ($id == T_VAR)
+						$last_sec = T_PUBLIC;
+					else
+						$last_sec = $id;        
+                }
+				
+                if ($syn->tokens[$i-2][0] == T_CLASS)
+				{
+                    $result['classes'][$name] = array('name' => $name, 'methods' => array(), 'construct' => false);
+					
                     $n_class = $name;
                 }
                 
-                if ($syn->tokens[$i-2][0]==T_FUNCTION){
-                    
-                    if ($syn->tokens[$i-4][0]==T_COMMENT)
+                if ($syn->tokens[$i-2][0] == T_FUNCTION)
+				{
+                    if ($syn->tokens[$i-4][0] == T_COMMENT || $syn->tokens[$i-4][0] == T_DOC_COMMENT)
                         $desc = $syn->tokens[$i-4][1];
                     else
                         $desc = '';
                     
                     $params   = array();
                     $defaults = array();
-                    for($k=$i;$k<count($syn->tokens);$k++){
-                            
-                            if ($syn->tokens[$k][0]==T_VARIABLE){
-                                $params[] = $syn->tokens[$k][1];
-                                $defaults[] = null;
-                            } elseif (in_array($syn->tokens[$k][0],
-                                             array(T_LNUMBER,T_DNUMBER,T_CONSTANT_ENCAPSED_STRING,T_BOOL_CAST,T_ARRAY_CAST))
-                                    ){
-                                $defaults[count($defaults)-1] = $syn->tokens[$k][1];
-                            } elseif (strtolower($syn->tokens[$k][1])=='null') {
-                                $defaults[count($defaults)-1] = $syn->tokens[$k][1];
-                            }
-                            
-                            if ($syn->tokens[$k]=='{') break;
+					$c = sizeof ($syn->tokens);
+					
+                    for($k = $i; $k < $c; $k++)
+					{
+						if ($syn->tokens[$k][0] == T_VARIABLE)
+						{
+							$params[] = $syn->tokens[$k][1];
+							
+							$defaults[] = null;
+						} elseif (in_array ($syn->tokens[$k][0],
+										array(T_LNUMBER, T_DNUMBER, T_CONSTANT_ENCAPSED_STRING, T_BOOL_CAST, T_ARRAY_CAST))
+								){
+									
+							$defaults[count($defaults)-1] = $syn->tokens[$k][1];
+						} elseif (strtolower ($syn->tokens[$k][1]) == 'null') {
+							$defaults[count($defaults)-1] = $syn->tokens[$k][1];
+						}
+						
+						if ($syn->tokens[$k] == '{') 
+							break;
                     }
                     
-                    if ($n_class){
+                    if ($n_class)
+					{
                         $type = '';
-                        
-                        if ( in_array($syn->tokens[$i-4][1],array('static','private','public')) )
+
+                        if (in_array ($syn->tokens[$i-4][1], array('static', 'private', 'public', 'protected')))
                             $type = $syn->tokens[$i-4][1];
                         
-                        $x_func = array('name'=>$name,'params'=>$params,'defaults'=>$defaults,'desc'=>$desc,'type'=>$type);
+                        $x_func = array('name' => $name, 'params' => $params, 'defaults' => $defaults, 'desc' => $desc, 'type' => $type);
                         
-                        if (substr($name,0,2)=='__') $x_func['type'] = 'private';
+                        if (substr ($name, 0, 2) == '__')
+							$x_func['type'] = 'private';
                         
-                        if ($name=='__construct' || $name==$n_class)
+                        if ($name == '__construct' || ($name == $n_class))
                             $result['classes'][$n_class]['construct'] = $x_func;
-                        
-                        $result['classes'][$n_class]['methods'][] = $x_func;
+						
+                        if (!in_array ($syn->tokens[$i-6][1], array('protected', 'private')))
+							$result['classes'][$n_class]['methods'][] = $x_func;
+						
                     } else {
-                        $result['functions'][$name] = array('name'=>$name,'params'=>$params,'defaults'=>$defaults,'desc'=>$desc);
+                        $result['functions'][$name] = array('name' => $name, 'params' => $params, 'defaults' => $defaults, 'desc' => $desc);
                     }
                 }
                 
                 // свойство объекта
-                if ($id==309 && in_array($syn->tokens[$i-2][0],array(T_PUBLIC, T_STATIC, 347))){
-                        
-                    if (count($result['classes'][$n_class]['methods'])==0){
-                        
-                        if ($syn->tokens[$i-2][0]==T_PUBLIC || $syn->tokens[$i-2][0]==347){
+				// 347 == T_STATIC
+
+                if ($id == 309 && in_array($syn->tokens[$i-2][0], array(T_PUBLIC, T_STATIC, 347, T_VAR))
+							   && !in_array($syn->tokens[$i-4][1], array('protected', 'private')))
+				{
+                    if (count($result['classes'][$n_class]['methods']) == 0)
+					{
+                        if (($syn->tokens[$i-2][0] == T_PUBLIC) /*|| ($syn->tokens[$i-2][0] == T_STATIC)*/ ||($syn->tokens[$i-2][0] == T_VAR))
+						{
                             
                             $result['classes'][$n_class]['properties'][] =
-                                array('name'=>str_replace('$','',$name), 'type'=>'public');
-                        } elseif ($syn->tokens[$i-2][0]==T_STATIC){
+                                array('name'=> str_replace('$', '', $name), 'type' => 'public');
+								
+                        } elseif ($syn->tokens[$i-2][0] == T_STATIC)
+						{
                             $result['classes'][$n_class]['properties'][] =
-                                array('name'=>$name, 'type'=>'static');    
+                                array('name'=>$name, 'type' => 'static');
                         }
                         
                         $last_sec = T_PUBLIC;
@@ -623,44 +661,53 @@ class PHPSyntax {
                 }
                 
                 // константа класса
-                if ($id==307 && $syn->tokens[$i-2][0]==334){
-                    
-                    if (count($result['classes'][$n_class]['methods'])==0){
+                if ($id == 307 && $syn->tokens[$i-2][0] == 334)
+				{
+                    if (count($result['classes'][$n_class]['methods']) == 0){
                         // добавляем как статическое свойство, все равно эффект тот же при отображении
                         $result['classes'][$n_class]['properties'][] =
-                                array('name'=>$name, 'type'=>'static');
+                                array('name' => $name, 'type' => 'static');
                             
                         $last_sec = T_PUBLIC;
                     }
                 }
                 
-                if ($id==T_VARIABLE){
-                    
-                    if ($index_skoba==0 && $index_skoba2==0){
+                if ($id == T_VARIABLE) {
+                    if ($index_skoba == 0 && $index_skoba2 == 0) {
                         $type = '';
                         
-                        for($k=1;$k<7;$k++){
-                            if ($syn->tokens[$i+$k][0]==T_NEW){
-                                
+                        for ($k=1; $k < 7; $k++)
+						{
+                            if ($syn->tokens[$i+$k][0] == T_NEW)
+							{
                                 $type = trim($syn->tokens[$i+$k+1][1]);
-                                if (!$type) $type = trim($syn->tokens[$i+$k+2][1]);
+								
+                                if (!$type) 
+									$type = trim($syn->tokens[$i+$k+2][1]);
                             }
                         }
                             
-                        $result['vars'][$name] = array('name'=>$name,'type'=>$type);
+                        $result['vars'][$name] = array('name' => $name, 'type' => $type);
                     }
                 }
                 
             } else {
                 
-                if ($token == '{') $index_skoba++;
-                if ($token == '}') $index_skoba--;
-                if ($token == '(') $index_skoba2++;
-                if ($token == ')') $index_skoba2--;
+                if ($token == '{') 
+					$index_skoba++;
+				
+                if ($token == '}') 
+					$index_skoba--;
+				
+                if ($token == '(') 
+					$index_skoba2++;
+				
+                if ($token == ')') 
+					$index_skoba2--;
                 
-                if ($index_skoba==0) $n_class = false;
+                if ($index_skoba == 0) 
+					$n_class = false;
             }
-           
         }
         
         unset($syn);

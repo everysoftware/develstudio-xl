@@ -1,4 +1,15 @@
 <?
+
+/*
+  
+  SoulEngine Forms Library
+  
+  2019 ver 0.2
+  
+  Dim-S Software, Every Software(c) 2019
+
+*/
+
 global $_c;
 
 /* results of dialogs and forms */
@@ -22,29 +33,29 @@ $_c->mrYesToAll = mrNoToAll + 1;
 
 
 /* cursors ----------------- */
-  $_c->crDefault     = 0;
-  $_c->crNone        = -1;  
-  $_c->crArrow       = -2;
-  $_c->crCross       = -3;
-  $_c->crIBeam       = -4;
-  $_c->crSize        = -22;
-  $_c->crSizeNESW    = -6;
-  $_c->crSizeNS      = -7;
-  $_c->crSizeNWSE    = -8;
-  $_c->crSizeWE      = -9;
-  $_c->crUpArrow     = -10;
-  $_c->crHourGlass   = -11;
-  $_c->crDrag        = -12;
-  $_c->crNoDrop      = -13;
-  $_c->crHSplit      = -14;
-  $_c->crVSplit      = -15;
-  $_c->crMultiDrag   = -16;
-  $_c->crSQLWait     = -17;
-  $_c->crNo          = -18;
-  $_c->crAppStart    = -19;
-  $_c->crHelp        = -20;
-  $_c->crHandPoint   = -21;
-  $_c->crSizeAll     = -22;
+$_c->crDefault     = 0;
+$_c->crNone        = -1;  
+$_c->crArrow       = -2;
+$_c->crCross       = -3;
+$_c->crIBeam       = -4;
+$_c->crSize        = -22;
+$_c->crSizeNESW    = -6;
+$_c->crSizeNS      = -7;
+$_c->crSizeNWSE    = -8;
+$_c->crSizeWE      = -9;
+$_c->crUpArrow     = -10;
+$_c->crHourGlass   = -11;
+$_c->crDrag        = -12;
+$_c->crNoDrop      = -13;
+$_c->crHSplit      = -14;
+$_c->crVSplit      = -15;
+$_c->crMultiDrag   = -16;
+$_c->crSQLWait     = -17;
+$_c->crNo          = -18;
+$_c->crAppStart    = -19;
+$_c->crHelp        = -20;
+$_c->crHandPoint   = -21;
+$_c->crSizeAll     = -22;
   
 
  $GLOBALS['cursors_meta'] = array(0 =>'crDefault',
@@ -71,7 +82,29 @@ $_c->mrYesToAll = mrNoToAll + 1;
 	      -21=>'crHandPoint',
 	);
  
-
+ $GLOBALS['cursors_meta2'] = array(-12=>'crDrag',
+	      -1=>'crNone',
+	      -2=>'crArrow',
+	      -3=>'crCross',
+	      -4=>'crIBeam',
+	      -22=>'crSize',
+	      -6=>'crSizeNESW',
+	      -7=>'crSizeNS',
+	      -8=>'crSizeNWSE',
+	      -9=>'crSizeWE',
+	      -10=>'crUpArrow',
+	      -11=>'crHourGlass',
+		   0=>'crDefault',
+	      -13=>'crNoDrop',
+	      -14=>'crHSplit',
+	      -15=>'crVSplit',
+	      -16=>'crMultiDrag',
+	      -17=>'crSQLWait',
+	      -18=>'crNo',
+	      -19=>'crAppStart',
+	      -20=>'crHelp',
+	      -21=>'crHandPoint',
+	);
   
 /* close type */
 $_c->setConstList(array('caNone', 'caHide', 'caFree', 'caMinimize'),0);
@@ -110,7 +143,7 @@ class TForm extends TControl {
 	function get_constraints(){
 		if (!isset($this->_constraints)){
 			$this->_constraints = new TSizeConstraints(nil, false);
-			$this->_constraints->self = gui_propGet( $this->self, constraints );
+			$this->_constraints->self = gui_propGet( $this->self, 'constraints' );
 			//__rtii_link($this->self,'constraints');
 		}
 		return $this->_constraints;
@@ -141,9 +174,9 @@ class TForm extends TControl {
 		form_scrollby($this->self, $x, $y);
 	}
 	
-	function setx_positionEx($v){
+	/* function setx_positionEx($v){
 		
-	}
+	} */
 	
 	static function loadFromFile($name,$init = false){
 		
@@ -263,6 +296,7 @@ class TApplication extends TControl{
 	
 	static function doTerminate(){
 		
+		if (isset($GLOBALS['__TApplication_doTerminate']))
 		foreach ((array)$GLOBALS['__TApplication_doTerminate'] as $func){
 			eval($func);
 		}

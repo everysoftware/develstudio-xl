@@ -9,6 +9,7 @@ class TOpenDialogEx extends __TNoVisual {
         if ($init){
             $this->filter = 'All files (*.*)|*.*';
             $this->filterIndex = 1;
+			$this->options = 'ofEnableSizing,ofHideReadOnly';
         }
     }
     
@@ -24,6 +25,7 @@ class TOpenDialogEx extends __TNoVisual {
         $md->title = $this->title;
         $md->smallMode = $this->smallMode;
         $md->multiSelect = $this->multiSelect;
+		$md->options = $this->options;
         
         $tmp = $this->name;
         $this->name = '';

@@ -1,18 +1,30 @@
 <?
 
-class myVars {
+/*
+  
+  SoulEngine Constant Library
+  
+  2019 ver 0.2
+  
+  Dim-S Software, Every Software(c) 2019
+
+*/
+
+class myVars 
+{
     
-    static function set($var, $name){
-        
+    static function set($var, $name)
+	{
         $GLOBALS[$name] = $var;
     }
     
-    static function set2(&$var, $name){
+    static function set2(&$var, $name)
+	{
         $GLOBALS[$name] =& $var;
     }
     
-    static function get($name){
-        
+    static function get($name)
+	{
         if (isset($GLOBALS[$name]))
             return $GLOBALS[$name];
         else
@@ -20,32 +32,36 @@ class myVars {
     }
 }
 
-class TConstantList{
-	
+class TConstantList
+{
 	public $defines;
 	
-	function __set($nm,$val){
-	    if (!defined($nm)){
-	    $this->defines[$nm] = $val;
-		define($nm,$val, false);
+	function __set($nm, $val)
+	{
+	    if (!defined($nm))
+		{
+			$this->defines[$nm] = $val;
+			define($nm, $val, false);
 	    }
 	}
 	
-	function __get($nm){
-	 
+	function __get($nm)
+	{
 	    return $this->defines[$nm];   
 	}
 	
-	function setConstList($names,$beg = 1){
-		for($i=0;$i<count($names);$i++){
-		    if (! defined($names[$i]) ){
-			define($names[$i],$i+$beg, false);
-			$this->defines[$names[$i]] = $i+$beg;
+	function setConstList($names, $beg = 1)
+	{
+		for($i = 0, $c = sizeof($names); $i < $c; $i++)
+		{
+		    if (!defined($names[$i]))
+			{
+				define($names[$i], $i+$beg, false);
+				$this->defines[$names[$i]] = $i+$beg;
 		    }
 		}
 	}
+	
 }
 
-
 $GLOBALS['_c'] = new TConstantList;
-?>

@@ -1,11 +1,10 @@
 <?
 
 
-class master_fastReplace {
-    
-    
-    static function replace($to_all, $match_case, $find, $replace){
-        
+class master_fastReplace 
+{
+    static function replace($to_all, $match_case, $find, $replace)
+	{
         global $_FORMS, $projectFile, $formSelected, $fmMain, $fmEdit;
         
         $x_formSelected = $formSelected;
@@ -15,19 +14,22 @@ class master_fastReplace {
         $dir = dirname($projectFile);
         $a_count = 0;
         
-        if ($to_all){
-            foreach ($_FORMS as $form){
-                
+        if ($to_all)
+		{
+            foreach ($_FORMS as $form)
+			{
                 myUtils::loadForm($form);
                 myUtils::saveForm();
                 
                 $components = $fmEdit->componentList;
-                foreach ($components as $el){
+				
+                foreach ($components as $el)
+				{
                     if ($el->name)
                     if ($match_case)
-                        $el->text = str_replace($find,$replace,$el->text, $count);
+                        $el->text = str_replace($find, $replace, $el->text, $count);
                     else
-                        $el->text = str_ireplace($find,$replace,$el->text, $count);
+                        $el->text = str_ireplace($find, $replace, $el->text, $count);
                 }
                 
                 $a_count += (int)$count;
@@ -36,15 +38,17 @@ class master_fastReplace {
             myUtils::loadForm($_FORMS[$x_formSelected]);
             
         } else {
-                
                 $components = $fmEdit->componentList;
-                foreach ($components as $el){
+				
+                foreach ($components as $el)
+				{
                     if ($el->name)
                     if ($match_case)
                         $el->text = str_replace($find,$replace,$el->text, $count);
                     else
                         $el->text = str_ireplace($find,$replace,$el->text, $count);
                 }
+				
                 myUtils::saveForm();
                 $a_count = (int)$count;
         }
@@ -52,11 +56,11 @@ class master_fastReplace {
         myUtils::loadForm($_FORMS[$formSelected]);
         lockWindowUpdate(0);
         message_beep(MB_OK);
-        message(t('There were %s substitutions',$a_count));
+        message(t('There were %s substitutions', $a_count));
     }
     
-    static function open($self){
-        
+    static function open($self)
+	{
         c('mst_fastReplace')->showModal();
     }
 }

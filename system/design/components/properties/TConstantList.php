@@ -7,4 +7,5 @@ $result[] = array(
                   'TYPE'=>'',
                   'PROP'=>'defines',
                   );
+				  
 return $result;

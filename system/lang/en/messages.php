@@ -1,5 +1,56 @@
 <?
 
+$m['view'] = 'View';
+
+$m['gr_DSXL'] = 'DevelStudio XL';
+$m['gr_DSX'] = 'DevelStudio X';
+$m['gr_3D'] = 'Game Engines';
+
+$m['ds_restart'] = 'Restart';
+$m['gr_app'] = 'Application';
+$m['gr_script'] = 'Script';
+$m['gr_systems'] = 'Systems';
+$m['gr_ini'] = 'INI';
+$m['gr_reg'] = 'Registry';
+
+$m['TLinkLabel_Caption'] = 'Link';
+$m['TRadioButton_Caption'] = 'RadioButton';
+$m['TSwitcher_Caption'] = 'Switcher';
+$m['TSkinManager_Caption'] = 'Skin Manager';
+$m['TLoader_Caption'] = 'Loader Indicator';
+$m['TSynEdit_Caption'] = 'SynEdit';
+$m['TStringGridMod_Caption'] = 'String Table (Mod)';
+$m['TRunningline_Caption'] = 'Runningline';
+$m['TAnButton_Caption'] = 'Animate Button';
+$m['TListView_Caption'] = 'ListView';
+$m['TMonthCalendar_Caption'] = 'MonthCalendar';
+$m['TUpDown_Caption'] = 'UpDown';
+$m['TCategoryButtons_Caption'] = 'CategoryButtons';
+$m['TClicker_Caption'] = 'Clicker';
+$m['TServer_Caption'] = 'Server';
+$m['TColor_Caption'] = 'Color Palette';
+$m['TFlatButton_Caption'] = 'Flat Button';
+$m['TNextInspector_Caption'] = 'Inspector';
+$m['TSplitter_Caption'] = 'Splitter';
+$m['TWebCamera_Caption'] = 'WebCamera';
+$m['TVideoBox_Caption'] = 'Video';
+$m['TDropFiles_Caption'] = 'DropFiles';
+$m['TFormProtect_Caption'] = 'FormProtect';
+$m['TWinAPI_Caption'] = 'WinAPI';
+$m['TChromium_Caption'] = 'Chromium';
+$m['TLongPoll_Caption'] = 'VK Bot';
+$m['TMusic_Caption'] = 'Music';
+$m['TDirDialog_Caption'] = 'Directory Dialog';
+$m['TSampleDialog_Caption'] = 'Sample Dialog';
+$m['TWiFiModule_Caption'] = 'WiFI Module';
+$m['TSpinEdit_Caption'] = 'SpinEdit';
+$m['TColorListBox_Caption'] = 'ColorListBox';
+$m['TMImage_Caption'] = 'Mosaic Image';
+$m['TControlBar_Caption'] = 'Control Bar';
+$m['TStaticText_Caption'] = 'Static Text';
+
+$m['upx_None'] = 'Without compressing';
+
 
 $m['file'] = 'File';
 $m['edit'] = 'Edit';

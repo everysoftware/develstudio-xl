@@ -2,14 +2,7 @@
 
 $result = array();
 
-
-$result[] = array(
-                  'CAPTION'=>t('Align'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'align',
-                  'VALUES'=>array('alNone', 'alTop', 'alBottom', 'alLeft', 'alRight', 'alClient', 'alCustom'),
-                   'ADD_GROUP'=>true
-                  );
+PropertiesList::add('DefaultVisual', &$result, array('Enabled', 'Visible'));
 
 $result[] = array(
                   'CAPTION'=>t('Default Encoding'),
@@ -208,17 +201,4 @@ $result[] = array(
                   'TYPE'=>'',
                   'PROP'=>'options->developerToolsDisabled',
                   );
-                  
-$result[] = array(
-                  'CAPTION'=>t('Sizes and position'),
-                  'TYPE'=>'sizes',
-                  'PROP'=>'',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array('CAPTION'=>t('p_Left'), 'PROP'=>'x','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('p_Top'), 'PROP'=>'y','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('Width'), 'PROP'=>'w','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-$result[] = array('CAPTION'=>t('Height'), 'PROP'=>'h','TYPE'=>'number','ADD_GROUP'=>1,'UPDATE_DSGN'=>1);
-
 return $result;

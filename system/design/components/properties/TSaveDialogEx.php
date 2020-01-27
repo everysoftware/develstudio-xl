@@ -14,6 +14,11 @@ $result[] = array(
                   'PROP'=>'filter',
                   );
 $result[] = array(
+                  'CAPTION'=>t('Default Ext'),
+                  'TYPE'=>'text',
+                  'PROP'=>'defaultExt',
+                  );
+$result[] = array(
                   'CAPTION'=>t('Filter Index'),
                   'TYPE'=>'number',
                   'PROP'=>'filterIndex',
@@ -32,5 +37,11 @@ $result[] = array(
                   'CAPTION'=>t('Small mode'),
                   'TYPE'=>'check',
                   'PROP'=>'smallMode',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Options'),
+                  'TYPE'=>'list',
+                  'PROP'=>'options',
+				  'VALUES'=>array('ofReadOnly', 'ofOverwritePrompt', 'ofHideReadOnly', 'ofNoChangeDir', 'ofShowHelp', 'ofNoValidate', 'ofAllowMultiSelect', 'ofExtensionDifferent', 'ofFileMustExist', 'ofPathMustExist', 'ofCreatePrompt', 'ofShareAware', 'ofNoReadOnlyReturn', 'ofNoTestFileCreate', 'ofNoNetworkButton', 'ofNoLongNames', 'ofOldStyleDialog', 'ofNoDereferenceLinks', 'ofEnableIncludeNotify', 'ofEnableSizing', 'ofDontAddToRecent', 'ofForceShowHidden'),
                   );
 return $result;

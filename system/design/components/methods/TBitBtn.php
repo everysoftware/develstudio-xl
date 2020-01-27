@@ -2,6 +2,12 @@
 
 $result = array();
 
+# font method
+$result[] = array(
+                  'CAPTION'=>t('Font Assign'),
+                  'PROP'=>'font->assign',
+                  'INLINE'=>'font->assign ( TFont font )',
+                  );
 $result[] = array(
                   'CAPTION'=>t('Load bitmap'),
                   'PROP'=>'loadBitmap',

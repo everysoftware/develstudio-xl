@@ -9,6 +9,7 @@ class TSaveDialogEx extends __TNoVisual {
         if ($init){
             $this->filter = 'All files (*.*)|*.*';
             $this->filterIndex = 1;
+			$this->options = 'ofEnableSizing,ofHideReadOnly';
         }
     }
     
@@ -23,6 +24,7 @@ class TSaveDialogEx extends __TNoVisual {
         $md->initialDir = $this->initialDir;
         $md->title = $this->title;
         $md->smallMode = $this->smallMode;
+		$md->options = $this->options;
         
         $tmp = $this->name;
         $this->name = '';

@@ -33,6 +33,8 @@ class ByteCode {
 		fclose($fh);
 	}
 	
+	# L3N5c3RlbS9kZm0v
+	
 	static function compileStart( ){
 		self::$handle = fopen('php://memory', 'w');
 		bcompiler_write_header( self::$handle );

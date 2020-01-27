@@ -3,7 +3,7 @@
 
 class Data {
     
-    static function write($data, $file){
+    static function write ($data, $file){
         
         if (is_object($data)){
             
@@ -20,7 +20,7 @@ class Data {
         file_str($file, serialize($data));
     }
     
-    static function read($file, &$buffer){
+    static function read ($file, &$buffer){
         
         $file = getFileName($file);
         $data = unserialize(file_get_contents($file));
@@ -37,38 +37,42 @@ class Data {
     }
 }
 
-function file_str($file, $data){
+function file_str ($file, $data){
     
     $file = replaceSl($file);
     dir_create(dirname($file));
     return file_put_contents($file,$data);
 }
 
-function file_delete($file){
+function file_delete ($file){
     
     $file = replaceSl($file);
     if (file_exists($file))
         unlink($file);
 }
 
-function file_copy($file, $to){
-    
+function file_copy ($file, $to){
+	
+  	if (!is_file($file))
+		return false;  
+	
     $to = replaceSl($to);
     $file = replaceSl($file);
     
     $dir = dirname($to);
-    if (!is_dir($dir)) mkdir($dir, 0777, true);
-    
+    if (!is_dir($dir)) 
+		mkdir($dir, 0777, true);
+
     copy($file, $to);
 }
 
-function file_move($file, $to){
+function file_move ($file, $to){
     
     file_copy($file, $to);
     file_delete($file);
 }
 
-function file_rename($file, $to){
+function file_rename ($file, $to){
     
     $file = replaceSl($file);
     $to   = replaceSl($to);
@@ -81,18 +85,18 @@ function file_rename($file, $to){
 }
 
 
-function dir_search($dir, &$buffer, $exts = false, $recursive = true, $with_dir = true){
+function dir_search ($dir, &$buffer, $exts = false, $recursive = true, $with_dir = true, $noExts = false){
     
     if ($exts){
         $exts = explode(',',$exts);
     }
     
-    $buffer = findFiles($dir, $exts, $recursive, $with_dir);
+    $buffer = findFiles($dir, $exts, $recursive, $with_dir, $noExts);
     foreach ($buffer as $i=>$file)
         $buffer[$i] = str_replace('//','/',$file);
 }
 
-function dir_delete($dir){
+function dir_delete ($dir){
     
     $dir = replaceSl($dir);
     if (!is_dir($dir)) return false;
@@ -101,7 +105,7 @@ function dir_delete($dir){
     return true;
 }
 
-function dir_rename($dir, $to){
+function dir_rename ($dir, $to){
     
     $dir = replaceSl($dir);
     $to  = replaceSl($to);
@@ -112,7 +116,7 @@ function dir_rename($dir, $to){
     return true;
 }
 
-function dir_create($dir){
+function dir_create ($dir){
     
     $dir = replaceSl($dir);
     if (is_dir($dir)) return false;
@@ -120,8 +124,8 @@ function dir_create($dir){
     mkdir($dir, 0777, true);
 }
 
-function dir_copy($dir, $to){
-    
+function dir_copy ($dir, $to)
+{
     dir_create($to);
     $to = replaceSl($to);
     $dir = replaceSl($dir);
@@ -130,28 +134,29 @@ function dir_copy($dir, $to){
     if (!is_dir($dir)) return false;
     
     $files = findFiles($dir, null, true, true);
-    foreach ($files as $file){
-        
-        $result[] = str_ireplace($dir,'',$file);
-        file_copy($file, $to .'/'. str_replace($dir,'',$file));
+
+    foreach ($files as $file)
+	{
+        $result[] = str_ireplace($dir, '', $file);
+        file_copy($file, $to . '/' . str_replace($dir, '', $file));
     }
     
     return $result;
 }
 
-function dir_move($dir, $to){
+function dir_move ($dir, $to){
     
     dir_copy($dir, $to);
     dir_delete($dir);
 }
 
 // проверка версий 1.x.x.x, если первая версия больше первой то 1
-function compareVer($ver1, $ver2){
+function compareVer ($ver1, $ver2){
     
-    if ($ver1==$ver2) return 0;
+    if ($ver1 == $ver2) return 0;
     
-    $ver1 = (int) str_replace('.','',$ver1);
-    $ver2 = (int) str_replace('.','',$ver2);
+    $ver1 = (int) str_replace('.', '', $ver1);
+    $ver2 = (int) str_replace('.', '', $ver2);
     
     return $ver1 > $ver2 ? 1 : -1;
 }

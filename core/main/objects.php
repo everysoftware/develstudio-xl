@@ -1,18 +1,21 @@
 <?
 /* --------------------------------------- */
-define('nil',-1);
+define('nil', -1);
 
-define('OS_WIN',1);
-define('OS_UNIX',2);
-define('OS_MACOS',3);
-define('__SYSTEM__',OS_WIN);
+define('OS_WIN', 1);
+define('OS_UNIX', 2);
+define('OS_MACOS', 3);
+define('__SYSTEM__', OS_WIN);
 
-    switch(__SYSTEM__){
-		case OS_WIN: define('_BR_',chr(13).chr(10)); break;
-		case OS_UNIX: define('_BR_',chr(13)); break;
-		case OS_MACOS: defina('_BR_',chr(10)); break;
-		default: define('_BR_',chr(13).chr(13));
-    }
+switch(__SYSTEM__)
+{
+	
+	case OS_WIN: define('_BR_',chr(13).chr(10)); break;
+	case OS_UNIX: define('_BR_',chr(13)); break;
+	case OS_MACOS: define('_BR_',chr(10)); break;
+	default: define('_BR_',chr(13).chr(13));
+	
+}
     
 /* --------------------------------------- */
 
@@ -22,40 +25,45 @@ class _Object {
     protected $props = array();
     protected $class_name = __CLASS__;
     
-    function __get($nm) {
+    function __get ($nm)
+	{
 	    $s = 'get_'.$nm;
 	    $s2 = 'getx_'.$nm;
 	    $isset = true;
-	    if (method_exists($this,$s2)){
+		
+	    if (method_exists($this, $s2)){
 		    return $this->$s2();
-	    } elseif (method_exists($this,$s))
+	    } elseif (method_exists($this, $s))
 		    return $this->$s();
-	    elseif (property_exists($this,$nm))
+	    elseif (property_exists($this, $nm))
 		    return $this->$nm;
-	    elseif (array_key_exists($nm,$this->props) && method_exists($this,'setx_'.$nm)){
+	    elseif (array_key_exists($nm, $this->props) && method_exists($this,'setx_'.$nm)){
 		    return $this->__getPropEx($nm);
 	    } elseif (array_key_exists($nm,$this->props)) {
-		return $this->props[$nm];
+			return $this->props[$nm];
 	    } else {
-			    return -908067676;
+			return -908067676;
 	    }
+		
      }
     
-    function __set($nm, $val) {
+    function __set($nm, $val) 
+	{
         
-	$s = 'set_'.$nm;
-	$s2 = 'setx_'.$nm;
+		$s = 'set_'.$nm;
+		$s2 = 'setx_'.$nm;
+		
 	    if (property_exists($this,$nm)){
-		$this->$nm = $val;
+			$this->$nm = $val;
 	    } elseif (method_exists($this,$s2)) {
-		$this->props[$nm] = $val;
+			$this->props[$nm] = $val;
 	    }
 	
 	    if (method_exists($this,$s))
 	      $this->$s($val);
 	    if (method_exists($this,$s2))
 	      $this->$s2($val);
-     }
+    }
 }
 
 /* General class TObject from Delphi */
@@ -63,99 +71,116 @@ class TObject extends _Object {
     
     public $self;
     
-    function get_className(){
-	return rtii_class($this->self);
+    function get_className()
+	{
+		return rtii_class ($this->self); // gui_class()
     }
     
-    function isClass($class){
-	if (is_array($class)){
-	    $s_class = strtolower($this->className);
-	    foreach ($class as $el)
-		if (strtolower($el)==$s_class)
-		    return true;
-	    return false;
-	} else {
-	    $class = strtolower($class);
-	    return $class==strtolower($this->className);
-	}
+    function isClass ($class)
+	{
+		if (is_array($class))
+		{
+			$s_class = strtolower($this->className);
+			
+			foreach ($class as $el)
+			if (strtolower($el)==$s_class)
+				return true;
+			
+			return false;
+		} else {
+			$class = strtolower($class);
+			
+			return $class == strtolower($this->className);
+		}
     }
     
-    function __construct($init = true){
-        $this->self = component_create(__CLASS__,nil);
+    function __construct ($init = true)
+	{
+        $this->self = component_create (__CLASS__, nil); // gui_create ()
     }
     
-    function free(){
+    function free()
+	{
 	
 		if (class_exists('animate'))
-			animate::objectFree($this->self);
+			animate::objectFree ($this->self);
 		
 		gui_destroy($this->self);
 		//obj_free($this->self);	
     }
 	
-	function safeFree(){
+	function safeFree()
+	{
 		
 		if (class_exists('animate'))
-			animate::objectFree($this->self);
+			animate::objectFree ($this->self);
 			
-		gui_safeDestroy($this->self);
+		gui_safeDestroy ($this->self);
 	}
     
-    function destroy(){
+    function destroy()
+	{
         $this->free();
     }
 
 }
 
-function rtii_set($obj,$prop,$val){
+function rtii_set ($obj, $prop, $val)
+{
     gui_propSet($obj->self, $prop, $val);
 }
 
-function rtii_get($obj,$prop){
+function rtii_get ($obj, $prop)
+{
    return gui_propGet($obj->self, $prop);
 }
-function rtii_exists($obj,$prop){
+
+function rtii_exists ($obj, $prop)
+{
    return gui_propExists($obj->self, $prop);
 }
 
-function rtii_is_object($obj, $class){
+function rtii_is_object ($obj, $class)
+{
     return gui_is($obj->self, $class);
 }
 
-function get_owner($obj){
+function get_owner ($obj)
+{
    return gui_owner($obj->self);
 }
 
-function obj_create($class,$onwer){
-    
+function obj_create ($class, $onwer)
+{
 	if (is_object($onwer) && property_exists($onwer, 'self')){
-		return component_create($class,$onwer->self);
+		return component_create($class, $onwer->self); // gui_create()
 	}
 	else
-		return component_create($class,nil);
+		return component_create($class, nil); // gui_create()
 }
 
-function set_event($self, $event, $value){
-	    
-	    return event_set($self, $event, $value);
+function set_event($self, $event, $value)
+{  
+	return event_set($self, $event, $value);
 }
 
-function uni_serialize($str){
-	    
-	    return base64_encode(igbinary_serialize($str));
+function uni_serialize($str)
+{
+	return base64_encode(igbinary_serialize($str));
 }
 
-function uni_unserialize($str){
+function uni_unserialize($str)
+{   
+	$st = err_status(false);
+	$result = igbinary_unserialize(base64_decode($str));
 	    
-	    $st = err_status(0);
-	    $result = igbinary_unserialize(base64_decode($str));
+	if ( err_msg() ){
+		$result = unserialize(base64_decode($str));
+	}
+	
+	err_status($st);
 	    
-	    if ( err_msg() ){
-			$result = unserialize(base64_decode($str));
-	    }
-	    err_status($st);
-	    
-	    return $result;
+	return $result;
 }
 
 /* TComponent class ala Delphi */
@@ -177,19 +202,21 @@ class TComponent extends TObject {
 	}
 	
 	// доп инфа для нестандартных свойств
-	function __addPropEx($nm, $val){
-
+	function __addPropEx($nm, $val)
+	{
 	    $class = $this->class_name_ex ? $this->class_name_ex : $this->class_name;		    
 	    $result = uni_unserialize($this->getHelpKeyword());
 	    
 	    $nm = strtolower($nm);
 	    
-	    if ($val===NULL){
-		if ( $result ) unset($result['PARAMS'][$nm]);
-	    }  else
+	    if ($val === NULL)
+		{
+			if ( $result ) 
+				unset($result['PARAMS'][$nm]);
+		
+	    } else
 		$result['PARAMS'][$nm] = $val;
-	    
-	    
+
 	    $this->setHelpKeyword( uni_serialize(
 				array('CLASS' => $class,
 					  'PARAMS'=> $result['PARAMS'], 
@@ -197,12 +224,11 @@ class TComponent extends TObject {
 			);
 	}
 	
-	function __setClass(){
+	function __setClass()
+	{
 	    $class = $this->class_name_ex ? $this->class_name_ex : $this->class_name;
-	    
 	    $result = uni_unserialize($this->getHelpKeyword());
-	    
-	    //if (function_exists('msg')) pre($result);
+
 	    $this->helpKeyword = uni_serialize(
 			array('CLASS' => $class,
 			      'PARAMS'=> $result['PARAMS'], 
@@ -210,136 +236,157 @@ class TComponent extends TObject {
 	}
 	
 	// достаем свойство...
-	function __getPropEx($nm){
-	    
+	function __getPropEx($nm)
+	{
 	    $result = uni_unserialize(control_helpkeyword($this->self, null));
-	    return $result['PARAMS'][strtolower($nm)];
+		
+		if (isset($result['PARAMS'][strtolower($nm)]))
+			return $result['PARAMS'][strtolower($nm)];
 	}
 	
-	static function __getPropExArray($self){
-	    
+	static function __getPropExArray($self)
+	{
 	    $result = uni_unserialize(control_helpkeyword($self, null));	    
 	    return $result['PARAMS'];
 	}
 	
-	function __setAllPropEx($init = true){
-	    
+	function __setAllPropEx($init = true)
+	{
 	    if ($init)
 			$this->__setClass();
 	}
 	
-	function __setAllPropX(){
-	    $result = uni_unserialize(  $this->getHelpKeyword()  );
+	function __setAllPropX()
+	{
+	    $result = uni_unserialize($this->getHelpKeyword());
 	    
-	    foreach ((array)$result['PARAMS'] as $prop=>$value){
-		
+	    foreach ((array)$result['PARAMS'] as $prop => $value)
+		{
 			$this->props[strtolower($prop)] = $value;
 			$this->$prop        = $value;
 	    }
 	}
 	
-	function __initComponentInfo(){
-	    
+	function __initComponentInfo()
+	{
 	    $this->visible = $this->avisible;
 	    $this->enabled = $this->aenabled;
 	}
 	
-	function __construct($onwer = nil,$init = true,$self = nil){
-			
+	function __construct($owner = nil, $init = true, $self = nil)
+	{	
 	    if ($init){
-			$this->self = obj_create($this->class_name, $onwer);
+			$this->self = obj_create($this->class_name, $owner);
 	    }
 	    
         if ($self != nil)
              $this->self = $self;
 	    
-		
 	    $this->__setAllPropEx($init);
 	}
 	
-	function set_prop($prop,$val){
-		rtii_set($this,$prop,$val);
+	function set_prop($prop, $val)
+	{
+		rtii_set($this, $prop, $val);
 	}
         
-	function get_prop($prop){
-		$result = rtii_get($this,$prop);
+	function get_prop($prop)
+	{
+		$result = rtii_get($this, $prop);
 		
-		if ($result==='True') $result = true;
-		elseif ($result==='False') $result = false;
+		if ($result === 'True') $result = true;
+		elseif ($result === 'False') $result = false;
 		
 		return $result;
 	}
 	
-	function exists_prop($prop){
-		return rtii_exists($this,$prop);
+	function exists_prop($prop)
+	{
+		return rtii_exists($this, $prop);
 	}
 	
-	function __set($nm,$val){
-		
+	function __set($nm, $val)
+	{
 		$nm = strtolower($nm);
 		
 		if (!method_exists($this,'set_'.$nm))
-		if ($this->class_name!='TWebBrowser' && $this->class_name!='TScreenEx' && $this->class_name!='TPen' && $this->class_name!='TImageList'){
-		    
-		    if ($nm=='visible'){
+		if ($this->class_name != 'TWebBrowser' && $this->class_name != 'TScreenEx' && $this->class_name != 'TPen' && $this->class_name != 'TImageList')
+		{
+		    if ($nm=='visible')
+			{
 				return control_visible($this->self, $val);
-		    } elseif ($nm=='left'){
+		    } elseif ($nm=='left')
+			{
 				return control_x($this->self, $val);
-		    } elseif ($nm=='top'){
+		    } elseif ($nm=='top')
+			{
 				return control_y($this->self, $val);
-		    } elseif ($nm=='width'){
+		    } elseif ($nm=='width')
+			{
 				return control_w($this->self, $val);
-		    } elseif ($nm=='height'){
+		    } elseif ($nm=='height')
+			{
 				return control_h($this->self, $val);
 		    }
 		}
 				  
-		if (strtolower(substr($nm,0,2)) == 'on'){
+		if (strtolower(substr($nm,0,2)) == 'on')
+		{
 		    //if ( !method_exists($this, 'set_'.$nm) ){
-		    $result = set_event($this->self,$nm,$val);
-		    if ( method_exists($this, 'set_'.$nm) ){
+		    $result = set_event($this->self, $nm, $val);
+			
+		    if (method_exists($this, 'set_'.$nm))
+			{
 				$method = 'set_'.$nm;
 				$this->$method($val);
 		    }
-		    if ($result) return;
+			
+		    if ($result) 
+				return;
 		}
 		
-		if (!$this->exists_prop($nm)){
-				    
+		if (!$this->exists_prop($nm))
+		{    
 			$this->__addPropEx($nm,$val);
 			parent::__set($nm,$val);
+			
 		} else {
 		    $s = 'set_'.$nm;
-		    if (method_exists($this,'set_'.$nm))
+		    if (method_exists($this, 'set_'.$nm))
 				$this->$s($val);
 		    else
 				$this->set_prop($nm,$val);
 		}
 	}
 	
-	function __get($nm){
-            
+	function __get($nm)
+	{   
 	    $nm = strtolower($nm);
 	    $res = parent::__get($nm);
 	    
-		if (!method_exists($this,'get_'.$nm))
-		if ($this->class_name!='TScreenEx' && $this->class_name!='TPen' && $this->class_name!='TImageList'){
-		    
-		    if ($nm == 'visible'){
+		if (!method_exists($this, 'get_'.$nm))
+		if ($this->class_name != 'TScreenEx' && $this->class_name != 'TPen' && $this->class_name != 'TImageList')
+		{
+		    if ($nm == 'visible')
+			{
 				return control_visible($this->self, null);
-		    } elseif ($nm=='left'){
+		    } elseif ($nm=='left')
+			{
 				return control_x($this->self, null);
-		    } elseif ($nm=='top'){
+		    } elseif ($nm=='top')
+			{
 				return control_y($this->self, null);
-		    } elseif ($nm=='width'){
+		    } elseif ($nm=='width')
+			{
 				return control_w($this->self, null);
-		    } elseif ($nm=='height'){
+		    } elseif ($nm=='height')
+			{
 				return control_h($this->self, null);
 		    }
 		}
 			    
-	    if (is_int($res) && ($res == -908067676)){
-		    
+	    if (is_int($res) && ($res == -908067676))
+		{
 		    $result = $this->__getPropEx($nm);
 		    if ($result === NULL)
 				return $this->get_prop($nm);
@@ -349,36 +396,42 @@ class TComponent extends TObject {
 			return $res; 
 	}
 	
-	function get_x(){
+	function get_x()
+	{
 	    return $this->left;
 	}
 	
-	function set_x($v){
+	function set_x($v)
+	{
 	    $this->left = (int)$v;
 	}
 	
-	function get_y(){
+	function get_y()
+	{
 	    return $this->top;
 	}
 	
-	function set_y($v){
+	function set_y($v)
+	{
 	    $this->top = (int)$v;
 	}
 	
-	function get_w(){
+	function get_w()
+	{
 	    return $this->width;
 	}
 	
-	function set_w($v){
+	function set_w($v)
+	{
 	    
 	    $this->width = (int)$v;
 	}
 	
-	function create($form = null){
-	    
+	function create($form = null)
+	{
 	    $form = $form == null ? $this->owner : $form;
 	    if (is_object($form))
-		$form = $form->self;
+			$form = $form->self;
 		
 	    return component_copy($this->self, $form);
 	}
@@ -397,6 +450,9 @@ class TFont extends _Object {
 	function set_size($size){font_prop($this->self,'size',$size);}
 	function set_color($color){font_prop($this->self,'color',$color);}
 	function set_charset($charset){font_prop($this->self,'charset',$charset);}
+	function set_orientation($orientation){ gui_propset( gui_propGet( $this->self, 'Font'), 'Orientation', $orientation); }
+	function set_pitch($pitch){ gui_propset( gui_propGet( $this->self, 'Font'), 'Pitch', $pitch); }
+	function set_height($height){ gui_propset( gui_propGet( $this->self, 'Font'), 'Height', $height); }
 	function set_style($style){
 	    
 	    if (is_array($style)) $style = implode(',', $style);
@@ -407,6 +463,9 @@ class TFont extends _Object {
 	function get_color(){ return $this->prop('color'); }
 	function get_size(){ return $this->prop('size'); }
 	function get_charset(){ return $this->prop('charset'); }
+	function get_orientation(){ return gui_propGet( gui_propGet( $this->self, 'Font'), 'Orientation'); }
+	function get_pitch(){ return gui_propGet( gui_propGet( $this->self, 'Font'), 'Pitch'); }
+	function get_height(){ return gui_propGet( gui_propGet( $this->self, 'Font'), 'Height'); }
 	function get_style(){
 	    
 	    $result = $this->prop('style');
@@ -451,11 +510,18 @@ class TRealFont extends TFont {
 	function set_color($color){$this->propSet('color',$color);}
 	function set_charset($charset){$this->propSet('charset',$charset);}
 	function set_style($style){	$this->propSet('style',$style); }
+	function set_pitch($pitch){ $this->propSet('pitch',$pitch); }
+	function set_orientation($orientation){$this->propSet('orientation',$orientation);}
+	function set_height($height){$this->propSet('height',$height);}
 	
 	function get_name(){ return $this->prop('name'); }
 	function get_color(){ return $this->prop('color'); }
 	function get_size(){ return $this->prop('size'); }
 	function get_charset(){ return $this->prop('charset'); }
+	function get_pitch(){ return $this->prop('pitch'); }
+	function get_orientation(){ return $this->prop('orientation'); }
+	function get_height(){ return $this->prop('height'); }
+	
 	function get_style(){
 	    
 	    $result = $this->prop('style');
@@ -472,6 +538,9 @@ class TRealFont extends TFont {
         $this->color = $font->color;
         $this->charset = $font->charset;
         $this->style = $font->style;
+		$this->height = $font->height;
+		$this->orientation = $font->orientation;
+		$this->pitch = $font->pitch;
 	}
 }
 
@@ -497,8 +566,8 @@ class TControl extends TComponent {
 	function get_font(){
 	    
 	    if (!isset($this->_font)){
-		$this->_font = new TFont;
-		$this->_font->self = $this->self;
+			$this->_font = new TFont;
+			$this->_font->self = $this->self;
 	    }
 		
 	    return $this->_font;
@@ -507,9 +576,9 @@ class TControl extends TComponent {
 	function set_parent($obj){
 	    
 	    if (is_object($obj))
-		cntr_parent($this->self,$obj->self);
+			cntr_parent($this->self,$obj->self);
 	    elseif (is_numeric($obj))
-		cntr_parent($this->self, $obj);
+			cntr_parent($this->self, $obj);
 	}
 	
 	function get_parent(){
@@ -561,23 +630,23 @@ class TControl extends TComponent {
 	    //
 	}
         
-        function get_owner(){
-            return get_owner($this);
-        }
-        
-        function findComponent($name,$type = 'TControl'){
-            $id = find_component($this->self,$name);
-	    
-            return _c($id);
-        }
-        
-        function componentById($id,$type = 'TControl'){
-            return _c(component_by_id($this->self,$id));
-        }
-        
-        function componentCount(){
-            return component_count($this->self);
-        }
+	function get_owner(){
+		return get_owner($this);
+	}
+	
+	function findComponent($name,$type = 'TControl'){
+		$id = find_component($this->self,$name);
+	
+		return _c($id);
+	}
+	
+	function componentById($id,$type = 'TControl'){
+		return _c(component_by_id($this->self,$id));
+	}
+	
+	function componentCount(){
+		return component_count($this->self);
+	}
 	
 	function controlById($id){
 	    return _c(control_by_id($this->self, $id));
@@ -603,7 +672,7 @@ class TControl extends TComponent {
             $res[] = $this->componentById($i);
         }
             
-            return $res;
+        return $res;
     }
 	
     function get_controlList(){
@@ -643,7 +712,7 @@ class TControl extends TComponent {
 	    $this->height = (int)$v;
 	}
 	
-	function get_fontsize()  { return $this->font->size; }
+	/* function get_fontsize()  { return $this->font->size; }
 	function set_fontsize($v){ $this->font->size = $v; }
         
 	function get_fontname()  { return $this->font->name; }
@@ -651,6 +720,15 @@ class TControl extends TComponent {
 	
 	function get_fontcolor()  { return $this->font->color; }
 	function set_fontcolor($v){ $this->font->color = $v; }
+
+	function get_fontpitch()  { return $this->font->pitch; }
+	function set_fontpitch($v){ $this->font->pitch = $v; }
+
+	function get_fontheight()  { return $this->font->height; }
+	function set_fontheight($v){ $this->font->height = $v; }
+
+	function get_fontorientation()  { return $this->font->orientation; }
+	function set_fontorientation($v){ $this->font->orientation = $v; } */
 	
 	function setDate(){
 	    
@@ -707,7 +785,7 @@ class TControl extends TComponent {
 	
 	function set_text($v){
 	    if ($this->exists_prop('text')){
-			$this->set_prop('text',$v);
+			$this->set_prop('text', $v);
 	    } elseif ($this->exists_prop('caption'))
 			$this->caption = $v;
 	    elseif ($this->exists_prop('itemstext'))
@@ -724,7 +802,8 @@ class TControl extends TComponent {
 	}
 	
 	function set_popupMenu($menu){
-	    popup_set($menu->self, $this->self);
+		if (is_object($menu) && property_exists($menu, 'self'))
+			popup_set($menu->self, $this->self);
 	}
 	
 	function perform($msg, $hparam, $lparam){
@@ -793,7 +872,7 @@ class TControl extends TComponent {
 	
 	function set_hint($hint){
 	    
-	    $this->showHint = (bool)$hint;
+	    $this->showHint = (bool)$hint; // genius
 	    $this->set_prop('hint', (string)$hint);
 	}
 }
@@ -839,41 +918,45 @@ function setEvent($form,$name,$event,$func){
     //set_event($obj->self,$event,$func);
 }
 
-function findComponent($str,$sep = '->',$asObject='TControl'){
+function findComponent($str, $sep = '->', $asObject = 'TControl')
+{
     // $str = 'FormName->Onwer->Component';
     global $SCREEN, $COMPONENT_COOL_CACHE;
     
     $str = str_replace('.', $sep, $str);
-    $names = explode($sep,$str);
-    $onwer = $GLOBALS['APPLICATION'];
+    $names = explode($sep, $str);
+    $owner = $GLOBALS['APPLICATION'];
     $x     = true;
     
-    for ($i=0;$i<count($names);$i++){
-	
-	if ( !$onwer ) return null;
+    for ($i = 0, $c = sizeof($names); $i < $c; $i++)
+	{
+		if (!$owner) 
+			return null;
     
-        $onwer = $onwer->findComponent($names[$i]);
+        $owner = $owner->findComponent($names[$i]);
 	
-		if ($x && !$onwer){
-			
-			if ($GLOBALS['__ownerComponent'])
-			$onwer = c($GLOBALS['__ownerComponent']);
-			else
-			$onwer = $SCREEN->activeForm;
+		if ($x && !$owner)
+		{
+			if (isset($GLOBALS['__ownerComponent']))
+			{
+				if ($GLOBALS['__ownerComponent'])
+					$owner = c($GLOBALS['__ownerComponent']);
+			} else {
+				$owner = $SCREEN->activeForm;
+			}
 			
 			$i--;
 			$x = false;
-			
 		}
     }
     
    
-    return $onwer;
+    return $owner;
 }
 
 function _c($self = false, $check_thread = true){
 	    
-     if ( $check_thread && $GLOBALS['THREAD_SELF'] )
+     if ( $check_thread && isset ($GLOBALS['THREAD_SELF']) )
 	    return new ThreadDebugClass($self);
     
      if ($self===false) return 0;
@@ -888,7 +971,7 @@ function c_Alias($org, $alias){
 
 function c($str, $check_thread = true){
     
-	    if ( $check_thread && $GLOBALS['THREAD_SELF'] )
+	    if ( $check_thread && isset ($GLOBALS['THREAD_SELF']) )
 		    return new ThreadDebugClass($str);
 	    
 	    if (is_numeric($str))
@@ -993,9 +1076,9 @@ function cMethodExists($str){
 	return false;
 }
 
-function val($str, $value = null){
+function val($str, $value = null)
+{
     $obj = toObject($str);
-    
     $prop = 'text';
     
     if ($obj instanceof TCheckBox)
@@ -1003,7 +1086,8 @@ function val($str, $value = null){
     elseif ($obj instanceof TListBox)
 		$prop = 'itemIndex';
     
-    if ($value===null){
+    if ($value === null)
+	{
 		return $obj->$prop;
     } else {
 		$obj->$prop = $value;

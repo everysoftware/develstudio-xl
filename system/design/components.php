@@ -5,7 +5,7 @@
 $_components = array();
 $componentProps   = array();
 $componentEvents  = array();
-$files = findFiles(dirname(__FILE__) . '/components/','php');
+$files = findFiles(dirname(__FILE__) . '/components/', 'php');
 $dir_n  = dirname(__FILE__);
 
 foreach ($files as $file){
@@ -18,16 +18,8 @@ foreach ($files as $file){
     
     $file_m = $dir_n.'/components/modules/'.$base_n;
     
-    if (file_exists($file_m.'.php')){    
+    if (file_exists($file_m.'.php')) {    
         loader::inc($file_m.'.php');
-    }
-    
-    if (file_exists($file_m.'.phpe')){
-        loader::inc($file_m.'.phpe');
-    }
-    
-    if (file_exists($file_m.'.phpe2')){
-        loader::inc($file_m.'.phpe2');
     }
 }
 
@@ -62,13 +54,6 @@ if (EMULATE_DVS_EXE) return;
 	
     ////// создаем панель компонентов /////////
     global $fmComponents;
-    /*$cp = new TComponentPanel($fmComponents);
-    
-    $cp->parent = c('fmComponents');*/
-    //$cp->hide();
-    //$cp->name = 'list';
-    //$cp->text = '';
-    //$cp->align  = 'alClient';
     $cp = c('fmComponents->list');
     
         $_winControls = array();
@@ -76,15 +61,18 @@ if (EMULATE_DVS_EXE) return;
         $groups = array();
         foreach ($_components as $c){
             
+			/* if (isset ($c['MODULES']))
             foreach ((array)$c['MODULES'] as $mod){
                 
-                if ( ! extension_loaded(str_ireplace('php_','',basenameNoExt($mod))) ){
-					gui_Message(t('Пропишите %s модуль в /core/php.ini в секцию extensions', $mod));
+				$cur = str_ireplace('php_','',basenameNoExt($mod));
+                if ( ! extension_loaded($cur) ){
+					if( !($cur == 'xors3d') )
+					gui_Message(t('Write the %s module in /core/php.ini to the extensions section', $mod));
 					//dl($mod);
                 }
-            }
+            }*/
             
-            if ($c['USE_SKIN'])
+            if (isset($c['USE_SKIN']) && $c['USE_SKIN'])
                 myModules::$skinClasses[] = $c['CLASS'];
             
             if (!in_array($c['GROUP'], $groups)){
@@ -93,25 +81,21 @@ if (EMULATE_DVS_EXE) return;
             }
     
             $btn = $cp->addButton($c['GROUP']);
-           // $btn->onClick = 'myDesign::selectClass(0, _c('.$btn->self.')); _empty';
-            
             $componentClasses[$btn->self] = $c;
            
             $btn->caption    = $c['CAPTION'];
             $btn->hint       = $c['CAPTION'] .' - '.$c['CLASS'];
             $btn->imageIndex = myImages::getImgID($c['CLASS']);
+			
             if ($btn->imageIndex == -1)
                 $btn->imageIndex = myImages::getImgID('component');
                 
             if (isset($c['WINCONTROL']) && $c['WINCONTROL'])
                 $_winControls[] = $c['CLASS'];
-            //$btn->picture->loadFromFile(myImages::get24($c['CLASS']));
         }
         
         $cp->onButtonClicked = 'myDesign::selectClass';
-        // $cp->show();    
-    
-    
+
         unset($groups);
         myVars::set2($componentClasses, 'componentClasses');
         myVars::set2($cp,'_componentPanel');

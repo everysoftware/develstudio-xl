@@ -2,12 +2,94 @@
 
 $result = array();
 
+// TFont Methods
 $result[] = array(
-                  'CAPTION'=>t('showModal'),
-                  'PROP'=>'showModal()',
-                  'INLINE'=>'showModal ( void )',
+                  'CAPTION'=>t('Font Assign'),
+                  'PROP'=>'font->assign',
+                  'INLINE'=>'font->assign ( TFont font )',
+                  );
+				 
+				  
+# TControl Methods: /core/main/objects.php
+$result[] = array(
+                  'CAPTION'=>t('Control Count'),
+                  'PROP'=>'controlCount()',
+                  'INLINE'=>'int controlCount ( void )',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Parent Components'),
+                  'PROP'=>'parentComponents()',
+                  'INLINE'=>'parentComponents ( void )',
+                  );		
+$result[] = array(
+                  'CAPTION'=>t('Child Components'),
+                  'PROP'=>'childComponents()',
+                  'INLINE'=>'childComponents ( void )',
+                  );		
+$result[] = array(
+                  'CAPTION'=>t('Component By ID'),
+                  'PROP'=>'componentById',
+                  'INLINE'=>'componentById ( int id [, string type = TControl] )',
+                  );		
+$result[] = array(
+                  'CAPTION'=>t('Control By ID'),
+                  'PROP'=>'controlById',
+                  'INLINE'=>'controlById ( int id )',
+                  );	
+$result[] = array(
+                  'CAPTION'=>t('Find Component'),
+                  'PROP'=>'findComponent',
+                  'INLINE'=>'findComponent ( int id, string type )',
+                  );
+				  
+# TForm methods: /core/main/forms.php
+$result[] = array(
+                  'CAPTION'=>t('Scroll By'),
+                  'PROP'=>'scrollBy',
+                  'INLINE'=>'scrollBy ( int x, int y )',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('LoadFromFile'),
+                  'PROP'=>'loadFromFile',
+                  'INLINE'=>'loadFromFile ( string fileName [, bool init = false] )',
                   );
 
+$result[] = array(
+                  'CAPTION'=>t('Save icon to file'),
+                  'INLINE'=>'icon->saveToFile ( string fileName )',
+                  'PROP'=>'icon->saveToFile',
+                  );		
+$result[] = array(
+                  'CAPTION'=>t('Load file icon'),
+                  'INLINE'=>'icon->loadAnyFile ( string fileName )',
+                  'PROP'=>'icon->loadAnyFile',
+                  );	
+$result[] = array(
+                  'CAPTION'=>t('Load icon from stream'),
+                  'INLINE'=>'icon->loadFromStream ( stream )',
+                  'PROP'=>'icon->loadFromStream',
+                  );	
+$result[] = array(
+                  'CAPTION'=>t('Save icon to stream'),
+                  'INLINE'=>'icon->saveToStream ( stream )',
+                  'PROP'=>'icon->saveToStream',
+                  );	
+$result[] = array(
+                  'CAPTION'=>t('Assign icon'),
+                  'INLINE'=>'icon->assign ( TBitmap bitmap )',
+                  'PROP'=>'icon->assign',
+                  );	
+$result[] = array(
+                  'CAPTION'=>t('isEmpty icon'),
+                  'INLINE'=>'icon->isEmpty ( void )',
+                  'PROP'=>'icon->isEmpty()',
+                  );	
+$result[] = array(
+                  'CAPTION'=>t('Copy icon to clipboard'),
+                  'INLINE'=>'icon->copyToClipboard ( void )',
+                  'PROP'=>'icon->copyToClipboard()',
+                  );	
+				  
 $result[] = array(
                   'CAPTION'=>t('close'),
                   'PROP'=>'close()',
@@ -44,7 +126,13 @@ $result[] = array(
                   'PROP'=>'show()',
                   'INLINE'=>'show ( void )',
                   );
-
+				  
+$result[] = array(
+                  'CAPTION'=>t('showModal'),
+                  'PROP'=>'showModal()',
+                  'INLINE'=>'showModal ( void )',
+                  );
+				  
 $result[] = array(
                   'CAPTION'=>t('Hide'),
                   'PROP'=>'hide()',

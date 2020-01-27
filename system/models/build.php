@@ -15,7 +15,6 @@ function php_strip_whitespace_ex($source){
                 switch ($id) {
                     // Skip all comments
                     case T_COMMENT:
-                    case T_ML_COMMENT:
                     case T_DOC_COMMENT:
                         break;
                     // Remove whitespace
@@ -37,10 +36,9 @@ function php_strip_whitespace_ex($source){
         return $source;
 }
 
+/* class DS_Build {
 
-class DS_Build {
-
-}
+} */
 
 class DS_BuildSoulEngine {
 

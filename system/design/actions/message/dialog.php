@@ -4,12 +4,12 @@ $r = array();
 
 $r[] = array(
              'TYPE'=>'INPUT_DLG',
-             'CAPTION'=>('Текст сообщения'),
+             'CAPTION'=>('Text message'),
              'USE_QUOTE'=>true,
             );
 $r[] = array(
              'TYPE'=>'INPUT_DLG',
-             'CAPTION'=>t('Заголовок'), 
+             'CAPTION'=>t('Caption'), 
              'USE_QUOTE'=>true,
              );
 

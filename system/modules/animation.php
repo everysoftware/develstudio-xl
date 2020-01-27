@@ -215,15 +215,13 @@ class animate {
     
     static function objectFree($self){
         
+		if (isset($GLOBALS['__VIEW']['OBJECT']))
         if ($GLOBALS['__VIEW']['OBJECT'] == $self)
             unset($GLOBALS['__VIEW']);
         
-        unset($GLOBALS['__VSPEED'][$self]);
-        unset($GLOBALS['__HSPEED'][$self]);
-        
-        unset($GLOBALS['__COLLISION'][$self]);
-        
-        if ($GLOBALS['__COLLISION'])
+        unset($GLOBALS['__VSPEED'][$self], $GLOBALS['__HSPEED'][$self], $GLOBALS['__COLLISION'][$self]);
+
+        if (isset($GLOBALS['__COLLISION']))
         foreach ($GLOBALS['__COLLISION'] as $s=>$arr){
             foreach ($arr as $toobj=>$event)
                 if ($toobj == $self)
@@ -232,7 +230,4 @@ class animate {
     }
 }
 
-if (!$GLOBALS['APP_DESIGN_MODE'] && !$GLOBALS['THREAD_SELF']){
-   // Timer::setInterval('animate::toSpeed', 30);
-}
 ?>

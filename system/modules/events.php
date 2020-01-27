@@ -34,27 +34,30 @@ class eventEngine {
     static $DATA;
     static $form;
     
-    static function dataToLower(){
+    static function dataToLower() {
         
-        foreach (self::$DATA as $form=>$obj){
-            
-            if (strtolower($form)!=$form){
-                
-                self::$DATA[strtolower($form)] = self::$DATA[$form];
-                unset(self::$DATA[$form]);
-            }
-        }
+		if(empty (self::$DATA))
+			return;
+		
+		foreach (self::$DATA as $form => $obj) {
+			
+			if (strtolower($form)!=$form) {
+				
+				self::$DATA[strtolower($form)] = self::$DATA[$form];
+				unset(self::$DATA[$form]);
+			}
+		}
         
-        foreach (self::$DATA as $form=>$objs){
+        foreach (self::$DATA as $form => $objs){
             
-            foreach ($objs as $obj=>$list){
+            foreach ($objs as $obj => $list){
                 
-                if (strtolower($obj)!=$obj){
+                if (strtolower($obj) != $obj){
 
                     self::$DATA[$form][strtolower($obj)] = self::$DATA[$form][$obj];
                     
                     unset(self::$DATA[$form][$obj]); 
-                } elseif (strtolower($obj)=='fmedit'){
+                } elseif (strtolower($obj) == 'fmedit'){
                     
                     self::$DATA[$form]['--fmedit'] = self::$DATA[$form][$obj];
                     unset(self::$DATA[$form][$obj]); 
@@ -108,6 +111,7 @@ class eventEngine {
         
         $type = strtolower($type);
         $object  = strtolower($object);
+		
         if ($type)
             unset(self::$DATA[self::$form][$object][$type]);
         else
@@ -116,7 +120,9 @@ class eventEngine {
     
     static function changeName($object, $new){
         
-        if ($object==$new) return;
+        if ($object == $new) 
+			return;
+		
         self::copyEvent($object, $new);
         self::delEvent($object);
     }
@@ -163,16 +169,19 @@ class eventEngine {
 
 
 $GLOBALS['__exEvents'] = array();
-function setEchoController($obj_or_func){ DSApi::echoController($obj_or_func); }
+function setEchoController($obj_or_func) { 
+	DSApi::echoController($obj_or_func); 
+}
+
 DSApi::echoController('pre');
 
-    function setEvetFromFunction($obj, $event, $function){
-        
-        if (function_exists($function))
-            $obj->$event = $function;
-        else
-            $obj->$event = '__callFunction("'.$function.'",'.$obj->self.'); _empty';
-    }
+function setEvetFromFunction ($obj, $event, $function){
+	
+	if (function_exists ($function))
+		$obj->$event = $function;
+	else
+		$obj->$event = '__callFunction("'.$function.'",'.$obj->self.'); _empty';
+}
 
 class __exEvents {
     
@@ -190,7 +199,7 @@ class __exEvents {
             $last_str = 'global ' . implode(', ', (array)$GLOBALS['__addIncCode']);
             $GLOBALS['__addIncCode'][] = $name;
             $GLOBALS['__addIncCode'] = array_unique($GLOBALS['__addIncCode']);
-            $str = 'global ' . implode(', ', $GLOBALS['__addIncCode']).';';
+            $str = ' global ' . implode(', ', $GLOBALS['__addIncCode']).';';
             enc_setValue('__incCode',str_replace($last_str, $str, enc_getValue('__incCode')));
         } else {
             
@@ -255,30 +264,12 @@ class __exEvents {
         unset($GLOBALS['__eventInfo']);
     }
     
-    static function runCode($code, $self){
-        
-       // $mode = $GLOBALS['__config']['config']['debug_mode'];
-        
-        /*if (defined('DEBUG_OWNER_WINDOW')){
-            $file = $GLOBALS['__exEvents'][$self]['obj_name'].'.'.$GLOBALS['__eventInfo']['name'];
-            $file = str_replace('->','.',$file);
-            $dir  = dirname(replaceSl(EXE_NAME));
-            $file = $dir . '/debug/' . $file . '.php';
-            
-            if (!is_dir(dirname($file)))
-                mkdir(dirname($file), 0777, true);
-            
-            if (!file_exists($file) ||
-                (md5('<?php ' . $code)!=md5_file($file))){
-                file_put_contents($file, ('<?php '.enc_getValue('__incCode'). $code));
-            }
-            return include($file);            
-        } else {*/
-            return eval( enc_getValue('__incCode') . $code);
-        //}
+    static function runCode ($code, $self)
+	{
+        return eval( enc_getValue('__incCode') . $code);
     }
     
-    static function runCodeEx($script){
+    static function runCodeEx ($script){
         
         eval($script);
     }
@@ -287,7 +278,7 @@ class __exEvents {
         
         
         if ((defined('EMULATE_DVS_EXE') && EMULATE_DVS_EXE===true) || defined('APP_DESIGN_MODE')){
-            return $GLOBALS['__exEvents'][$self]['events'][strtolower($name)];
+            return $GLOBALS ['__exEvents'][$self]['events'][strtolower ($name)];
         }
         else {
             return ___getEvent($self, strtolower($name));
@@ -296,17 +287,16 @@ class __exEvents {
     
     static function callFileName($_self, $_eventName){
         
-        //pre($_eventName);
-            
-        $_file = $GLOBALS['__exEvents'][$_self]['obj_name'].'.'.$_eventName;
-        $_file = str_replace('->','.',$_file);
+
+        $_file = $GLOBALS['__exEvents'][$_self]['obj_name']. '.' .$_eventName;
+        $_file = str_replace('->', '.', $_file);
         $_file = dirname(replaceSl(EXE_NAME)) . '/debug/' . $_file . '.php';
         
         if (!is_dir(dirname($_file)))
             mkdir(dirname($_file), 0777, true);
         
         if (!file_exists($_file) ||
-            (md5('<?php ' . self::getEvent($_self,$_eventName))!=md5_file($_file))){
+            (md5('<?php ' . self::getEvent($_self, $_eventName))!=md5_file($_file))){
             file_put_contents($_file, ('<?php '.self::getEvent($_self,$_eventName)."\n"));
         }        
         
@@ -372,7 +362,99 @@ class __exEvents {
             eval( self::getEvent($_self,$_eventName) );
         self::freeEventInfo();
     }
-    
+	
+	/* *********************************************** */
+    static function callCodeMouseActivate ($_self, $button, $shift, $x, $y, $hitTest, &$mouseActivate, $_eventName)
+	{
+        $self   = c($_self);
+        
+        self::setEventInfo($_self, $_eventName);
+        eval( enc_getValue('__incCode') );
+        
+        if (defined('DEBUG_OWNER_WINDOW'))            
+            include self::callFileName($_self, $_eventName);
+        else 
+            eval( self::getEvent($_self, $_eventName) );
+		
+        self::freeEventInfo();
+    }
+
+	static function callCodeMouseWheel ($_self, $shift, $wheelDelta, $x, $y, &$handled, $_eventName)
+	{
+        $self   = c($_self);
+        
+        self::setEventInfo($_self, $_eventName);
+        eval( enc_getValue('__incCode') );
+        
+        if (defined('DEBUG_OWNER_WINDOW'))            
+            include self::callFileName($_self, $_eventName);
+        else 
+            eval( self::getEvent($_self, $_eventName) );
+		
+        self::freeEventInfo();
+    }
+	
+	static function callCodeMouseWheelUp ($_self, $shift, $x, $y, &$handled, $_eventName)
+	{
+        $self   = c($_self);
+        
+        self::setEventInfo($_self, $_eventName);
+        eval( enc_getValue('__incCode') );
+        
+        if (defined('DEBUG_OWNER_WINDOW'))            
+            include self::callFileName($_self, $_eventName);
+        else 
+            eval( self::getEvent($_self, $_eventName) );
+		
+        self::freeEventInfo();
+    }
+	
+	static function callCodeMouseWheelDown ($_self, $shift, $x, $y, &$handled, $_eventName)
+	{
+        $self   = c($_self);
+        
+        self::setEventInfo($_self, $_eventName);
+        eval( enc_getValue('__incCode') );
+        
+        if (defined('DEBUG_OWNER_WINDOW'))            
+            include self::callFileName($_self, $_eventName);
+        else 
+            eval( self::getEvent($_self, $_eventName) );
+		
+        self::freeEventInfo();
+    }
+	
+    static function callCodeCanResize ($_self, $newWidth, $newHeight, &$canResize, $_eventName)
+	{
+        $self   = c($_self);
+        
+        self::setEventInfo($_self, $_eventName);
+        eval( enc_getValue('__incCode') );
+        
+        if (defined('DEBUG_OWNER_WINDOW'))            
+            include self::callFileName($_self, $_eventName);
+        else 
+            eval( self::getEvent($_self,$_eventName) );
+		
+        self::freeEventInfo();
+    }
+	
+    static function callCodeChanging ($_self, &$allowChange, $_eventName)
+	{
+        $self   = c($_self);
+        
+        self::setEventInfo($_self, $_eventName);
+        eval( enc_getValue('__incCode') );
+        
+        if (defined('DEBUG_OWNER_WINDOW'))            
+            include self::callFileName($_self, $_eventName);
+        else 
+            eval( self::getEvent($_self,$_eventName) );
+		
+        self::freeEventInfo();
+    }
+	
+	/* *********************************************** */
     
     static function callCodeSelect($self, $value, $_eventName){
         
@@ -494,7 +576,7 @@ class __exEvents {
             
         return $res;
     }
-    
+
     static function OnActivate($self){ self::callCode($self, __FUNCTION__); }
     static function OnDeactivate($self){ self::callCode($self, __FUNCTION__); }
     static function OnChromiumLibLoad($self){ self::callCode($self, __FUNCTION__); }
@@ -505,18 +587,39 @@ class __exEvents {
     static function OnStart($self){ self::callCode($self, __FUNCTION__); }
     static function OnClick($self){ self::callCode($self, __FUNCTION__); }
     static function OnChange($self){ self::callCode($self, __FUNCTION__); }
-    static function OnCreate($self){ self::callCode($self, __FUNCTION__); }
-    
+    static function OnCreate($self){ self::callCode($self, __FUNCTION__); } 
+	
+	/* **************************************************************** */
+	static function OnCanResize($self, $newWidth, $newHeight, &$canResize){ self::callCodeCanResize($self, $newWidth, $newHeight, $canResize, __FUNCTION__); }
+    /* **************************************************************** */
+
     static function OnDblClick($self){ self::callCode($self, __FUNCTION__); }
     static function OnClose($self){ self::callCode($self, __FUNCTION__); }
     static function OnPaint($self){ self::callCode($self, __FUNCTION__); }
     static function OnResize($self){ self::callCode($self, __FUNCTION__); }
     static function OnShow($self){ self::callCode($self, __FUNCTION__); }
     static function OnSetCursor($self){ self::callCode($self, __FUNCTION__); }
-    static function OnSelect($self){ self::callCode($self, __FUNCTION__); }
+    static function OnSelect($self){ self::callCode($self, __FUNCTION__); } 
+	static function OnHide($self){ self::callCode($self, __FUNCTION__); }
+	
+	
+	/* **************************************************************** */
+    static function OnMouseActivate($self, $button, $shift, $x, $y, $hitTest, &$mouseActivate){ self::callCodeMouseActivate($self, $button, $shift, $x, $y, $hitTest, $mouseActivate, __FUNCTION__); }
+	
+    static function OnMouseWheel($self, $shift, $wheelDelta, $x, $y, &$handled){ self::callCodeMouseWheel($self, $shift, $wheelDelta, $x, $y, &$handled, __FUNCTION__); }  
+    static function OnMouseWheelUp($self, $shift, $x, $y, &$handled){ self::callCodeMouseWheelUp($self, $shift, $x, $y, &$handled, __FUNCTION__); }  
+    static function OnMouseWheelDown($self, $shift, $x, $y, &$handled){ self::callCodeMouseWheelDown($self, $shift, $x, $y, &$handled, __FUNCTION__); }  
+	
+	static function OnChanging($self, &$allowChange){ self::callCodeChanging($self, $allowChange, __FUNCTION__); }
+	static function OnDestroy($self){ self::callCode($self, __FUNCTION__); }
+	// static function OnClickCheck($self){ self::callCode($self, __FUNCTION__); }
+	/* **************************************************************** */
 
+    static function OnFind($self){ self::callCode($self, __FUNCTION__); }  
+    static function OnReplace($self){ self::callCode($self, __FUNCTION__); }  
+	
     static function OnFocus($self){ self::callCode($self, __FUNCTION__); }
-    static function OnBlur($self){ self::callCode($self, __FUNCTION__); }
+    static function OnBlur($self){ self::callCode($self, __FUNCTION__); } 
     
     static function OnCloseQuery($self, &$canClose){ self::callCodeCloseQuery($self, $canClose, __FUNCTION__); }
     
@@ -552,7 +655,8 @@ class __exEvents {
     static function OnMouseMove($self, $shift, $x, $y){
         self::callCodeMouseMove($self, $shift, $x, $y, __FUNCTION__);
     }
-    
+	
+	// TChromium Events
     static function OnBeforeBrowse($_self, $url, $method, $navType, $isRedirect, &$continue){
         
         $self   = c($_self);
@@ -595,7 +699,7 @@ class __exEvents {
         self::freeEventInfo();
     }
     
-    static function OnAuthCredentials($_self, $isProxy,$port,$host,$realm,$scheme,$username,$password,&$continue){
+    static function OnAuthCredentials($_self, $isProxy, $port, $host, $realm, $scheme, $username, $password, &$continue){
         
         $self   = c($_self);
         
@@ -728,49 +832,51 @@ class __exEvents {
                 $res = eval( self::getEvent($_self,__FUNCTION__) );
         self::freeEventInfo();
     }
-
+	
+	// TDropFiles & TDropFilesTarget
     static function OnDropFiles($_self, $files, $x, $y){
         
         $files  = explode(chr(10), $files);
         $self   = c($_self);
         
         self::setEventInfo($_self, __FUNCTION__);
-            eval( enc_getValue('__incCode') );            
-            if (defined('DEBUG_OWNER_WINDOW'))            
-                $res = include self::callFileName($_self, __FUNCTION__);
-            else 
-                $res = eval( self::getEvent($_self,__FUNCTION__) );
+		eval( enc_getValue('__incCode') );            
+		if (defined('DEBUG_OWNER_WINDOW'))            
+			$res = include self::callFileName($_self, __FUNCTION__);
+		else 
+			$res = eval( self::getEvent($_self,__FUNCTION__) );
+			
         self::freeEventInfo();
     }
+	
+	/* *END* */
 }
 
-function ___getEvent($self, $name){
-    
-    
-    $name= strtolower($name);
-    /*$crc = $GLOBALS['__exEvents'][$self]['crc'][$name];
-    $len = $GLOBALS['__exEvents'][$self]['len'][$name];
-
-    if ($len === strlen($GLOBALS['__exEvents'][$self]['events'][$name])
-        && crc32($GLOBALS['__exEvents'][$self]['events'][$name]) == $crc)*/
-        $result = ($GLOBALS['__exEvents'][$self]['events'][$name]);
-    /*else
-        $result = '';*/
+function ___getEvent($self, $name)
+{
+    $name = strtolower($name);
+    $result = ($GLOBALS['__exEvents'][$self]['events'][$name]);
+	
     return $result;
 }
 
+// Register Event Types with Parametres
+DSApi::reg_eventParams('onKeyUp', array('self','&key','shift'));
+DSApi::reg_eventParams('onKeyDown', array('self','&key','shift'));
+DSApi::reg_eventParams('onKeyPress', array('self','&key'));
+DSApi::reg_eventParams('onMouseDown', array('self','button','shift','x','y'));
+DSApi::reg_eventParams('onMouseActivate', array('self', 'button', 'shift', 'x', 'y', 'hitTest', '&mouseActivate')); // new
+DSApi::reg_eventParams('onMouseUp', array('self','button','shift','x','y'));
+DSApi::reg_eventParams('onMouseMove', array('self','shift','x','y'));
+DSApi::reg_eventParams('onMouseWheel', array('self','shift', 'wheelDelta', 'x', 'y', '&handled')); // new
+DSApi::reg_eventParams('onMouseWheelUp', array('self','shift', 'x', 'y', '&handled')); // new
+DSApi::reg_eventParams('onMouseWheelDown', array('self','shift', 'x', 'y', '&handled')); // new
+DSApi::reg_eventParams('onCloseQuery', array('self','&canClose'));
+DSApi::reg_eventParams('onCanResize', array('self','newWidth','newHeight','&canResize')); // new
+DSApi::reg_eventParams('onScroll', array('self','scrollCode', '&scrollPos'));
+DSApi::reg_eventParams('onChanging', array('self','&allowChange')); // new
 
-DSApi::reg_eventParams('onKeyUp',array('self','&key','shift'));
-DSApi::reg_eventParams('onKeyDown',array('self','&key','shift'));
-DSApi::reg_eventParams('onKeyPress',array('self','&key'));
-DSApi::reg_eventParams('onMouseDown',array('self','button','shift','x','y'));
-DSApi::reg_eventParams('onMouseUp',array('self','button','shift','x','y'));
-DSApi::reg_eventParams('onMouseMove',array('self','shift','x','y'));
-DSApi::reg_eventParams('onMouseWheel',array('self','shift', 'wheelDelta', 'x', 'y', '&handled'));
-DSApi::reg_eventParams('onCloseQuery',array('self','&canClose'));
-DSApi::reg_eventParams('onScroll',array('self','scrollCode', '&scrollPos'));
-
-
+# Chromium Events
 DSApi::reg_eventParams('onBeforePopup', array('self', 'url', '&continue'));
 DSApi::reg_eventParams('onBeforeBrowse', array('self', 'url', 'method', 'navType', 'isRedirect', '&continue'));
 DSApi::reg_eventParams('onBeforeMenu', array('self', 'x', 'y', 'linkUrl', 'imageUrl', 'pageUrl', 'frameUrl', 'selectText', '&continue'));
@@ -784,16 +890,18 @@ DSApi::reg_eventParams('OnGetDownloadHandler',
 DSApi::reg_eventParams('OnConsoleMessage',
     array('message', 'source', 'line', '&continue'));
 
-DSApi::reg_eventParams('OnLoadStart',array());
-DSApi::reg_eventParams('OnLoadEnd',array('httpStatus', '&continue'));
-DSApi::reg_eventParams('OnLoadError',array('errorCode', 'failedUrl', 'errorText', '&continue'));
-DSApi::reg_eventParams('OnStatusMessage',array('value', 'status', '&continue'));
+DSApi::reg_eventParams('OnLoadStart', array());
+DSApi::reg_eventParams('OnLoadEnd', array('httpStatus', '&continue'));
+DSApi::reg_eventParams('OnLoadError', array('errorCode', 'failedUrl', 'errorText', '&continue'));
+DSApi::reg_eventParams('OnStatusMessage', array('value', 'status', '&continue'));
 
-DSApi::reg_eventParams('OnAddressChange',array('url'));
-DSApi::reg_eventParams('OnTitleChange',array('title', '&continue'));
-DSApi::reg_eventParams('OnTooltip',array('text', '&continue'));
+DSApi::reg_eventParams('OnAddressChange', array('url'));
+DSApi::reg_eventParams('OnTitleChange', array('title', '&continue'));
+DSApi::reg_eventParams('OnTooltip', array('text', '&continue'));
 
-DSApi::reg_eventParams('OnContentsSizeChange',array('width', 'height'));
+DSApi::reg_eventParams('OnContentsSizeChange', array('width', 'height'));
 
-DSApi::reg_eventParams('onDropFiles',array('self','files', 'x', 'y'));
+# DropFiles Event
+DSApi::reg_eventParams('onDropFiles', array('self','files', 'x', 'y'));
+
 ?>

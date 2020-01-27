@@ -9,8 +9,8 @@
 */
 
 
-function toObject($obj){
-    
+function toObject($obj)
+{
     if (is_numeric($obj))
         $obj = _c($obj);
     elseif (!is_object($obj))
@@ -19,10 +19,10 @@ function toObject($obj){
     return $obj;
 }
 
-function control_xywh($self, $nm, $val = null){
-    
-    switch ($nm){
-        
+function control_xywh($self, $nm, $val = null)
+{
+    switch ($nm)
+	{
         case 'x': return control_x($self, $val);
         case 'y': return control_y($self, $val);
         case 'w': return control_w($self, $val);
@@ -30,8 +30,8 @@ function control_xywh($self, $nm, $val = null){
     }
 }
 
-function cursor_real_x($obj, $offset = 0){
-    
+function cursor_real_x($obj, $offset = 0)
+{
     $x = cursor_pos_x();
     $w = $GLOBALS['SCREEN']->Width - 20;
     $x = $x + $offset;
@@ -47,8 +47,8 @@ function cursor_real_x($obj, $offset = 0){
     return $x;
 }
 
-function cursor_real_y($obj, $offset = 0){
-    
+function cursor_real_y($obj, $offset = 0)
+{
     $y = cursor_pos_y();
     $h = $GLOBALS['SCREEN']->Height - 20;
     $y = $y + $offset;
@@ -64,12 +64,12 @@ function cursor_real_y($obj, $offset = 0){
     return $y;
 }
 
-function findContrastColor($color){
-    
+function findContrastColor($color)
+{
     $color = abs($color);
     $color = dechex($color);
   
-    if (strlen($color)==3){
+    if (strlen($color) == 3){
         $r = hexdec($color[0]);
         $g = hexdec($color[1]);
         $b = hexdec($color[2]);
@@ -85,8 +85,8 @@ function findContrastColor($color){
     return $result;
 }
 
-function toHTMLColor($color){
-    
+function toHTMLColor($color)
+{
     return sprintf('#%02X%02X%02X', $color&0xFF , ($color>>8)&0xFF , ($color>>16)&0xFF );
 }
 
@@ -111,12 +111,12 @@ function unsetGlobalVar($index){
 
 
 
-class group {
-        
+class group 
+{
     public $objects;
     
-    static function toLink($obj){
-        
+    static function toLink($obj)
+	{
         if (is_object($obj))
             return $obj->self;
         elseif (is_numeric($obj))
@@ -125,19 +125,20 @@ class group {
             return c($obj)->self;
     }
     
-    function parse($expr){
-        
-        $prs = explode(',',$expr);
-        foreach ($prs as $pr){
+    function parse($expr)
+	{
+        $prs = explode(',', $expr);
+		
+        foreach ($prs as $pr)
             $this->regExpr(trim($pr));
-        }
     }
     
-    function formRegExpr($str){
-        
+    function formRegExpr($str)
+	{
         global $SCREEN;
         $forms  = $SCREEN->formList();
         $result = array();
+		
         foreach ($forms as $el)
             if (eregi($str, $el->name))
                 $result[] = $el;
@@ -145,102 +146,112 @@ class group {
         return $result;
     }
     
-    function regExpr($str){
-        
+    function regExpr($str)
+	{
         $lines = explode('->', $str);
         
-            if ($GLOBALS['__ownerComponent'])
-		$onwer = c($GLOBALS['__ownerComponent']);
+        if ($GLOBALS['__ownerComponent'])
+			$owner = c($GLOBALS['__ownerComponent']);
 	    else
-		$onwer = $SCREEN->activeForm;
+			$owner = $SCREEN->activeForm;
                 
-        if (count($lines)>1){
+        if (count($lines) > 1)
+		{
+            $owners = $this->formRegExpr($lines[0]);
             
-            $onwers = $this->formRegExpr($lines[0]);
-            
-            foreach ($onwers as $onwer){
-                $links = $onwer->componentLinks;
-                foreach ($links as $link){
-                    
+            foreach ($owners as $owner)
+			{
+                $links = $owner->componentLinks;
+				
+                foreach ($links as $link)
+				{
                     $name = component_name($link);
-                    if (eregi($lines[1],$name))
+                    if (eregi($lines[1], $name))
                         $this->addObject($link);
                 }
             }
             
-        } elseif (count($lines)==1) {
-                
-            $links = $onwer->componentLinks;
+        } elseif (count($lines) == 1) 
+		{
+            $links = $owner->componentLinks;
            
-            foreach ($links as $link){
+            foreach ($links as $link)
+			{
                 $name = component_name($link);
-                if (eregi($str,$name)){
+				
+                if (eregi($str, $name)){
                     $this->addObject($link);
                 }
             }
         }
     }
     
-    public function __construct($objects = false){
-        
+    public function __construct($objects = false)
+	{
         if ($objects)
-        $this->setArray($objects);
+			$this->setArray($objects);
     }
     
-    public function setArray($objects){
-        
-        if (!is_array($objects)){
-            $objects = explode(',',$objects);
-            foreach ($objects as $i=>$el)
-                $objects[$i] = trim($el);
+    public function setArray($objects)
+	{
+        if (!is_array($objects))
+		{
+            $objects = array_map('trim', explode(',', $objects));
+			
+            /* foreach ($objects as $i => $el)
+                $objects[$i] = trim($el); */
         }
         
         $c = count($objects);
-        for ($i=0; $i<$c; $i++){
+		
+        for ($i = 0; $i < $c; $i++)
+		{
             $this->addObject($objects[$i]);
         }
     }
     
-    public function clear(){
-        
+    public function clear()
+	{
         $this->objects = array();
     }
     
-    public function addObject($obj){
-        
+    public function addObject($obj)
+	{
         $obj = self::toLink($obj);
         
-        if (!in_array($obj, (array)$this->objects))
+        if (!in_array($obj, (array) $this->objects))
             $this->objects[] = $obj;
     }
     
-    static function set($self, $nm, $value){
-        
-        if (in_array(strtolower($nm),array('x','y','w','h')))
+    static function set($self, $nm, $value)
+	{
+        if (in_array(strtolower($nm), array('x','y','w','h')))
             return control_xywh($self, $nm, $value);
         
         _c($self)->$nm = $value;
     }
     
-    function __call($name, $args){
-        
-        if (!method_exists($this, $name)){
-            
-            foreach ((array)$this->objects as $obj){
+    function __call($name, $args)
+	{
+        if (!method_exists($this, $name))
+		{
+            foreach ((array)$this->objects as $obj)
+			{
                 call_user_func(array(_c($obj), $name), $args);
             }
         }
     }
     
-    function __set($nm, $val){
-        
-        if (property_exists($this, $nm)){
+    function __set($nm, $val)
+	{
+        if (property_exists($this, $nm))
+		{
             $this->$nm = $val;
             return;
         }
         
-        foreach ((array)$this->objects as $self){
-            
+        foreach ((array)$this->objects as $self)
+		{  
             self::set($self, $nm, $val);
         }
     }

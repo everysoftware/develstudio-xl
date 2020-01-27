@@ -1,14 +1,14 @@
 <?
 
-class TChromiumEx extends TScrollBox {
-    
+class TChromiumEx extends TScrollBox 
+{
     public $class_name_ex = __CLASS__;
-    #url;
-    #html;
-    #silent
+    # url;
+    # html;
+    # silent
     
-    public function initLabel(){
-        
+    public function initLabel()
+	{
         $label = new TLabel($this);
         $label->font->style = 'fsBold';
 		$label->font->color = clBlue;
@@ -24,15 +24,12 @@ class TChromiumEx extends TScrollBox {
         $label->parent = $this;
     }
     
-    public function __construct($onwer=nil,$init=true,$self=nil){
-        parent::__construct($onwer, $init, $self);
-        
-	/*if ( !$GLOBALS['APP_DESIGN_MODE'] ){
-	    message_error('Use TChromium Class!');
-	    return;
-	}*/
-	
-        if ($init){
+    public function __construct($owner=nil,$init=true,$self=nil)
+	{
+        parent::__construct($owner, $init, $self);
+
+        if ($init)
+		{
             $this->borderStyle = bsNone;
             $this->bevelKind   = bkFlat;
             $this->parentColor = false;
@@ -42,21 +39,22 @@ class TChromiumEx extends TScrollBox {
         }
     }
     
-    public function __loadDesign(){
+    public function __loadDesign()
+	{
         $this->initLabel();
     }
     
-    public function __initComponentInfo(){
-        
+    public function __initComponentInfo()
+	{
         $this->visible = false;
-	$self = $this->self;
-	TChromiumEx::__initXWB($self);
+		$self = $this->self;
+		TChromiumEx::__initXWB($self);
     }
     
-    static function __initXWB($self){
-	
-	$self = c($self);
-	$form = _c($self->owner);
+    static function __initXWB($self)
+	{
+		$self = c($self);
+		$form = _c($self->owner);
 	
         $md = new TChromium($form);
         $md->parent = $self->parent;

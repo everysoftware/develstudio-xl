@@ -2,7 +2,44 @@
 
 $result = array();
 
-
+$result[] = array(
+                  'CAPTION'=>t('copyToClipboard'),
+                  'PROP'=>'copyToClipboard()',
+                  'INLINE'=>'copyToClipboard ( void )',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('cutToClipboard'),
+                  'PROP'=>'cutToClipboard()',
+                  'INLINE'=>'cutToClipboard ( void )',
+                  );				  
+$result[] = array(
+                  'CAPTION'=>t('pasteFromClipboard'),
+                  'PROP'=>'pasteFromClipboard()',
+                  'INLINE'=>'pasteFromClipboard ( void )',
+                  );	
+$result[] = array(
+                  'CAPTION'=>t('clearSelected'),
+                  'PROP'=>'clearSelected()',
+                  'INLINE'=>'clearSelected ( void )',
+                  );	
+$result[] = array(
+                  'CAPTION'=>t('clearSelection'),
+                  'PROP'=>'clearSelection()',
+                  'INLINE'=>'clearSelection ( void )',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('selectAll'),
+                  'PROP'=>'selectAll()',
+                  'INLINE'=>'selectAll ( void )',
+                  );
+				  
+# font method
+$result[] = array(
+                  'CAPTION'=>t('Font Assign'),
+                  'PROP'=>'font->assign',
+                  'INLINE'=>'font->assign ( TFont font )',
+                  );
+				  
 $result[] = array(
                   'CAPTION'=>t('setFocus'),
                   'PROP'=>'setFocus()',

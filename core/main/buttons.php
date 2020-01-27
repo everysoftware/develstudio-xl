@@ -1,47 +1,60 @@
 <?
+
 /*
   
   SoulEngine Buttons Library
   
-  2009 ver 0.1
+  2019 ver 0.2
   
-  Dim-S Software (c) 2009
-  
+  Dim-S Software, Every Software(c) 2019
+
 */
 
 global $_c;
 
 $_c->setConstList(array('blGlyphLeft', 'blGlyphRight', 'blGlyphTop', 'blGlyphBottom'),0);
 
-class TButton extends TControl {
+class TButton extends TControl 
+{
 	public $class_name = __CLASS__;
+	
+	public function doClick()
+	{
+		c("button1")->perform(513, 0, 0);
+		c("button1")->perform(514, 0, 0);
+	}
 }
 
-class TBitBtn extends TControl {
+class TBitBtn extends TControl 
+{
 	public $class_name = __CLASS__;
 	protected $_picture;
 	
-	public function get_picture(){
-		
-		if (!isset($this->_picture)){
+	public function get_picture()
+	{
+		if (!isset($this->_picture))
+		{
 			$this->_picture = new TBitmap(false);
-			$this->_picture->self = gui_propGet($this->self,'Glyph');
+			$this->_picture->self = gui_propGet($this->self, 'Glyph');
 			$this->_picture->parent_object = $this->self;
 		}
 		
 		return $this->_picture;
 	}
 	
-	public function doClick(){
-		
-		eval(get_event($this->self, 'onClick').'('.$this->self.');');
+	public function doClick()
+	{
+		c("button1")->perform(513, 0, 0);
+		c("button1")->perform(514, 0, 0);
 	}
 	
-	public function loadPicture($file){
+	public function loadPicture($file)
+	{
 		$this->picture->loadAnyFile($file);
 	}
 	
-	public function loadFromBitmap($bt){
+	public function loadFromBitmap($bt)
+	{
 		$this->picture->assign($bt);
 	}
 }

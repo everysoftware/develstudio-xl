@@ -15,12 +15,30 @@ $result[] = array(
                   'INFO'=>'%func%($self)',
                   'ICON'=>'ondblclick',
                   );
-
 $result[] = array(
                   'CAPTION'=>t('On Resize'),
                   'EVENT'=>'onResize',
                   'INFO'=>'%func%($self)',
                   'ICON'=>'onresize',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('On Mouse Wheel'),
+                  'EVENT'=>'onMouseWheel',
+                  'INFO'=>'%func%($self,$shift,$wheelDelta,$x,$y,&$handled)',
+                  'ICON'=>'onmousewheel',
+                  );                  
+$result[] = array(
+                  'CAPTION'=>t('On Mouse Wheel Down'),
+                  'EVENT'=>'onMouseWheelDown',
+                  'INFO'=>'%func%($self,$shift,$x,$y,&$handled)',
+                  'ICON'=>'onmousewheeldown',
+                  );       
+                  
+$result[] = array(
+                  'CAPTION'=>t('On Mouse Wheel Up'),
+                  'EVENT'=>'onMouseWheelUp',
+                  'INFO'=>'%func%($self,$shift,$x,$y,&$handled)',
+                  'ICON'=>'onmousewheelup',
                   );
 $result[] = array(
                   'CAPTION'=>t('On Mouse Down'),
@@ -40,7 +58,6 @@ $result[] = array(
                   'INFO'=>'%func%($self,$button,$shift,$x,$y)',
                   'ICON'=>'mouseup',
                   );
-
 $result[] = array(
                   'CAPTION'=>t('On Mouse Enter'),
                   'EVENT'=>'onMouseEnter',

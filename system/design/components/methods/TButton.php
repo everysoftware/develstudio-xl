@@ -1,20 +1,28 @@
 <?
 
 $result = array();
-
+# font method
 
 $result[] = array(
                   'CAPTION'=>t('setFocus'),
                   'PROP'=>'setFocus()',
                   'INLINE'=>'setFocus ( void )',
                   );
-
+$result[] = array(
+                  'CAPTION'=>t('Assign Font'),
+                  'PROP'=>'font->assign',
+                  'INLINE'=>'font->assign ( TFont font )',
+                  );
 $result[] = array(
                   'CAPTION'=>t('Set date'),
                   'PROP'=>'setDate()',
                   'INLINE'=>'setDate ( void )',
                   );
-
+$result[] = array(
+                  'CAPTION'=>t('Do Click'),
+                  'PROP'=>'doClick()',
+                  'INLINE'=>'doClick ( void )',
+                  );
 $result[] = array(
                   'CAPTION'=>t('Set time'),
                   'PROP'=>'setTime()',

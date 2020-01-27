@@ -1,22 +1,25 @@
 <?
 $act_panel = c('fmMain->action_panel');
 
-class design_Reader{
+class design_Reader
+{
     
     public $controls = array();
     
-    public function loadConfig($dir){
+    public function loadConfig($dir)
+	{
         $dir = replaceSl($dir);
+        $arr = file(DOC_ROOT . $dir . basename($dir) . '.cfg');
         
-        $arr = file(DOC_ROOT . $dir.basename($dir).'.cfg');
-        
-        foreach ($arr as $value){
-            $tmp = explode(':',$value);
+        foreach ($arr as $value)
+		{
+            $tmp = explode(':', $value);
             
-            if (count($tmp)>1){
+            if (count($tmp) > 1)
+			{
                 $this->controls[] = array(
-                                    'type'=>trim($tmp[0]),
-                                    'name'=>trim($tmp[1])
+                                    'type' => trim($tmp[0]),
+                                    'name' => trim($tmp[1])
                                     );
             } else
                 $this->controls[] = array('type'=>trim($tmp[0]));
@@ -24,7 +27,8 @@ class design_Reader{
     }
 }
 
-class design_Act_Panel{
+class design_Act_Panel
+{
     
     public $ACT_DIR = '/design/data/act_panel/';
     public $BEGIN_LEFT = 4;
@@ -38,7 +42,8 @@ class design_Act_Panel{
     public $panel_h;
     public $panel_w;
     
-    public function __construct(){
+    public function __construct()
+	{
         global $act_panel;
         $this->panel_h = $act_panel->height;
         $this->panel_w = $act_panel->width;
@@ -46,7 +51,8 @@ class design_Act_Panel{
         $this->BTN_TOP = round(($this->panel_h / 2) - ($this->BTN_HEIGHT / 2));
     }
     
-    protected function getNextLeft(){
+    protected function getNextLeft()
+	{
         $result = $this->BEGIN_LEFT;
         
         $result += $this->count_btn * $this->BTN_WIDTH;
@@ -55,8 +61,10 @@ class design_Act_Panel{
         return $result;
     }
     
-    public function createMyButton($name){
+    public function createMyButton($name)
+	{
         global $act_panel;
+		
         $btn = new TSpeedButton($act_panel);
         $btn->name = $name;
         $btn->parent = $act_panel;
@@ -73,7 +81,8 @@ class design_Act_Panel{
         $this->count_btn += 1;
     }
     
-    public function createMyPanel(){
+    public function createMyPanel()
+	{
         global $act_panel;
         $pn = new TPanel($act_panel);
         $pn->parent = $act_panel;
@@ -85,7 +94,8 @@ class design_Act_Panel{
         $this->count_btn += 1;
     }
     
-    public function createAllPanel(){
+    public function createAllPanel()
+	{
         
         require DOC_ROOT . $this->ACT_DIR . basename($this->ACT_DIR) . '.php';
         

@@ -13,4 +13,10 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'smallMode',
                   );
+$result[] = array(
+                  'CAPTION'=>t('Options'),
+                  'TYPE'=>'list',
+				  'VALUES'=>array('cdFullOpen', 'cdPreventFullOpen', 'cdShowHelp', 'cdSolidColor', 'cdAnyColor'),
+                  'PROP'=>'options',
+                  );
 return $result;

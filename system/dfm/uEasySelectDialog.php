@@ -3,8 +3,8 @@
 
 class evfmEasySelectDialog {
     
-    static function onActivate($self){
-        
+    static function onActivate($self)
+	{
         global $myProject, $formSelected, $_FORMS;
         
         $arr = myProject::getFormsObjects($GLOBALS['OBJ_CLASSES']);
@@ -19,7 +19,8 @@ class evfmEasySelectDialog {
         
         $txt = c('line')->text;
         c('c_kav')->checked = ($txt[0]=='"' && $txt[strlen($txt)-1]=='"');
-        if ( eregi('^c\((.*)\)$', trim($txt)) ){
+		
+        if (eregi('^c\((.*)\)$', trim($txt))){
             
             c('fmEasySelectDialog->pages')->pageIndex    = 1;
             $obj_str = str_ireplace('c("','', $txt);

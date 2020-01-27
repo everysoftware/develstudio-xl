@@ -2,42 +2,30 @@
       
     myVars::set( c('fmMain->MainImages16'), '_IMAGES16' );
     myVars::set( c('fmMain->MainImages24'), '_IMAGES24' ); 
-    myVars::set( c('fmMain->MainImages32'), '_IMAGES32' ); /*
-    myVars::set( c('fmMain->panelWindows'), 'panelWindows' ); 
-    myVars::set( c('fmMain->panelWindows'), 'panelWindows' ); */
+    myVars::set( c('fmMain->MainImages32'), '_IMAGES32' ); 
     myVars::set( c('fmMain->StatusBar'), 'StatusBar' ); 
     
     /* menus */
 	
     myVars::set( c('fmMain->editorPopup'), 'editorPopup' );
-    styleMenu::add($GLOBALS['editorPopup']);
-
     myVars::set( c('fmMain->MainMenu'), '_MENU' );
-   
-    global $_MENU; $_MENU->images = c('fmMain->MainImages16');
-    
-    styleMenu::add($_MENU);
-    
+	
+	styleMenu::add($GLOBALS['editorPopup']);
+	
+    global $_MENU; 
+	$_MENU->images = c('fmMain->MainImages16');
+
 	
     myVars::set( c('fmMain->formsPopur'), 'formsPopur');
-    styleMenu::add($GLOBALS['formsPopur']);
-    
-    styleMenu::add( c('edt_MenuEditor->popup') );
-    styleMenu::add( c('fmPHPEditor->popup') );
-	
-    styleMenu::add( c('fmPropsAndEvents->eventsPopup') );
-    
     myVars::set( c('fmPHPEditor'), 'fmPHPEditor');
     myVars::set( c('fmFormList'), 'fmFormList');
 
     myVars::set( c('fmObjectInspector->list'), 'inspectList');
+	
     global $inspectList, $_IMAGES24;
     $inspectList->images = $_IMAGES24;
     c('fmEasySelectDialog->objs_list')->images   = $_IMAGES24;
     c('fmEasySelectDialog->lst_objects')->images = $_IMAGES24;
-    
-    //$_FORMS = array('Form1'); //название форм
-    //mkdir(SYSTEM_DIR . '/project/',0777,true);
     $projectFile = DS_USERDIR . 'Project/Project.msppr';
 
     if (file_exists(DS_USERDIR . 'last.lst')){
@@ -50,6 +38,7 @@
         if (file_exists(dirname($projectFile).'/'.basenameNoExt($projectFile).'.inf')){
             unlink(dirname($projectFile).'/'.basenameNoExt($projectFile).'.inf');
         }
+		
         myUtils::createForm('Form1');
     }
         

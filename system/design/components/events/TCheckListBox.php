@@ -3,6 +3,12 @@
 $result = array();
 
 $result[] = array(
+                  'CAPTION'=>t('On Click Check'),
+                  'EVENT'=>'onClickCheck',
+                  'INFO'=>'%func%($self)',
+                  'ICON'=>'onclick',
+                  );
+$result[] = array(
                   'CAPTION'=>t('On Click'),
                   'EVENT'=>'onClick',
                   'INFO'=>'%func%($self)',

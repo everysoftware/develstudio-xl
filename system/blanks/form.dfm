@@ -20,14 +20,14 @@ object fmEdit: TForm
   BorderStyle = bsSizeable
   Caption = 'Form Caption'
   ClientHeight = 400
-  ClientWidth = 500
+  ClientWidth = 504
   Color = $00e6e6e6
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'Tahoma'
+  Font.Name = 'Segoe UI'
   Font.Style = []
-  FormStyle = fsStayOnTop
+  FormStyle = fsNormal
   OldCreateOrder = False
   Visible = True
   PixelsPerInch = 96

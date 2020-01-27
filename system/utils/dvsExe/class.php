@@ -7,8 +7,9 @@ class master_dvsExe {
         
         $dlg = new TOpenDialog;
         $dlg->filter = 'DVS Projects|*.dvs;*.dvsexe';
-        if ($dlg->execute()){
-            
+		
+        if ($dlg->execute())
+		{
             evalProject::openAsExe( $dlg->fileName );    
         }
         

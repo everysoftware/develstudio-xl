@@ -1,30 +1,31 @@
 <?
+
 /*
   
   SoulEngine Timing Library
+
+  2018 ver 4
   
-  2011 ver 3
-  
-  Dim-S Software (c) 2011
+  Dim-S Software, Every Software (c) 2018
 		
 		classes:
-		TTimer,TTimerEx
+		TTimer, TTimerEx, Timer
 		
 		functions:
-		setTimer, setTimeout
+		setTimer, setTimeout, setTimerEx, setBackTimer, setBackTimeout, setInterval
 		
   Библиотека для для работы с таймерами и тайм линиями.
   
 */
 
 
-
-
-class TTimer extends TControl{
+class TTimer extends TControl
+{
 	public $class_name = __CLASS__;
 }
 
-class TTimerEx extends TPanel{
+class TTimerEx extends TPanel
+{
 	
 	public $class_name_ex = __CLASS__;
 	#public $time_out = true;
@@ -47,26 +48,33 @@ class TTimerEx extends TPanel{
 			$obj->timer->enabled = false;
 		}
 		
+		if (isset($props['ontimer']))
 		if ($props['ontimer']){
 				eval($props['ontimer'] . '('.$self.');');
 		}
 		
 		if ($props['func_name']){
-			
-			
-			if ($props['checkresult']){
-				eval('$result = '.$props['func_name'] . ';');
-				if ( $result===true ){
-					
-					$obj = _c($self);
-					//$obj->timer->enabled = false;
-					$obj->free();
+
+			if (isset($props['checkresult'])){
+				if ($props['checkresult'])
+				{
+					eval('$result = '.$props['func_name'] . ';');
+				
+					if ($result === true)
+					{
+						$obj = _c($self);
+						//$obj->timer->enabled = false;
+						$obj->free();
+					}
+				} else {
+					eval($props['func_name'] . ';');
 				}
 			}
 			else
 				eval($props['func_name'] . ';');
 		}
 		
+		if (isset($props['freeonend']))
 		if ($props['freeonend']){
 			
 			$obj->free();
@@ -148,45 +156,51 @@ class TTimerEx extends TPanel{
 
 // аналог функции setTimeout из Javascript
 // тайминг выполняется единожды...
-function setTimeout($interval,$func){
-	
+function setTimeout($interval, $func)
+{
 	$timer = new TTimerEx();
 	$timer->interval  = $interval;
 	$timer->func_name = $func;
 	$timer->time_out  = true;
 	$timer->freeOnEnd = true;
 	$timer->enable = true;
+	
 	return $timer;
 }
 
 // аналог функции setTimer
-function setTimer($interval,$func){
-	
+function setTimer($interval, $func, $background = false)
+{
 	$timer = new TTimerEx();
 	$timer->interval  = $interval;
 	$timer->func_name = $func;
 	$timer->time_out  = false;
 	$timer->background = $background;
 	$timer->enable = true;
-	//pre($func);
+
 	return $timer;
 }
 
-function setTimerEx($interval,$func){
+function setTimerEx($interval, $func)
+{
 	$tim = setTimer($interval, $func);
 	$tim->checkResult = true;
+	
 	return $tim;
 }
 
-function setInterval($interval, $func, $background = false){
+function setInterval($interval, $func, $background = false)
+{
 	return setTimer($interval, $func, $background);
 }
 
-function setBackTimeout($interval, $func){
+function setBackTimeout($interval, $func)
+{
 	return setTimeout($interval, $func, true);
 }
 
-function setBackTimer($interval, $func){
+function setBackTimer($interval, $func)
+{
 	return setTimeout($interval, $func, true);
 }
 

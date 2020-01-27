@@ -93,71 +93,85 @@ class Localization {
         Localization::init();
     }
     
-    static function localForm($form){
-	
-	global $SCREEN;
-	
-	if ($form->tag == 2012) return;
-	
-	if ( defined('LANG_CHARSET') )
-	    $form->font->charset = LANG_CHARSET;
-	
-	$name = $form->name;
-	
-	$c = $form->componentCount();
-	for($i=0;$i<$c;$i++){
-	    
-	    $s_obj = component_by_id($form->self, $i);
-	    
-	    $caption = control_text($s_obj, null);
-	    
-	    if ( strpos($caption, _BR_) ){
-		$tmp = explode(_BR_, $caption);
-		foreach ($tmp as $q=>$x){
-		    if (ereg('^{(.+)}$', $x)){
-			$x[0] = ' '; $x[strlen($x)-1] = ' ';
-			$tmp[$q] = self::getMsg(trim($x));
-		    }
+    static function localForm($form)
+	{
+		global $SCREEN;
+		
+		if ($form->tag == 2012) 
+			return;
+		
+		if (defined('LANG_CHARSET'))
+			$form->font->charset = LANG_CHARSET;
+		
+		$name = $form->name;
+		
+		$c = $form->componentCount();
+		
+		for($i = 0; $i < $c; $i++)
+		{
+			$s_obj = component_by_id($form->self, $i);
+			$caption = control_text($s_obj, null);
+			
+			if (strpos($caption, _BR_))
+			{
+				
+			$tmp = explode(_BR_, $caption);
+			
+			foreach ($tmp as $q => $x)
+			{
+				if (preg_match('/^{(.+)}$/', $x))
+				{
+					$x[0] = ' '; 
+					$x[strlen($x)-1] = ' ';
+					$tmp[$q] = self::getMsg(trim($x));
+				}
+			}
+			
+			$caption = implode(_BR_, $tmp);
+			$ind = tstrings_item_index($s_obj, null);
+			control_text($s_obj, $caption);
+			tstrings_item_index($s_obj, $ind);
+			
+			} elseif ($caption && preg_match('/^{(.+)}$/', $caption))
+			{
+				$caption[0] = ' '; 
+				$caption[strlen($caption)-1] = ' ';
+				
+				control_text($s_obj, self::getMsg(trim($caption)));
+			}
+			
+			$hint = __rtii_get($s_obj, 'hint');
+			
+			if ($hint && preg_match('/^{(.+)}$/', $hint))
+			{
+				$hint[0] = ' '; 
+				$hint[strlen($hint)-1] = ' ';
+				
+				__rtii_set($s_obj, 'hint', self::getMsg(trim($hint)));
+			}
+			
 		}
 		
-		$caption = implode(_BR_, $tmp);
-		$ind = tstrings_item_index($s_obj, null);
-		control_text($s_obj, $caption);
-		tstrings_item_index($s_obj, $ind);
+		$s_obj = $form->self;
+		$caption = __rtii_get($s_obj, 'caption');
 		
-	    } elseif ($caption && ereg('^{(.+)}$', $caption)){
-		$caption[0] = ' '; $caption[strlen($caption)-1] = ' ';
+		if ($caption && preg_match('/^{(.+)}$/', $caption))
+		{
+			$caption[0] = ' '; 
+			$caption[strlen($caption)-1] = ' ';
+			__rtii_set($s_obj, 'caption', self::getMsg(trim($caption)));
+		}
 		
-		control_text($s_obj, self::getMsg(trim($caption)));;
-	    }
-	    
-	    $hint = __rtii_get($s_obj, 'hint');
-	    
-	    if ($hint && ereg('^{(.+)}$', $hint)){
-		$hint[0] = ' '; $hint[strlen($hint)-1] = ' ';
-		__rtii_set($s_obj, 'hint', self::getMsg(trim($hint)));
-	    }
-	    
-	}
-	
-	$s_obj = $form->self;
-	    
-	    $caption = __rtii_get($s_obj, 'caption');
-	    
-	    if ($caption && ereg('^{(.+)}$', $caption)){
-		$caption[0] = ' '; $caption[strlen($caption)-1] = ' ';
-		__rtii_set($s_obj, 'caption', self::getMsg(trim($caption)));
-	    }
-	    
-	    $hint = __rtii_get($s_obj, 'hint');
-	    
-	    if ($hint && ereg('^{(.+)}$', $hint)){
-		$hint[0] = ' '; $hint[strlen($hint)-1] = ' ';
-		__rtii_set($s_obj, 'hint', self::getMsg(trim($hint)));
-	    }
-	
-	
-	unset($objs);	
+		$hint = __rtii_get($s_obj, 'hint');
+		
+		if ($hint && preg_match('/^{(.+)}$/', $hint))
+		{
+			$hint[0] = ' '; 
+			$hint[strlen($hint)-1] = ' ';
+			__rtii_set($s_obj, 'hint', self::getMsg(trim($hint)));
+		}
+
+		unset($objs);	
     }
     
     static function localApplication(){

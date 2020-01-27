@@ -9,7 +9,7 @@ $result[] = array(
                   );
 $result[] = array(
                   'CAPTION'=>t('Interval (ms)'),
-                  'TYPE'=>'text',
+                  'TYPE'=>'number',
                   'PROP'=>'interval',
                   );
 $result[] = array(

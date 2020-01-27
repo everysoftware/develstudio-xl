@@ -10,16 +10,17 @@ class complete_Props {
     }*/
     static $forms;
     
-    static function getClass($obj_name){
+    static function getClass ($obj_name)
+	{
         
-        $arr   = explode('->', $obj_name);
+        $arr = explode('->', $obj_name);
         
         if (!self::$forms)
             self::$forms = myProject::getFormsObjects();
         
         $class = false;
         
-        if (count($arr)==1){
+        if (count($arr) == 1) {
             
             global $_FORMS, $formSelected;
             foreach (self::$forms as $form => $objs){
@@ -29,9 +30,10 @@ class complete_Props {
                     break;
                 }
             }
-            
+			
+            if (!empty(self::$forms))
             foreach (self::$forms as $form => $objs){
-                
+                if (!empty($objs))
                 foreach ($objs as $obj){
                     if (strtolower($obj['NAME'])==strtolower($arr[0])){
                         $class = $obj['CLASS'];
@@ -52,36 +54,32 @@ class complete_Props {
     }
     
     
-    function _getList($class, $add='->'){
-        
+    function _getList ($class, $add = '->')
+	{
         $arr['insert'] = array();
         $arr['item']   = array();
-        
-        
+
         $events = myEvents::getEventsInfo($class);
         $props  = myProperties::getPropertiesInfo($class);
         $methods= myProperties::getMethodsInfo($class);
         
-        $methods= array_merge(self::getDynMethodsInfo($class),$methods);
+        $methods= array_merge(self::getDynMethodsInfo($class), $methods);
         $props  = array_merge(self::getDynPropsInfo($class), $props);
         
-        foreach ((array)$props as $prop){
-            
-            $arr['insert'][] = $add.$prop['PROP'];
+        foreach ((array)$props as $prop)
+		{
+            $arr['insert'][] = $add . $prop['PROP']; 
             $arr['item'][]   = myComplete::fromBB('->[$g][b]'.$prop['PROP'].'[/b] - [$s]'.$prop['CAPTION']);
         }
         
         foreach ((array)$events as $event){
-            
             $arr['insert'][] = $add.$event['EVENT'];
             $arr['item'][]   = myComplete::fromBB('->[$bl][b]'.$event['EVENT'].'[/b] - [$s]'.$event['CAPTION']);
         }
-        
-        
-        
+
         foreach ((array)$methods as $method){
             
-            $func = str_replace('()','',$method['PROP']);
+            $func = str_replace('()', '', $method['PROP']);
             $text = $method['INLINE'];
             
             $text = str_replace($func.' ', '[b]'.$func.'[/b] ', $text);
@@ -102,38 +100,53 @@ class complete_Props {
         
         return $arr;
     }
-    
-    /*
-    function getDefinedClasses($class){
-        
-        
-    }*/
-    
-    function getDynMethodsInfo($x_class){
-        
+
+    function getDynMethodsInfo ($x_class)
+	{
         $result = array();
-        $x_class  = strtolower($x_class);
+        $x_class  = strtolower ($x_class);
         $info   = complete_Funcs::getFormFunctions();
-        
-        foreach ($info as $class){
-            
-            if (!$class['info']) continue;
-            if (strtolower($class['NAME'])==$x_class){
-                
-                
-                $methods = $class['info']['methods'];
-                
-                foreach($methods as $method){
-                    
-                    $prefix = strtolower(substr($method['name'],0,4));
-                    if (($prefix!='set_' && $prefix!='get_') && in_array($method['type'],array('','public'))){
-                        
-                        
-                        $inline = $method['name'].' ( '. complete_Funcs::getInline($method['params'],$method['defaults']) .' )';
-                        if (count($method['params'])==0) $method['name'] .= '()';
-                        $result[] = array('PROP'=>$method['name'],'INLINE'=>$inline);
-                    }
-                }
+		
+		// $st = is_subclass_of ($x_class, '_Object');
+
+        foreach ($info as $class)
+		{
+            if (empty($class['info'])) continue;
+			
+            if (strtolower($class['NAME']) == $x_class)
+			{
+                $methods = (array) $class['info']['methods'];
+
+				foreach ($methods as $method) {
+					if ($isSet = (strtolower($method['name']) == '__set'))
+						break;
+				}
+				
+				foreach ($methods as $method) {
+					if ($isGet = (strtolower($method['name']) == '__get'))
+						break;
+				}
+
+				foreach ($methods as $method) 
+				{
+					$name = $method['name'];
+
+					$prefix = strtolower (substr ($name, 0, 4)); // get the prefix (set_ || get_)
+					$prop = substr ($name, 4); // delete prefix in the property
+					
+					$isSetMethod = !($prefix == 'set_' && $isSet);
+					$isGetMethod = !($prefix == 'get_' && $isGet);
+					
+					if (($isSetMethod && $isGetMethod) && in_array ($method ['type'], array('', 'public')))
+					{
+						$inline = $method['name'].' ( '. complete_Funcs::getInline($method['params'], $method['defaults']) .' )';
+						if (count($method['params']) == 0)  {
+							$method['name'] .= '()';
+						}
+						
+						$result[] = array('PROP' => $name, 'INLINE' => $inline);
+					}
+				}
                 
                 break;
             }
@@ -143,49 +156,66 @@ class complete_Props {
     }
     
     
-    function getDynPropsInfo($x_class){
-        
+    function getDynPropsInfo ($x_class)
+	{
         $result = array();
         $x_class  = strtolower($x_class);
         $info   = complete_Funcs::getFormFunctions();
-        
+
         $tmp_exists = array();
         
         foreach ($info as $class){
             
             if (!$class['info']) continue;
-            if (strtolower($class['NAME'])==$x_class){
-                
-                $props = $class['info']['properties'];
-                foreach($props as $prop){
-                    
-                    if ($prop['type'] == 'public'){
-                        
-                        $inline = $prop['name'];
-                        $result[] = array('PROP'=>$prop['name'],'CAPTION'=>' public property');
-                    }
-                    
-                } 
-                
-                $methods = $class['info']['methods'];
-                
-                foreach($methods as $method){
-                    
-                    $prefix = strtolower(substr($method['name'],0,4));
-                    $prop = str_ireplace($prefix,'',$method['name']);
-                        
-                    if (($prefix=='set_' || $prefix=='get_') && in_array($method['type'],array('','public')) && !in_array($prop, $tmp_exists)){
-                        
-                        $tmp_exists[] = $prop;
-                        $inline = $method['name'].' ( '. complete_Funcs::getInline($method['params'],$method['defaults']) .' )';
-                        $result[] = array('PROP'=>$prop,'CAPTION'=>$inline);
-                    }
-                }
-                
+			
+            if (strtolower($class['NAME']) == $x_class) 
+			{
+                $methods = (array) $class['info']['methods'];
+
+				foreach ($methods as $method) {
+					if ($isSet = (strtolower($method['name']) == '__set'))
+						break;
+				}
+				
+				foreach ($methods as $method) {
+					if ($isGet = (strtolower($method['name']) == '__get'))
+						break;
+				}
+
+
+				foreach($methods as $method) 
+				{
+					$name = $method['name'];
+					$prefix = strtolower (substr ($name, 0, 4));
+					$prop = substr($name, 4);
+					
+					$isSetMethod = ($prefix == 'set_' && $isSet);
+					$isGetMethod = ($prefix == 'get_' && $isGet);
+					
+					if (($isSetMethod || $isGetMethod) && in_array ($method['type'], array('', 'public')) && !in_array($prop, $tmp_exists) )
+					{
+						$tmp_exists[] = $prop;
+						
+						$inline = $name.' ( '. complete_Funcs::getInline ($method ['params'], $method['defaults']) .' )';
+						$result[] = array('PROP' => $prop, 'CAPTION' => $inline);
+					}
+				}
+				
+				$props = (array) $class['info']['properties'];
+				
+				foreach ($props as $prop)
+				{
+					if ($prop['type'] == 'public' && !in_array($prop['name'], $tmp_exists)) {
+						$inline = $prop['name'];
+						$result[] = array('PROP' => $prop['name'], 'CAPTION' => ' public property');
+					} 
+					
+				}
+				
                 break;
             }
         }
-        
+
         return $result;
     }
     

@@ -1,7 +1,8 @@
 <?
 
 
-class OBJECTS_editor {
+class OBJECTS_editor 
+{
     
     public $obj;
     
@@ -9,16 +10,16 @@ class OBJECTS_editor {
     public $use_quote;
     public $to_quote;
 
-    static function btnSelect($self, $exObj = false, $classes = false){
+    static function btnSelect($self, $exObj = false, $classes = false)
+	{
         
         if ($exObj)
             $obj = $exObj;
         else {
             $obj = _c(_c($self)->owner);
-            $action = myActions::getActionByCODE($obj->code);
         }
         
-        c('fmEasySelectDialog->tsProps')->tabVisible = false;
+        c('fmEasySelectDialog->tsProps')->tabVisible = false; // TTabSheet
         c('fmEasySelectDialog->tsFuncs')->tabVisible = false;
         c('fmEasySelectDialog->tsFiles')->tabVisible = false;
         c('fmEasySelectDialog->tsConsts')->tabVisible = false;
@@ -29,8 +30,8 @@ class OBJECTS_editor {
         else
             $GLOBALS['OBJ_CLASSES'] = $classes;
             
-        if (c('fmEasySelectDialog')->showModal() == mrOk){
-            
+        if (c('fmEasySelectDialog')->showModal() == mrOk)
+		{
             $obj->text = c('fmEasySelectDialog->line')->text;
         }
         
@@ -40,7 +41,8 @@ class OBJECTS_editor {
         c('fmEasySelectDialog->tsFiles')->tabVisible = true;
     }
     
-    function create($form, $action, $editor, $y){
+    function create($form, $action, $editor, $y)
+	{
         
         $label = new TLabel($form);
         $label->parent = $form;
@@ -68,25 +70,31 @@ class OBJECTS_editor {
     }
     
     
-    function enterKeyDown($self, $key){
+    function enterKeyDown($self, $key)
+	{
         
         // x_x
         $form = _c(_c(_c(_c($self)->owner)->owner)->owner);
-        if ($key==VK_RETURN){
+		
+        if ($key == VK_RETURN)
+		{
             
            $form->close();
            $form->modalResult = mrOk;
            
-        } elseif ($key==VK_ESCAPE)
+        } elseif ($key == VK_ESCAPE)
             $form->close();
+			
     }
     
-    function setValue($value){
-        
+    function setValue($value)
+	{
+        // c('fmEasySelectDialog->line')->text = $value; // fix
         $this->obj->text = $value;
     }
     
-    function getValue(){
+    function getValue()
+	{
         
         return $this->obj->text;
     }

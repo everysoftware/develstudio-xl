@@ -2,8 +2,6 @@
 
 $result = array();
 
-
-
 $result[] = array(
                   'CAPTION'=>t('play'),
                   'PROP'=>'play()',

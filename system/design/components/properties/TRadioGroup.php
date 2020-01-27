@@ -1,13 +1,9 @@
 <?
 
 $result = array();
-$result[] = array(
-                  'CAPTION'=>t('Align'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'align',
-                  'VALUES'=>array('alNone', 'alTop', 'alBottom', 'alLeft', 'alRight', 'alClient', 'alCustom'),
-                   'ADD_GROUP'=>true
-                  );
+
+PropertiesList::add('DefaultVisual', &$result);
+PropertiesList::add('Items', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Items'),
@@ -20,29 +16,33 @@ $result[] = array(
                   'PROP'=>'caption',
                   );
 $result[] = array(
-                  'CAPTION'=>t('font'),
-                  'TYPE'=>'font',
-                  'PROP'=>'font',
-                  );
-
-
-$result[] = array('CAPTION'=>t('Font color'), 'PROP'=>'font->color');
-$result[] = array('CAPTION'=>t('Font size'), 'PROP'=>'font->size');
-$result[] = array('CAPTION'=>t('Font style'), 'PROP'=>'font->style');
-
+                  'CAPTION'=>t('Color'),
+                  'TYPE'=>'check',
+                  'PROP'=>'color',
+                  );				  
+PropertiesList::add ('Font', &$result);
 
 $result[] = array(
-                  'CAPTION'=>t('items'),
-                  'TYPE'=>'',
-                  'PROP'=>'items',
-                  'CLASS'=>'TStrings',
+                  'CAPTION'=>t('Ctl3D'),
+                  'TYPE'=>'check',
+                  'PROP'=>'Ctl3D',
                   );
-
-$result[] = array('CAPTION'=>t('Items count'), 'PROP'=>'items->count');
-$result[] = array('CAPTION'=>t('Items lines'), 'PROP'=>'items->lines');
-$result[] = array('CAPTION'=>t('Items selected'), 'PROP'=>'items->selected');
-
-
+$result[] = array(
+                  'CAPTION'=>t('Parent Font'),
+                  'TYPE'=>'check',
+                  'PROP'=>'parentFont',
+                  );
+$result[] = array(
+                  'CAPTION'=>t('Parent Color'),
+                  'TYPE'=>'check',
+                  'PROP'=>'parentColor',
+                  );
+				  
+$result[] = array(
+                  'CAPTION'=>t('Parent Show Hint'),
+                  'TYPE'=>'check',
+                  'PROP'=>'parentShowHint',
+                  );
 $result[] = array(
                   'CAPTION'=>t('Item Index'),
                   'TYPE'=>'number',
@@ -53,7 +53,11 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'columns',
                   );
-
+$result[] = array(
+                  'CAPTION'=>t('Show Hint'),
+                  'TYPE'=>'check',
+                  'PROP'=>'showHint',
+                  );
 $result[] = array(
                   'CAPTION'=>t('Hint'),
                   'TYPE'=>'text',
@@ -69,39 +73,5 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Cursor'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'cursor',
-                  'VALUES'=>$GLOBALS['cursors_meta'],
-                  'ADD_GROUP'=>true,
-                  );
 
-$result[] = array(
-                  'CAPTION'=>t('Sizes and position'),
-                  'TYPE'=>'sizes',
-                  'PROP'=>'',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Enabled'),
-                  'TYPE'=>'check',
-                  'PROP'=>'aenabled',
-                  'REAL_PROP'=>'enabled',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('visible'),
-                  'TYPE'=>'check',
-                  'PROP'=>'avisible',
-                  'REAL_PROP'=>'visible',
-                  'ADD_GROUP'=>true,
-                  );
-
-$result[] = array('CAPTION'=>t('p_Left'), 'PROP'=>'x','TYPE'=>'number','ADD_GROUP'=>true);
-$result[] = array('CAPTION'=>t('p_Top'), 'PROP'=>'y','TYPE'=>'number','ADD_GROUP'=>true);
-$result[] = array('CAPTION'=>t('Width'), 'PROP'=>'w','TYPE'=>'number','ADD_GROUP'=>true);
-$result[] = array('CAPTION'=>t('Height'), 'PROP'=>'h','TYPE'=>'number','ADD_GROUP'=>true);
 return $result;

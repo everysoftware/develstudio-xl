@@ -552,6 +552,7 @@ object fmEasySelectDialog: TfmEasySelectDialog
     Gutter.GradientEndColor = clWhite
     Gutter.GradientSteps = 2
     Highlighter = SynPHPSyn
+	Options = [eoAutoIndent, eoDragDropEditing, eoEnhanceEndKey, eoGroupUndo, eoHalfPageScroll, eoHideShowScrollbars, eoScrollPastEof, eoShowScrollHint, eoSmartTabDelete, eoTabIndent, eoTrimTrailingSpaces]
     ScrollBars = ssNone
   end
   object c_kav: TCheckBox

@@ -2,13 +2,16 @@
 
 /* 
 	Языковой пакет RU
-	DevelStudio XL / DevelStudio X
+	DevelStudio XL
 */
 
+$m['Selected Item'] = 'Выбранный элемент';
+
+# Xors3D
+$m['gr_3D'] = 'Игровые движки';
 
 # Новые группы компонентов
 $m['gr_DSXL'] = 'Дополнения';
-$m['gr_3D'] = 'Игровые движки';
 
 # Подсказки кнопок
 $m['Format code'] = 'Форматировать код';
@@ -20,16 +23,19 @@ $m['Join files with Enigma VB'] = 'Склеить файлы с помощью Enigma VB';
 $m['Join'] = 'Склеить';
 
 # Непереведённое
+$m['Backup Projects'] = 'Резервное копирование';
+$m['To stop sound from %pr1%'] = 'Остановить воспроизведение %pr1%';
+$m['Show message with title'] = 'Показать сообщение с заголовком';
+$m['Show message'] = 'Сообщение';
+$m['Form Caption'] = 'Заголовок формы';
 $m['Small icons'] = 'Маленькие иконки';
 $m['Large icons'] = 'Большие иконки';
 $m['Big icons'] = 'Большие иконки';
 $m['on line'] = 'на строке';
-$m['Form Caption'] = 'Заголовок Формы';
 $m['Console'] = 'Консоль';
 $m['Language'] = 'Язык';
 $m['Project script'] = 'Скрипт проекта';
 $m['Eval'] = 'Выполнить код'; // утила Eval
-$m['in'] = 'за';
 $m['Event'] = 'Событие';
 $m['To read description of module, click on it in this list'] = 'Чтобы прочесть описание модуля, кликните по нему в списке';
 $m['No description'] = 'Описание отсутствует';
@@ -44,6 +50,7 @@ $m['Change font'] = 'Изменить шрифт';
 $m['Font:'] = 'Шрифт:';
 
 # Сообщения
+$m['ATTENTION! The compiled file will be glued together with ALL the files and folders that are in the compilation directory! Put in the compilation directory only those files with which you want to glue your exe.'] = 'ВНИМАНИЕ! Скомпилированный файл будет склеен со ВСЕМИ файлами и папками, которые находятся в директории компиляции! Поместите в директорию комплиляции только те файлы, с которыми хотите склеить ваш exe.';
 $m['The file is not a compiled DevelStudio project'] = 'Файл не является скомпилированным проектом DevelStudio';
 $m['Format "%s" is not supported!'] = 'Формат "%s" не поддерживается!';
 $m['Unable to remove the system highlighting'] = 'Невозможно удалить системную подсветку';
@@ -96,7 +103,7 @@ $m['The name of the backup folder should not contain the following characters'] 
 $m['Component "%s" not found for set "%s" property'] = 'Компонент "%s" не найден для установки свойства "%s"';
 $m['Component "%s" not found for set "%s" property'] = 'Компонент "%s" не найден для получения свойства "%s"';
 $m['Component "%s" not found for call "%s" method'] = 'Компонент "%s" не найден для вызова метода "%s"';
-$m['Change the GUI in the thread forbidden - SET "%s"->"%s" = ...'] = 'Изменение ГПИ в потоке недоступно';
+$m['Change the GUI in the thread forbidden - SET "%s"->"%s" = ...'] = 'Изменение GUI в потоке недоступно';
 $m['Component "%s" not found for call "%s" method'] = 'Компонент "%s" не найден для вызова метода "%s"';
 $m['Component "%s" not found for call "%s" method'] = 'Компонент "%s" не найден для вызова метода "%s"'; 
 
@@ -108,7 +115,6 @@ $m['Find'] = 'Поиск';
 
 # Логгер
 $m['Welcome to DevelStudio XL'] = 'Добро пожаловать в DevelStudio XL'; // Приветствие
-$m['Welcome to DevelStudio X'] = 'Добро пожаловать в DevelStudio X'; // Приветствие
 
 $m['Error'] = 'Ошибка';
 $m['Done'] = 'Готово';
@@ -136,11 +142,11 @@ $m['Attaching PHP Modules'] = 'Добавляем PHP Модули';
 $m['Attaching Resources'] = 'Добавляем ресурсы';
 $m['Generating the PHP.ini configuration'] = 'Генерируем конфигурацию PHP.ini';
 $m['Compiling the file with bcompiler '] = 'Компилируем файл bcompier-ом ';
-$m['sec'] = 'сек';
 $m['Build completed in'] = 'Сборка завершена за';
+$m['in'] = 'за';
+$m['sec'] = 'сек';
 $m['Obfuscating events'] = 'Обфускация событий';
 $m['Joining files'] = 'Склейка файлов';
-
 
 # Заголовки новых компонентов
 $m['TSynEdit_Caption'] = 'Синт. редактор';
@@ -148,32 +154,20 @@ $m['TSkinManager_Caption'] = 'Менеджер скинов';
 $m['TListView_Caption'] = 'Список просмотра';
 $m['TClicker_Caption'] = 'Кликер';
 $m['TServer_Caption'] = 'Сервер';
-$m['TColor_Caption'] = 'Палитра цветов';
-$m['TStringGridMod_Caption'] = 'Модиф. Таблица';
-$m['TWinAPI_Caption'] = 'Windows API';
+$m['TColorPalette_Caption'] = 'Палитра цветов';
 $m['TSwitcher_Caption'] = 'Переключатель';
 $m['TMonthCalendar_Caption'] = 'Календарь';
 $m['TCategoryButtons_Caption'] = 'Кнопки по категориям';
-$m['TWiFiModule_Caption'] = 'WiFi Модуль';
 $m['TMusic_Caption'] = 'Музыка';
 $m['TNextInspector_Caption'] = 'Инспектор'; 
 $m['TRadioButton_Caption'] = 'Переключатель';
 $m['TUpDown_Caption'] = 'Стрелки';
-$m['TVideoBox_Caption'] = 'Видео';
 $m['TFlatButton_Caption'] = 'Плоская кнопка';
 $m['TRunningline_Caption'] = 'Бегущая строка';
-$m['TLoader_Caption'] = 'Индикатор загрузки';
 $m['TStaticText_Caption'] = 'Статичный текст';
-// $m['TSpinEdit_Caption'] = 'Поле со стрелками';
-// $m['TColorListBox_Caption'] = 'Список цветов';
-$m['TMImage_Caption'] = 'Мозаичное изображение';
+$m['TStringGridMod_Caption'] = 'Модиф. таблица';
+$m['TMImage_Caption'] = 'Изображение';
 $m['TControlBar_Caption'] = 'Контрол бар';
-
-// диалоги
-// $m['TReplaceDialogEx_Caption'] = 'Диалог замены';
-// $m['TFindDialogEx_Caption'] = 'Диалог поиска';
-// $m['TPageSetupDialogEx_Caption'] = 'Диалог настройки страницы';
-// $m['TPrintDialogEx_Caption'] = 'Диалог печати';
 
 # Новые свойства компонентов
 
@@ -208,9 +202,6 @@ $m['To the left?'] = 'В левую сторону?';
 // TMusic
 $m['Link to file'] = 'Ссылка на файл';
 
-// TLongPoll
-$m['Access Token'] = 'Токен';
-
 /* Порты с Delphi */
 
 // TContolBar
@@ -232,8 +223,6 @@ $m['MarginLeft'] = 'Позиция поля слева';
 $m['MarginRight'] = 'Позиция поля справа';
 $m['MarginTop'] = 'Позиция поля сверху';
 $m['MarginBottom'] = 'Позиция поля снизу';
-
-
 
 // TFont
 $m['Font height'] = 'Высота шрифта';
@@ -370,7 +359,7 @@ $m['Zero Start'] = 'Отсчёт с нуля';
 $m['Border Color'] = 'Цвет рамки';
 $m['Gradient Start Color'] = 'Начальный Цвет градиента';
 $m['Gradient'] = 'Градиент';
-$m['Digit Count'] = 'Ширина 2';
+$m['Digit Count'] = 'Количество цифр';
 
 // TForm
 $m['Double Buffer'] = 'Двойная буфферизация';
@@ -396,7 +385,7 @@ $m['Popup Menu'] = 'Попап меню';
 // TBitBtn 
 $m['Pictures count'] = 'Количество изображений';
 $m['Focused'] = 'Фокус';
-$m['Spacing'] = 'Отступ'; // - Расстояние
+$m['Spacing'] = 'Отступ';
 $m['Use as'] = 'Использовать как';
 
 // TCheckListBox
@@ -413,7 +402,7 @@ $m['Auto Drop Down'] = 'Автооткрытие';
 $m['Tab Enter'] = 'Tab-Ввод';
 $m['Auto Select'] = 'Авто-выбор';
 $m['OEM Convert'] = 'OEM Конвертация';
-$m['Hide Selection'] = 'Скрыть выделение'; // * 2
+$m['Hide Selection'] = 'Скрыть выделение';
 
 // TLabel
 $m['Show Accel Char'] = 'Показывать управляющие символы';
@@ -488,13 +477,12 @@ $m['Parent Ctl3D'] = 'Родительский 3D стиль';
 
 # Новые пункты в Main-/PopupMenu
 $m['Select All'] = 'Выделить всё';
-$m['Clear build'] = 'Чистая сборка';
 $m['Styled menus'] = 'Стильные меню';
 $m['Fullscreen mode'] = 'Полноэкранный режим';
 $m['Make backup'] = 'Создать бэкап';
 $m['ds_restart'] = 'Перезапуск';
 $m['VKontakte Group'] = 'Группа ВКонтакте';
-$m['Xors3DExamples'] = 'Примеры по Xors3D';
+$m['Xors3DExamples'] = 'Примеры Xors3D';
 
 # Новые события
 $m['On Mouse Wheel'] = 'Прокрутка колеса мышки';
@@ -503,9 +491,6 @@ $m['On Mouse Wheel Up'] = 'Отжатие колеса мышки';
 $m['On Mouse Activate'] = 'Взаимодействие мышки';
 
 $m['On Button Clicked'] = 'Нажатие кнопки';
-$m['On Hot Button'] = 'On Hot Button'; // ПЕРЕВЕСТИ!!
-$m['On Cattegory Clicked'] = 'Нажатие на категорию'; #
-$m['On Selected Item Change'] = 'Изменение выбраного элемента';
 
 $m['On Edit'] = 'Редактирование';
 $m['On Toolbar Click'] = 'Нажатие на тулбар';
@@ -524,13 +509,11 @@ $m['onmouseactivate'] = 'Взаимодействие мыши';
 $m['onedit'] = 'Редактирование';
 $m['ontoolbarclick'] = 'Нажатие на тулбар';
 $m['onbuttonclicked'] = 'Нажатие кнопки';
-$m['onhotbutton'] = 'On Hot Button';
-$m['oncattegoryclicked'] = 'Нажатие на категорию';
-$m['onselecteditemchange'] = 'Изменение выбраного элемента';
 $m['oncanresize'] = 'Попытка изменения размеров';
 $m['onchanging']  = 'Изменение';
 $m['onreplace'] = 'Замена';
 $m['onfind'] = 'Поиск';
+
 
 
 
@@ -1101,8 +1084,6 @@ $m['Title'] = 'Заголовок';
 
 $m['Mosaic'] = 'Мозайка';
 
-$m['Debug'] = 'Отладка';
-
 $m['Enabled Debug Mode']  = 'Установить режим отладки';
 $m['Ignore all notices'] = 'Игнорировать все подсказки';
 $m['Ignore all warnings']= 'Игнорировать все предупреждения';
@@ -1313,7 +1294,6 @@ $m['Tray Icon']   = 'Трэй иконка';
 $m['Variables:']  = 'Переменные:';
 $m['Value of selected var:'] = 'Значение выделенной переменной:';
 $m['Var dump style'] = 'Var dump стиль';
-$m['Debug'] = 'Отладка';
 $m['Compile in debug mode'] = 'Компилировать в режиме отладки';
 $m['No Select'] = 'Без выделения';
 $m['Server Root'] = 'Корневой каталог';
@@ -1324,10 +1304,8 @@ $m['Refresh'] = 'Обновлять';
 /* Backup Messages (%message%) */
 $m['Backup'] = 'Резервное сохранение';
 $m['Backup Interval'] = 'Интервал резервирования';
-$m['Backup Count'] = 'Количество резервных копий';
 $m['Backup Dir Name'] = 'Имя папки для резервных копий';
 $m['min'] = 'мин.';
-$m['Backup Projects'] = 'Бэкап проектов';
 
 $m['demo_projects'] = 'Демо проекты';
 $m['projects'] = 'Проекты';

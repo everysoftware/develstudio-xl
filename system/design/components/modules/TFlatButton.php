@@ -1,8 +1,5 @@
 <?php
 
-// TFlatButton 
-// by MrCloudCraft
-
 class TFlatButton extends TLabel 
 {
 	public $class_name_ex = __CLASS__;
@@ -41,6 +38,8 @@ class TFlatButton extends TLabel
 
 	public function __initComponentInfo()
 	{
+		parent::__initComponentInfo();
+		
 		// при запуске проекта сохраняем события заданные пользователем в свойства.
 		$this->fMouseDown = event_get($this->self, 'onMouseDown');
 		$this->fMouseUp = event_get($this->self, 'onMouseUp');
@@ -55,10 +54,6 @@ class TFlatButton extends TLabel
 
 		$this->unpressedColor = $this->enteredColor;
 		$this->unenteredColor = $this->color;
-		
-		// fix bug
-		$this->visible = $this->avisible;
-		$this->enabled = $this->aenabled;
 	}
 	
 	public function __construct($owner = nil, $init = true, $self = nil)
@@ -128,7 +123,6 @@ class TFlatButton extends TLabel
 		
 		if ($self->enabled)
 			$self->color = $self->enteredColor;
-		//$self->unColor = $self->color;
 
 		if ($self->fMouseEnter)
 			call_user_func_array($self->fMouseEnter, func_get_args());

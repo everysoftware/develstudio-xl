@@ -1,17 +1,6 @@
 <?
 
-/*
-  
-  SoulEngine CatButtons Library
-  
-  2019 ver 0.2
-  
-  Dim-S Software, Every Software(c) 2019
-
-*/
-
 global $_c;
-
 $_c->setConstList(array('gdHorizontal', 'gdVertical'), 0);
 $_c->setConstList(array('cbfVertical', 'cbfHorizontal'), 0);
 

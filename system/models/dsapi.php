@@ -9,6 +9,12 @@ define('API_EVENT_ABORT', 2);
 
 class CApi extends DSApi 
 {
+	// возвращает TRUE, если в папке нет файлов и подпапок
+	static function is_empty ($dir)
+	{
+		return !(bool) count (glob ($dir.'/*.*'));
+	}
+	
     static function readDSPak($file) 
 	{
 		if (!is_file($file)) 
@@ -136,8 +142,8 @@ class CApi extends DSApi
 
 			$dir = dirname($x_file);
 			
-			if (is_empty($dir))
-				while (is_empty ($dir)) 
+			if (self::is_empty($dir))
+				while (self::is_empty ($dir)) 
 				{
 					dir_delete($dir);
 					$dir = dirname($dir);
@@ -231,7 +237,7 @@ class CApi extends DSApi
                 $add = ', ' . implode(', ', $prms);
         }
         
-        return t('Event') . ': ['.$event . ']; ' . t('Variables') . ': '. str_ireplace('&','&&',$base.$add);
+        return t('Event') . ' ['.$event . ']: ' . str_ireplace('&','&&',$base.$add);
     }
     
 }

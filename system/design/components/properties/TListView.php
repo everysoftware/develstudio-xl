@@ -7,9 +7,7 @@ $_c->setConstList(array('bkNone', 'bkTile', 'bkSoft', 'bkFlat'), 0);
     
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Color'),
                   'TYPE'=>'color',
@@ -21,32 +19,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'ctl3D',
                   );
-
-$result[] = array(
-                  'CAPTION'=>t('Bevel Inner'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelInner',
-                  'VALUES'=>array('bvNone', 'bvLowered', 'bvRaised', 'bvSpace'),
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Kind'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelKind',
-                  'VALUES'=>array('bkNone', 'bkTile', 'bkSoft', 'bkFlat'),
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Bevel Outer'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelOuter',
-                  'VALUES'=>array('bvNone', 'bvLowered', 'bvRaised', 'bvSpace'),
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Width'),
-                  'TYPE'=>'number',
-                  'PROP'=>'bevelWidth',
-                  );
-
+addDefProp ('Bevel', &$result);
 $result[] = array(
                   'CAPTION'=>t('Border Style'),
                   'TYPE'=>'combo',
@@ -117,12 +90,8 @@ $result[] = array(
                   'PROP'=>'viewStyle',
                   'VALUES'=>array('vsIcon', 'vsSmallIcon', 'vsList', 'vsReport'),
                   );
+addDefProp ('Hint', &$result);
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-
+addDefProp('DefaultVisual', &$result);
 
 return $result;

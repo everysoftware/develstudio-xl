@@ -25,7 +25,7 @@ class AOP_CodeParser
         // Initial CLOSETAG
         $this->length = count($this->tokens) - 1; // count() - 1: possible PHP Tag Close
 
-        if (sizeof($this->tokens) > 0) {
+        if (count($this->tokens) > 0) {
             // Correcting OPENTAG
             if (!is_array($this->tokens[0]) && $this->tokens[0] == "<") {
                 // 3: PHP Tag Open - 0 => <, 1 => ?, 2 => php
@@ -605,8 +605,10 @@ class PHPSyntax {
 								){
 									
 							$defaults[count($defaults)-1] = $syn->tokens[$k][1];
-						} elseif (strtolower ($syn->tokens[$k][1]) == 'null') {
-							$defaults[count($defaults)-1] = $syn->tokens[$k][1];
+						} elseif (isset($syn->tokens[$k][1]))
+						{
+							if (strtolower ($syn->tokens[$k][1]) == 'null')
+								$defaults[count($defaults)-1] = $syn->tokens[$k][1];
 						}
 						
 						if ($syn->tokens[$k] == '{') 
@@ -628,8 +630,9 @@ class PHPSyntax {
                         if ($name == '__construct' || ($name == $n_class))
                             $result['classes'][$n_class]['construct'] = $x_func;
 						
-                        if (!in_array ($syn->tokens[$i-6][1], array('protected', 'private')))
-							$result['classes'][$n_class]['methods'][] = $x_func;
+						if (isset($syn->tokens[$i-6][1]))
+							if (!in_array ($syn->tokens[$i-6][1], array('protected', 'private')))
+								$result['classes'][$n_class]['methods'][] = $x_func;
 						
                     } else {
                         $result['functions'][$name] = array('name' => $name, 'params' => $params, 'defaults' => $defaults, 'desc' => $desc);
@@ -640,8 +643,9 @@ class PHPSyntax {
 				// 347 == T_STATIC
 
                 if ($id == 309 && in_array($syn->tokens[$i-2][0], array(T_PUBLIC, T_STATIC, 347, T_VAR))
-							   && !in_array($syn->tokens[$i-4][1], array('protected', 'private')))
+								&& !in_array($syn->tokens[$i-4][1], array('protected', 'private')))
 				{
+
                     if (count($result['classes'][$n_class]['methods']) == 0)
 					{
                         if (($syn->tokens[$i-2][0] == T_PUBLIC) /*|| ($syn->tokens[$i-2][0] == T_STATIC)*/ ||($syn->tokens[$i-2][0] == T_VAR))
@@ -663,6 +667,7 @@ class PHPSyntax {
                 // константа класса
                 if ($id == 307 && $syn->tokens[$i-2][0] == 334)
 				{
+					if (isset($result['classes'][$n_class]['methods']))
                     if (count($result['classes'][$n_class]['methods']) == 0){
                         // добавл€ем как статическое свойство, все равно эффект тот же при отображении
                         $result['classes'][$n_class]['properties'][] =
@@ -676,7 +681,7 @@ class PHPSyntax {
                     if ($index_skoba == 0 && $index_skoba2 == 0) {
                         $type = '';
                         
-                        for ($k=1; $k < 7; $k++)
+                        for ($k = 1; $k < 7; $k++)
 						{
                             if ($syn->tokens[$i+$k][0] == T_NEW)
 							{

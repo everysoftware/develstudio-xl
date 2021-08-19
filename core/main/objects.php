@@ -969,26 +969,24 @@ function c_Alias($org, $alias){
     $GLOBALS['__OBJ_ALIAS'][$org][] = $alias;
 }
 
-function c($str, $check_thread = true){
-    
-	    if ( $check_thread && isset ($GLOBALS['THREAD_SELF']) )
-		    return new ThreadDebugClass($str);
-	    
-	    if (is_numeric($str))
+function c ($str, $check_thread = true)
+{
+	if ($check_thread && isset ($GLOBALS['THREAD_SELF']))
+		return ThreadObjectReceiver::c($str);
+
+	if (is_numeric($str))
 		return _c($str, $check_thread);
-    
-	    if (isset($GLOBALS['__OBJ_ALIAS'])){
-		    foreach ($GLOBALS['__OBJ_ALIAS'] as $org=>$alias){
-				$str = str_ireplace($alias, $org, $str);
-		    }
-	    }
-    
-	    $res = findComponent($str);
-	    if ( !$res ){
-		return new DebugClass($str);
-	    }
+
+	if (isset($GLOBALS['__OBJ_ALIAS']))
+		foreach ($GLOBALS['__OBJ_ALIAS'] as $org => $alias)
+			$str = str_ireplace($alias, $org, $str);
+
+	$res = findComponent($str);
 	
-    $result = asObject($res,rtii_class($res->self));
+	if (!$res)
+		return new DebugClass($str);
+	
+    $result = asObject($res, rtii_class($res->self));
     
     return $result;
 }

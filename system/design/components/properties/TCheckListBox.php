@@ -4,18 +4,7 @@ $result = array();
 				  
 $result[] = array('CAPTION'=>t('Checked Items'), 'PROP'=>'checkedItems');
 				  
-PropertiesList::add('Items', &$result);
-PropertiesList::add('DefaultVisual', &$result);
- 
-
-$result[] = array(
-                  'CAPTION'=>t('Align'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'align',
-                  'VALUES'=>array('alNone', 'alTop', 'alBottom', 'alLeft', 'alRight', 'alClient', 'alCustom'),
-                   'ADD_GROUP'=>true
-                  );
-
+addDefProp('Items', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('List'),
@@ -23,7 +12,7 @@ $result[] = array(
                   'PROP'=>'text',
                   );
 				  
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Auto Complete'),
@@ -66,13 +55,9 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'parentColor',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Parent Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentShowHint',
-                  );
+addDefProp ('Hint', &$result);
 				  // parentBackground doesn't exist
-PropertiesList::add ('Bevel', &$result);
+addDefProp ('Bevel', &$result);
 $result[] = array(
                   'CAPTION'=>t('Columns'),
                   'TYPE'=>'number',
@@ -99,5 +84,6 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+addDefProp('DefaultVisual', &$result);
 
 return $result;

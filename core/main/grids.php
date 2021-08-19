@@ -1,12 +1,19 @@
 <?
 
 /*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
+/*
   
   PHP SoulEngine
-  SoulStream (c) 2019
+  SoulStream (c) 2010
   
-  ver 1.0.4
-  23/01/2019
+  ver 1.0.3
+  21/12/2009
   
   Grid Library
   

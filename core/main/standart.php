@@ -402,7 +402,6 @@ class TProgressBar extends TControl
 			$this->abackgroundColor = 0xE6E6E6;
 			$this->acolor = 0x25B006;
 		}
-
 	}
 	
 	
@@ -450,7 +449,6 @@ class TProgressBar extends TControl
 	}
 	
 	// костыль для фикса изменения ориентации у Прогресс-бара
-	// by MrCloudCraft...
 	public function set_type($v)
 	{
 		$type = constant($this->orientation);
@@ -477,8 +475,7 @@ class TProgressBar extends TControl
 
 		$this->API()->SetWindowTheme($this->handle, '', '');
 		$this->perform(0x0409, 0, $v);
-		
-		// _c($this->owner)->caption = 'sasasas';
+
 	}
 	
 	// Установка цвета заднего фона

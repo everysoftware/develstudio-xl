@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Minimal size'),
                   'TYPE'=>'number',
@@ -41,12 +39,7 @@ $result[] = array(
                   'VALUES'=>array('rsLine', 'rsNone', 'rsPattern', 'rsUpdate'),
                   'ADD_GROUP'=>true,
                   );
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-
+addDefProp ('Hint', &$result);
+addDefProp('DefaultVisual', &$result);
 
 return $result;

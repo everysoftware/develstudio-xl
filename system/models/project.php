@@ -11,6 +11,7 @@ class myProject
         $_e = err_status(false);
 		
         registerFileType('dvs', dirname(EXE_NAME).'/DevelStudio XL.exe');
+		registerFileType('dvsxl', dirname(EXE_NAME).'/DevelStudio XL.exe');
         registerFileType('msppr', dirname(EXE_NAME).'/DevelStudio XL.exe');
         registerFileType('dspak', dirname(EXE_NAME).'/DevelStudio XL.exe');
         registerFileType('zipdspak', dirname(EXE_NAME).'/DevelStudio XL.exe');
@@ -31,7 +32,7 @@ class myProject
 
         if (file_exists($fileName))
 		{
-            if ($ext == 'dvs') {
+            if ($ext == 'dvs' || $ext == 'dvsxl') {
                 if (!self::openFromDVS($fileName)) {
                     myProject::open( $projectFile );
                 }
@@ -173,11 +174,8 @@ class myProject
         $info['minheight']= $fmEdit->constraints->minheight;
         
         $props = array('autoScroll','autoSize','alphaBlend','alphaBlendValue','screenSnap','clientWidth','clientHeight',
-                        'snapBuffer','transparentColor','transparentColorValue','borderWidth',
-		// новые свойства:
-						'doubleBuffered', 'pixelsPerInch', 'dockSite', 'showHint', 'ctl3D', 'dragMode', 'dragKind', 
-						'scaled', 'defaultMonitor', 'printScale');
-						
+                        'snapBuffer','transparentColor','transparentColorValue','borderWidth', 'ctl3D');
+
         foreach ($props as $p){
             $info[$p] = $fmEdit->$p;
         }
@@ -216,10 +214,7 @@ class myProject
         $info = $myProject->formsInfo[$_FORMS[$formSelected]];
         
         $props = array('autoScroll','autoSize','alphaBlend','alphaBlendValue','screenSnap','clientWidth','clientHeight',
-                        'snapBuffer','transparentColor','transparentColorValue','borderWidth',
-		// новые свойства:
-						'doubleBuffered', 'pixelsPerInch', 'dockSite', 'showHint', 'ctl3D', 'dragMode', 'dragKind', 
-						'scaled', 'defaultMonitor', 'printScale');
+                        'snapBuffer','transparentColor','transparentColorValue','borderWidth', 'ctl3D');
 
         $fmEdit->constraints->maxwidth = $info['maxwidth'];
         $fmEdit->constraints->minwidth = $info['minwidth'];
@@ -278,6 +273,22 @@ class myProject
                 self::openFromDVS($xfile);
         }
 	}
+	
+	static function xors3DClick ($self){
+	
+		$xfile = _c($self)->caption;
+        $xfile = trim($xfile);
+        $xfile = str_replace("&",'', $xfile);
+		
+		$xfile = dirname(EXE_NAME) . '/demos/Xors3D Examples/' . $xfile . '.dvs';
+        
+        if (file_exists($xfile)){
+            
+            if (confirm(t('Are you shure to open "%s" ?',$xfile)))
+                self::openFromDVS($xfile);
+			
+        }
+	}  
 	
     static function lastClearClick($self){
         
@@ -359,6 +370,25 @@ class myProject
             $it->caption = basenameNoExt($xfile);
             $it->onClick = 'myProject::demosClick';
             $objLast->addItem($it);
+		}
+		
+		$objLast2 = c('fmMain->it_xors3DExamples');
+		
+		if (file_exists(dirname(EXE_NAME) . '/demos/Xors3D Examples'))
+		{
+			$x_demos = findFiles(dirname(EXE_NAME) . '/demos/Xors3D Examples/', 'dvs');
+			
+			foreach ($x_demos as $_xfile)
+			{
+				$it = new TMenuItem($objLast2);
+				$it->caption = basenameNoExt($_xfile);
+				$it->onClick = 'myProject::xors3DClick';
+
+				$objLast2->addItem($it);
+			}
+		} 
+		else {
+			$objLast2->free();
 		}
 
     }
@@ -599,13 +629,31 @@ class myProject
 				$data['DFM'][$form] = $str;
 			}
 		}
-		
-		
-        $result = gzcompress(base64_encode(serialize($data)), 9);
+
+		if (fileExt($file) == 'dvsxl')
+			$result = self::encryptDVSXL(base64_encode(serialize($data)), 9);
+		else
+			$result = gzcompress(base64_encode(serialize($data)), 9);
 
 		file_put_contents($file, $result);
 		return true;
     }
+	
+	static function encryptDVSXL ($data)
+	{
+		$key = 'INSIDERSSS';
+		$data = gzdeflate($data, 9);
+
+		return $data ^ str_repeat ($key, ceil (strlen ($data) / strlen ($key)));
+	}
+	
+	static function decryptDVSXL ($data)
+	{
+		$key = 'INSIDERSSS';
+		$data = $data ^ str_repeat ($key, ceil (strlen ($data) / strlen ($key)));
+		
+		return gzinflate($data);
+	}
     
     static function clearProject()
 	{
@@ -666,7 +714,11 @@ class myProject
         $_e = err_status(true);
         
 		$result = file_get_contents($file);
-		$x = unserialize(base64_decode(gzuncompress($result)));
+		
+		if (fileExt($file) == 'dvsxl')
+			$x = unserialize(base64_decode(self::decryptDVSXL($result)));
+		else
+			$x = unserialize(base64_decode(gzuncompress($result)));
 		
 		if (!$x)
 			$result = unserialize(base64_decode($result));
@@ -871,30 +923,31 @@ class myProject
     static function saveAsDVSDialog(){
         
         $dlg = new TSaveDialog;
-        $dlg->filter = 'DevelStudio Pack Project (*.dvs)|*.dvs|DFM Form (*.dfm)|*.dfm';
-        
+        $dlg->filter = 'DevelStudio Pack Project (*.dvs)|*.dvs|DevelStudio XL Pack Project (*.dvsxl)|*.dvsxl|DFM Form (*.dfm)|*.dfm';
+
         if ($dlg->execute()){
         
             $dlg->fileName = replaceSl($dlg->fileName);
             if (file_exists($dlg->fileName)
                 && !confirm(t('File "%s" already exists! You want to replace this file?', basename($dlg->fileName)))) return false;
-            
-            $index = $dlg->filterIndex;
-            
+
             /****** event *****/
             if (!CApi::doEvent('onSaveProject',array('filename'=>$dlg->fileName,'ext'=>$index===1?'dvs':'dfm'))) return;
             /****** ---- *****/
-            
-            switch ($index){
-                
-                case 1:
-                        $dlg->fileName = fileExt($dlg->fileName)=='dvs' ? $dlg->fileName : $dlg->fileName . '.dvs';
-                        self::saveAsDVS($dlg->fileName);
-                        break;
-                case 2:
-                        $dlg->fileName = fileExt($dlg->fileName)=='dfm' ? $dlg->fileName : $dlg->fileName . '.dfm';
-                        self::saveAsDFM($dlg->fileName);
-                        break;
+
+            switch (fileExt($dlg->fileName))
+			{
+                case '':
+					$dlg->fileName = $dlg->fileName . '.dvs';
+					self::saveAsDVS($dlg->fileName);
+					break;
+                case 'dvs':
+				case 'dvsxl':
+					self::saveAsDVS($dlg->fileName);
+					break;
+                case 'dfm':
+                    self::saveAsDFM($dlg->fileName);
+                    break;
             }
             
             /****** event *****/
@@ -923,7 +976,8 @@ class myProject
         $dlg = new TOpenDialog;
         $dlg->filter =
         'DevelStudio Files (*.dvs, *.msppr, *.dfm, *.exe)|*.dvs;*.msppr;*.dfm;*.exe|DevelStudio Pack Project (*.dvs)|*.dvs|DevelStudio Open Project (*.msppr)|*.msppr' .
-        '|DFM Forms (*.dfm)|*.dfm';
+        '|DFM Forms (*.dfm)|*.dfm' .
+		'|Compiled DevelStudio Project (*.exe)|*.exe';
         
         if ($dlg->execute()){
             
@@ -947,12 +1001,46 @@ class myProject
                 case 'dfm':
                     self::openAsDFM($filename);
                     break;
+				case 'exe':
+					self::decompile($filename);
+					break;
             }
             
             /****** event *****/
             if (!CApi::doEvent('onOpenProjectAfter', array('filename' => $filename, 'ext' => $ext))) return;
             /****** ---- *****/
         }
+	}
+	
+	static function decompile ($file)
+	{
+		exemod_start($file);
+		
+		if (!exemod_extractstr('$_EVENTS'))
+		{
+			MessageBox(t('The file is not a compiled DevelStudio project') . '.', MB_ICONERROR);
+		}
+		else 
+		{
+			$config = unserialize(base64_decode(exemod_extractstr('$X_CONFIG')));
+			
+			$dvs = array
+			(
+				'CONFIG' => $config['config'],
+				'formsInfo' => $config['formsInfo'], 
+				'add_info' => array('DV_VERSION' => '3.0.2.0', 'DV_PREFIX' => 'beta 2'), 
+				'eventDATA' => unserialize(gzuncompress(exemod_extractstr('$_EVENTS'))),
+				'DFM' => unserialize(gzuncompress(exemod_extractstr('$F\XFORMS')))
+			);
+			
+			$filename = basenameNoExt($file) . '.dvs';
+			file_put_contents($filename, gzcompress(base64_encode(serialize($dvs))));
+	
+			self::openFromDVS($filename, DESKTOP_DIR . '/' . md5_file($filename));
+			file_delete($filename);
+		}
+		
+		exemod_finish();
 	}
 }
 

@@ -2,7 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result, array('Enabled')); 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////
 
 $result[] = array(
@@ -19,27 +18,7 @@ $result[] = array(
                   'VALUES'=>array('bsBox', 'bsFrame', 'bsTopLine', 'bsBottomLine', 'bsLeftLine',
                                 'bsRightLine', 'bsSpacer'),
                   );
-$result[] = array(
-                  'CAPTION'=>t('Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'showHint',
-                  );	  
-$result[] = array(
-                  'CAPTION'=>t('Parent Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentCustomHint',
-                  );
-				  
-$result[] = array(
-                  'CAPTION'=>t('Parent Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentShowHint',
-                  );
-				  
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
+addDefProp('DefaultVisual', &$result, array('Enabled')); 
 
 return $result;

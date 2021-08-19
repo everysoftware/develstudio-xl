@@ -39,9 +39,10 @@ if (!defined('IS_APPLICATION_START'))
     if (!EMULATE_DVS_EXE)
 	{
         $APPLICATION->title = 'DevelStudio XL';
-	
-        $fmLogoin = TForm::loadFromFile ('dfm\\uLogoin');
+
+		$fmLogoin = TForm::loadFromFile ('dfm\\uLogoin');
 		c('fmLogoin->ver')->caption = DV_PREFIX;
+
         $fmLogoin->show();
         
         $GLOBALS['APPLICATION']->processMessages();
@@ -66,13 +67,13 @@ if (!defined('IS_APPLICATION_START'))
     
     if (!EMULATE_DVS_EXE)
 	{ 
+		TForm::loadFromFile('dfm\uRunDebug', true);
+
 		TForm::loadFromFile('dfm\uListEditor'); // новый диалог...
         TForm::loadFromFile('dfm\uedt_Text');
         TForm::loadFromFile('dfm\uedt_EventTypes');
         TForm::loadFromFile('dfm\uInputText');
-		TForm::loadFromFile('dfm\uReplaceDialog',true);
-		
-        TForm::loadFromFile('dfm\uFindDialog',true);
+		TForm::loadFromFile('dfm\uFindDialog',true);
 
 		TForm::loadFromFile('dfm\uSynSettings', true);
         TForm::loadFromFile('dfm\uPHPEditor', true);
@@ -84,7 +85,6 @@ if (!defined('IS_APPLICATION_START'))
         TForm::loadFromFile('dfm\uMSBCreator',true);
 		
         TForm::loadFromFile('dfm\uFormProperties');
-        TForm::loadFromFile('dfm\uPHPModules');
         TForm::loadFromFile('dfm\uBuildProgram'); 
         TForm::loadFromFile('dfm\uOptionBuild',true);
         
@@ -96,7 +96,7 @@ if (!defined('IS_APPLICATION_START'))
         TForm::loadFromFile('dfm\uFindError', true);
         TForm::loadFromFile('dfm\uAbout', true);
 		
-		c('fmAbout->ver')->caption = DV_PREFIX;
+		// c('fmAbout->ver')->caption = DV_PREFIX;
     }
     
     if (!EMULATE_DVS_EXE)
@@ -126,10 +126,10 @@ if (!defined('IS_APPLICATION_START'))
         
         loader::model('actions');
         Localization::localApplication();
-
+		
         myProject::openLsProject ();
-
-        $fmLogoin->free();
+		
+		$fmLogoin->free();
     }
    
     if (!EMULATE_DVS_EXE)

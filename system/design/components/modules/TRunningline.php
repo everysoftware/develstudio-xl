@@ -1,10 +1,5 @@
 <?php
 
-/*
-	TRunningline 
-	Recoded by MrCloudCraft
-*/
-
 class TRunningline extends TLabel 
 {
     public $class_name_ex = __CLASS__;

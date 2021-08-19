@@ -2,8 +2,7 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -64,11 +63,7 @@ $result[] = array(
                   'VALUES'=>array('bsNone', 'bsSingle'),
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 
-
+addDefProp('DefaultVisual', &$result);
 return $result;

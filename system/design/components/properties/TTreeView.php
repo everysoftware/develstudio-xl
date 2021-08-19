@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array('CAPTION'=>t('Images'), 'PROP'=>'images', 'CLASS'=>'TImageList');
 $result[] = array('CAPTION'=>t('Item Selected'), 'PROP'=>'itemSelected');
 $result[] = array('CAPTION'=>t('Absolute Index'), 'PROP'=>'absIndex');
@@ -21,7 +19,7 @@ $result[] = array(
                   'PROP'=>'changeDelay',
                   );
 				  
-PropertiesList::add('Font', &$result);
+addDefProp('Font', &$result);
 
 
 $result[] = array(
@@ -91,11 +89,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'showButtons',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'showHint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Show Lines'),
                   'TYPE'=>'check',
@@ -120,11 +114,6 @@ $result[] = array(
                   'PROP'=>'toolTips',
                   );
 $result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-$result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
                   'PROP'=>'tabOrder',
@@ -134,5 +123,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Skinization'),
                   'TYPE'=>'check',
@@ -55,11 +53,8 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'smooth',
                   );
+addDefProp ('Hint', &$result);
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp('DefaultVisual', &$result);
 
 return $result;

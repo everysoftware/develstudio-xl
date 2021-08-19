@@ -9,7 +9,7 @@ $result[] = array(
                   'PROP'=>'device',
                   'VALUES'=>array('fdScreen', 'fdPrinter', 'fdBoth'),
                   );
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Min Font size'),
                   'TYPE'=>'number',

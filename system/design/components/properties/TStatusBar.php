@@ -9,8 +9,7 @@ $result[] = array(
                   'PROP'=>'simpleText',
                   );
 
-PropertiesList::add ('Font', &$result);
-PropertiesList::add('DefaultVisual', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Auto Hint'),
@@ -25,5 +24,6 @@ $result[] = array(
                   'PROP'=>'useSystemFont',
                   );
 
+addDefProp ('DefaultVisual', &$result);
 
 return $result;

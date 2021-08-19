@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
@@ -11,9 +9,19 @@ $result[] = array(
                   'UPDATE_DSGN'=>1,
                   );
 				  
-PropertiesList::add ('Font', &$result);
-PropertiesList::add ('Color', &$result);
+addDefProp ('Font', &$result);
 
+$result[] = array(
+	  'CAPTION'=>t('Color'),
+	  'TYPE'=>'color',
+	  'PROP'=>'color',
+	  );
+$result[] = array(
+	  'CAPTION'=>t('Parent Color'),
+	  'TYPE'=>'check',
+	  'PROP'=>'parentColor',
+	  );
+	  
 $result[] = array(
                   'CAPTION'=>t('Auto Size'),
                   'TYPE'=>'check',
@@ -43,25 +51,15 @@ $result[] = array(
                   'PROP'=>'wordWrap',
                   );
 				  
-PropertiesList::add ('Bevel', &$result);
-PropertiesList::add ('Drag', &$result);
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Bevel', &$result);
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Show Accel Char'),
                   'TYPE'=>'check',
                   'PROP'=>'ShowAccelChar',
                   'ADD_GROUP'=>true,
                   );
-$result[] = array(
-                  'CAPTION'=>t('Drag Mode'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'dragMode',
-                  'VALUES'=>array('dmManual', 'dmAutomatic'),
-                  );
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

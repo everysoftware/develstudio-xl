@@ -1,13 +1,19 @@
 <?
 
 /*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
+/*
   
   SoulEngine Menu Library
   
-  2018 ver 1.1
+  2009 ver 1.0
   
   Dim-S Software (c) 2009
-  Every Software (c) 2018 (01.04)
   
 */
 

@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Frequency'),
                   'TYPE'=>'number',
@@ -77,12 +75,7 @@ $result[] = array(
                   'PROP'=>'tickStyle',
                   'VALUES'=>array('tsNone', 'tsAuto', 'tsManual'),
                   );
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -93,5 +86,8 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+
+addDefProp('DefaultVisual', &$result);
+
 
 return $result;

@@ -15,12 +15,6 @@ $result[] = array(
                   'INLINE'=>'setFocus ( void )',
                   );
 $result[] = array(
-                  'CAPTION'=>t('Assign Font'),
-                  'PROP'=>'font->assign',
-                  'INLINE'=>'font->assign ( TFont font )',
-                  );
-
-$result[] = array(
                   'CAPTION'=>t('Show'),
                   'PROP'=>'show()',
                   'INLINE'=>'show ( void )',

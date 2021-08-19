@@ -1,15 +1,5 @@
 <?
 
-/*
-  
-  SoulEngine Constant Library
-  
-  2019 ver 0.2
-  
-  Dim-S Software, Every Software(c) 2019
-
-*/
-
 class myVars 
 {
     

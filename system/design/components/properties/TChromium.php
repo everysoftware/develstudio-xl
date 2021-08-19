@@ -2,8 +2,7 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result, array('Enabled', 'Visible'));
-
+      
 $result[] = array(
                   'CAPTION'=>t('Default Encoding'),
                   'TYPE'=>'text',
@@ -14,7 +13,7 @@ $result[] = array(
                   'TYPE'=>'text',
                   'PROP'=>'defaultCSSPath',
                   );                  
-                  
+       
 $result[] = array(
                   'CAPTION'=>t('URL'),
                   'TYPE'=>'',
@@ -201,4 +200,7 @@ $result[] = array(
                   'TYPE'=>'',
                   'PROP'=>'options->developerToolsDisabled',
                   );
+
+ 
+addDefProp('DefaultVisual', &$result);
 return $result;

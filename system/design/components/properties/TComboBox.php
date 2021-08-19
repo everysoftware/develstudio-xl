@@ -2,6 +2,7 @@
 
 $result = array();
 
+addDefProp('Items', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Text'),
@@ -15,9 +16,7 @@ $result[] = array(
                   'PROP'=>'text',
                   );
 				  
-PropertiesList::add ('Font', &$result);
-PropertiesList::add('Items', &$result);
-PropertiesList::add('DefaultVisual', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Item Index'),
@@ -46,7 +45,7 @@ $result[] = array(
                   'VALUES'=>array('csDropDown', 'csSimple', 'csDropDownList', 'csOwnerDrawFixed','csOwnerDrawVariable'),
                   );
 
-PropertiesList::add('Bevel', &$result);				  
+addDefProp('Bevel', &$result);				  
 $result[] = array(
                   'CAPTION'=>t('Max Length'),
                   'TYPE'=>'number',
@@ -88,11 +87,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'sorted',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -103,5 +98,6 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+addDefProp('DefaultVisual', &$result);
 
 return $result;

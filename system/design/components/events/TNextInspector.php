@@ -3,12 +3,6 @@
 $result = array();
 
 $result[] = array(
-                  'CAPTION'=>t('On Change'),
-                  'EVENT'=>'onchange',
-                  'INFO'=>'%func%($self)',
-                  'ICON'=>'onchange',
-                  );
-$result[] = array(
                   'CAPTION'=>t('On Edit'),
                   'EVENT'=>'onEdit',
                   'INFO'=>'%func%($self)',

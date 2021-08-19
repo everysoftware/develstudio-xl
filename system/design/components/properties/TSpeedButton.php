@@ -2,15 +2,13 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('caption'),
                   'TYPE'=>'text',
                   'PROP'=>'caption',
                   );
 				  
-PropertiesList::add ('Font', &$result);
+addDefProp('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Picture'),
@@ -63,27 +61,8 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'transparent',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'showHint',
-                  );
-				  
-$result[] = array(
-                  'CAPTION'=>t('Parent Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentCustomHint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Parent Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentShowHint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 
+addDefProp('DefaultVisual', &$result);
 
 return $result;

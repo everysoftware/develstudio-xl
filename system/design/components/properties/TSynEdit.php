@@ -34,7 +34,24 @@ $result[] = array(
 				  'IS_GUTTER'=>true,
                   );	
 				  
-PropertiesList::add ('GutterFont', &$result);
+$result[] = array(
+	  'CAPTION' => t('font'),
+	  'TYPE' => 'font',
+	  'PROP' => 'gutter->font',
+	  'CLASS' => 'TFont',
+	  'IS_GUTTER'=>true,
+	);
+
+$result[] = array('CAPTION' => t('Font color'), 'TYPE'=>'color', 'PROP' => 'gutter->font->color', 'IS_GUTTER'=>true);
+$result[] = array('CAPTION' => t('Font size'), 'TYPE' => 'number', 'PROP' => 'gutter->font->size', 'IS_GUTTER'=>true);
+$result[] = array('CAPTION' => t('Font height'), 'TYPE' => 'number', 'PROP' => 'gutter->font->height', 'IS_GUTTER'=>true);
+$result[] = array('CAPTION' => t('Font pitch'), 'TYPE' => 'combo', 'PROP' => 'gutter->font->pitch', 'VALUES'=>array('fpDefault','fpVariable', 'fpFixed'), 'IS_GUTTER'=>true);
+$result[] = array('CAPTION' => t('Font orientation'), 'TYPE' => 'number', 'PROP' => 'gutter->font->orientation', 'IS_GUTTER'=>true);
+
+
+$result[] = array('CAPTION' => t('Font style'), 'PROP' => 'gutter->font->style');
+$result[] = array('CAPTION' => t('Font name'), 'PROP' => 'gutter->font->name');
+$result[] = array('CAPTION' => t('Font charset'), 'PROP' => 'gutter->font->charset');
 
 $result[] = array(
                   'CAPTION'=>t('Auto Size'),
@@ -117,10 +134,9 @@ $result[] = array(
 				  'IS_GUTTER'=>true,
 				  );
 				  
-PropertiesList::add('Default', &$result);
-PropertiesList::add('DefaultVisual', &$result);
+addDefProp('Default', &$result);
 
-PropertiesList::add('Items', &$result);
+addDefProp('Items', &$result);
 
 $result[] = array('CAPTION'=>t('CaretY'), 'PROP'=>'CaretY');
 $result[] = array('CAPTION'=>t('CaretX'), 'PROP'=>'CaretX');
@@ -133,49 +149,8 @@ $result[] = array('CAPTION'=>t('IsScrolling').'?', 'PROP'=>'isScrolling');
 	
 $result[] = array('CAPTION'=>t('Chars In Window'),'TYPE'=>'','PROP'=>'charsInWindow');	
 $result[] = array('CAPTION'=>t('Popup Menu'), 'PROP'=>'popupMenu');
-				  
-$result[] = array(
-                  'CAPTION'=>t('Options'),
-                  'TYPE'=>'list',
-                  'PROP'=>'options',
-				  'VALUES'=>array(
-					'eoAltSetsColumnMode',
-					'eoAutoIndent',
-					'eoAutoSizeMaxScrollWidth',
-					'eoDisableScrollArrows',
-					'eoDragDropEditing',
-					'eoDropFiles',
-					'eoEnhanceHomeKey',
-					'eoEnhanceEndKey',
-					'eoGroupUndo',
-					'eoHalfPageScroll',
-					'eoHideShowScrollbars',
-					'eoKeepCaretX',
-					'eoNoCaret',
-					'eoNoSelection',
-					'eoRightMouseMovesCursor',
-					'eoScrollByOneLess',
-					'eoScrollHintFollows',
-					'eoScrollPastEof',
-					'eoScrollPastEol',
-					'eoShowScrollHint',
-					'eoShowSpecialChars',
-					'eoSmartTabDelete',
-					'eoSmartTabs',
-					'eoSpecialLineDefaultFg',
-					'eoTabIndent',
-					'eoTabsToSpaces',
-					'eoTrimTrailingSpaces'
-					),
-				  'ADD_GROUP'=>true,
-                  );
-		
-/* $result[] = array(
-                  'CAPTION'=>t('Overwrite Caret'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'overwriteCaret',
-                  'VALUES'=>array('ctBlock', 'ctHorizontalLine', 'ctHalfBlock', 'ctVerticalLine', 'ctVerticalLine2'),
-                  ); */		
+
+
 $result[] = array(
                   'CAPTION'=>t('Insert Caret'),
                   'TYPE'=>'combo',
@@ -189,13 +164,6 @@ $result[] = array(
                   'VALUES'=>array('smNormal', 'smColumn'),
                   );					  
 $result[] = array(
-                  'CAPTION'=>t('Align'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'align',
-                  'VALUES'=>array('alNone', 'alTop', 'alBottom', 'alLeft', 'alRight', 'alClient', 'alCustom'),
-                   'ADD_GROUP'=>true
-                  );
-$result[] = array(
                   'CAPTION'=>t('Active Line Color'),
                   'TYPE'=>'color',
                   'PROP'=>'activeLineColor',
@@ -207,8 +175,7 @@ $result[] = array(
                   'PROP'=>'alwaysShowCaret',
                   );				  
 
-
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -230,12 +197,7 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'topLine',
                   );
-/*$result[] = array(
-                  'CAPTION'=>t('Hint Mode'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'hintMode',
-				  'VALUES'=>array('shmDefault', 'shmToken')
-                  );*/
+
 $result[] = array(
                   'CAPTION'=>t('Scroll Hint Format'),
                   'TYPE'=>'combo',
@@ -307,9 +269,11 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'maxLength',
                   );
-				  
-PropertiesList::add('TabWidth', &$result);
-
+$result[] = array(
+	  'CAPTION'=>t('Tab Width'),
+	  'TYPE'=>'number',
+	  'PROP'=>'tabWidth',
+	  );
 $result[] = array(
                   'CAPTION'=>t('Max Undo'),
                   'TYPE'=>'number',
@@ -320,20 +284,58 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'extraLineSpacing',
                   );
+addDefProp ('Hint', &$result);
 $result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
+                  'CAPTION'=>t('Tab Order'),
+                  'TYPE'=>'number',
+                  'PROP'=>'tabOrder',
                   );
-				  
-PropertiesList::add('Tab', &$result);
-				  
+$result[] = array(
+                  'CAPTION'=>t('Tab Stop'),
+                  'TYPE'=>'check',
+                  'PROP'=>'tabStop',
+                  );			  
 //////////////////////////////////////////////////////////////////////
-
+				  
+$result[] = array(
+                  'CAPTION'=>t('Options'),
+                  'TYPE'=>'list',
+                  'PROP'=>'options',
+				  'VALUES'=>array(
+					'eoAltSetsColumnMode',
+					'eoAutoIndent',
+					'eoAutoSizeMaxScrollWidth',
+					'eoDisableScrollArrows',
+					'eoDragDropEditing',
+					'eoDropFiles',
+					'eoEnhanceHomeKey',
+					'eoEnhanceEndKey',
+					'eoGroupUndo',
+					'eoHalfPageScroll',
+					'eoHideShowScrollbars',
+					'eoKeepCaretX',
+					'eoNoCaret',
+					'eoNoSelection',
+					'eoRightMouseMovesCursor',
+					'eoScrollByOneLess',
+					'eoScrollHintFollows',
+					'eoScrollPastEof',
+					'eoScrollPastEol',
+					'eoShowScrollHint',
+					'eoShowSpecialChars',
+					'eoSmartTabDelete',
+					'eoSmartTabs',
+					'eoSpecialLineDefaultFg',
+					'eoTabIndent',
+					'eoTabsToSpaces',
+					'eoTrimTrailingSpaces'
+					),
+                  );
 
 $result[] = array('CAPTION'=>t('selStart'), 'PROP'=>'selStart');
 $result[] = array('CAPTION'=>t('selEnd'), 'PROP'=>'selEnd');
 $result[] = array('CAPTION'=>t('selLength'), 'PROP'=>'selLength');
 $result[] = array('CAPTION'=>t('selText'), 'PROP'=>'selText');
+addDefProp('DefaultVisual', &$result);
 
 return $result;

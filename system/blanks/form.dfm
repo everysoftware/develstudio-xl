@@ -18,7 +18,7 @@ object fmEdit: TForm
     'Ojg6ImF2aXNpYmxlIjtiOjA7fX0='
   Align = alNone
   BorderStyle = bsSizeable
-  Caption = 'Form Caption'
+  Caption = 'New Form'
   ClientHeight = 400
   ClientWidth = 504
   Color = $00e6e6e6

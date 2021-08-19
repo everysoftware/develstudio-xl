@@ -2,16 +2,13 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
                   'PROP'=>'caption',
                   'UPDATE_DSGN'=>1,
                   );
-
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Hover Color'),
@@ -72,12 +69,8 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'wordWrap',
                   );
+addDefProp ('Hint', &$result);
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-
+addDefProp('DefaultVisual', &$result);
 
 return $result;

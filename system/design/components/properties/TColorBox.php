@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Auto Drop Down'),
                   'TYPE'=>'check',
@@ -44,7 +42,7 @@ $result[] = array(
 								'cbPrettyNames'),
 				);
 				
-PropertiesList::add ('Font', &$result);
+addDefProp('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Drop Down Count'),
@@ -57,8 +55,19 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'itemHeight',
                   );
+				  
+$result[] = array(
+		  'CAPTION'=>t('Color'),
+		  'TYPE'=>'color',
+		  'PROP'=>'color',
+		  );
 
-PropertiesList::add ('Color', &$result);
+$result[] = array(
+		  'CAPTION'=>t('Parent Color'),
+		  'TYPE'=>'check',
+		  'PROP'=>'parentColor',
+		  );
+				  
 $result[] = array(
                   'CAPTION'=>t('Default Color'),
                   'TYPE'=>'color',
@@ -70,12 +79,15 @@ $result[] = array(
                   'PROP'=>'noneColorColor',
                   );
 				  
-PropertiesList::add ('Bevel', &$result);
+addDefProp('Bevel', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Ctl3D'),
                   'TYPE'=>'check',
                   'PROP'=>'ctl3D',
                   );
-PropertiesList::add ('Hint', &$result);
+addDefProp('Hint', &$result);
+
+addDefProp('DefaultVisual', &$result);
+
 return $result;

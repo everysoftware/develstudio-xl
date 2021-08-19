@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
@@ -15,7 +13,7 @@ $result[] = array(
                   'PROP'=>'editMask',
                   );
 				  
-PropertiesList::add ('Font', &$result);
+addDefProp('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -54,29 +52,7 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'maxLength',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Inner'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelInner',
-                  'VALUES'=>array('bvNone', 'bvLowered', 'bvRaised', 'bvSpace'),
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Outer'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelOuter',
-                  'VALUES'=>array('bvNone', 'bvLowered', 'bvRaised', 'bvSpace'),
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Width'),
-                  'TYPE'=>'number',
-                  'PROP'=>'bevelWidth',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Kind'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelKind',
-				  'VALUES'=>array('bkNone', 'bkTile', 'bkSoft', 'bkFlat'),
-                  );
+addDefProp ('Bevel', &$result);
 $result[] = array(
                   'CAPTION'=>t('Border Style'),
                   'TYPE'=>'combo',
@@ -88,25 +64,7 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'borderWidth',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Drag Kind'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'dragKind',
-                  'VALUES'=>array('dkDrag', 'dkDock'),
-                  );		
-$result[] = array(
-                  'CAPTION'=>t('Drag Mode'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'dragMode',
-                  'VALUES'=>array('dmAutomatic', 'dmManual'),
-                  );		
-
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -117,5 +75,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

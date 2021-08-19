@@ -53,17 +53,10 @@ object fmOptions: TfmOptions
         Height = 13
         Caption = '{min}'
       end
-      object Label5: TLabel
-        Left = 248
-        Top = 104
-        Width = 76
-        Height = 13
-        Caption = '{Backup Count}'
-      end
       object backup_active: TCheckBox
         Left = 16
         Top = 16
-        Width = 105
+        Width = 145
         Height = 17
         Caption = '{Backup Projects}'
         Checked = True
@@ -77,6 +70,7 @@ object fmOptions: TfmOptions
         Height = 21
         TabOrder = 1
         Text = 'backup'
+		Enabled = False
       end
       object backup_interval: TEdit
         Left = 16
@@ -85,14 +79,6 @@ object fmOptions: TfmOptions
         Height = 21
         TabOrder = 2
         Text = '2'
-      end
-      object backup_count: TEdit
-        Left = 248
-        Top = 123
-        Width = 201
-        Height = 21
-        TabOrder = 3
-        Text = '3'
       end
     end
     object TabSheet1: TTabSheet

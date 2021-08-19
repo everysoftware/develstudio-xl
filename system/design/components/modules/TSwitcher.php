@@ -1,228 +1,191 @@
-<?
+<?php
 
-if( !class_exists('resize') ) // fix bug sp.
+/**
+ * TSwitcher 3.0
+ * 
+ * @package TSwitcher
+ * @version 3.0
+ * @authors РЎС‚Р°СЃРµРІРёС‡ РРІР°РЅ <https://vk.com/magic.breeze> Рё РџРѕРґРІРёСЂРЅС‹Р№ РќРёРєРёС‚Р° <https://vk.com/technomindlp>
+ * 
+ * РЎРїРµС†РёР°Р»СЊРЅРѕ РґР»СЏ Every Software Рё Enfesto Studio Group
+ * 
+ * @link https://vk.com/evsoft
+ * @link https://vk.com/hphp_convertation
+ */
+
+class TSwitcher extends TShape
 {
-	class resize{ 
-		static $objects = array(); 
-		static $speed = 15; 
-		static function resize_object($obj, $params=false) 
-		{
-			if(!$params) $params = array();
-			$pars = array('x', 'y', 'w', 'h', 'func', 'speed', 'time');
-			$s = 7;
-			for($i=0;$i<$s;++$i)
-			{
-				if(!isset($params[$pars[$i]])) $params[$pars[$i]] = false;
-			}
-			if($params['time']!==false) $params['time'] += microtime(1);
-			$sides = array($params['x'], $params['y'], $params['w'], $params['h']);
-			resize::$objects[$obj->self] = array($sides, $params['func'], $params['speed'], $params['time']); 
-		} 
-		static function set_speed($i)
-		{ 
-			resize::$speed = $i; 
-		} 
-		static function get_speed() 
-		{ 
-			return resize::$speed; 
-		} 
-		static function tick() 
-		{ 
-			$objs = &resize::$objects; 
-			$size = count($objs); 
-			if($size>0)
-			{ 
-				$m = microtime(1);
-				foreach($objs as $self=>$data) 
-				{ 
-					list($sides, $func, $speed, $time) = $data; 
-					$sname = array('Left', 'Top', 'Width', 'Height');
-
-					$s = 4;
-					if( $time !== false )if( $time > $m ) continue;
-					
-					for($i=0;$i<$s;++$i)
-					{
-						$sidetmp[$i] = gui_propGet($self, $sname[$i]);
-						$remp[$i] = resize::eval_formule($sidetmp[$i], $sides[$i], $speed);
-					}
-					
-					if($remp[0]===false && $remp[1]===false && $remp[2]===false && $remp[3]===false) 
-					{ 
-						unset($objs[$self]);
-						for($i=0;$i<$s;++$i)
-						{
-							if($sides[$i]!==false) gui_propSet($self, $sides[$i], $sides[$i]);
-						}
-						if($func!==false && is_callable($func) ) $func($self); 
-					} 
-					else 
-					{
-						for($i=0;$i<$s;++$i)
-						{
-							if($remp[$i]!==false) gui_propSet($self,$sname[$i],$sidetmp[$i]+$remp[$i]);
-						}
-					} 
-				} 
-			} 
-		}
-		static function syncfunc()
-		{
-		
-		}
-		private static function eval_formule($x, $y, $speed=false) 
-		{ 
-			if($x===false || $y===false) return false; 
-			if($speed===false) $speed = resize::$speed; 
-			$remp = ($y-$x)/100*resize::$speed; 
-			if($remp==0) return false; 
-			return $remp>0?ceil($remp):floor($remp); 
-		} 
-	} 
-	setTimer(5, 'resize::tick();'); 
-}
-
-class TSwitcher extends TShape {
-	
 	public $class_name_ex = __CLASS__;
+	public $switcher;
+
+	public static $switchers = array ();
+
+	public function __construct ($owner = nil, $init = true, $self = nil)
+	{
+		parent::__construct ($owner, $init, $self);
+
+		if ($init)
+		{
+			$this->brushColor 	 = 16777215;
+			$this->penColor 	 = 15329769;
+			$this->enabledColor  = 7457838;
+			$this->disabledColor = 3951847;
+		}
+	}
+
+	public function set_onMouseUp ($v)
+	{
+		event_set($this->self, 'onMouseUp', __CLASS__ . '::onMouseUp');
+
+		$this->fMouseUp = $v;
+	}
 	
-	public function __initComponentInfo(){
+	public function set_onMouseDown ($v)
+	{
+		event_set($this->self, 'onMouseDown', __CLASS__ . '::onMouseDown');
+
+		$this->fMouseDown = $v;
+	}
+	
+	public function set_onMouseMove ($v)
+	{
+		event_set($this->self, 'onMouseMove', __CLASS__ . '::onMouseMove');
+
+		$this->fMouseMove = $v;
+	}
+	
+	public function set_onMouseEnter ($v)
+	{
+		event_set($this->self, 'onMouseEnter', __CLASS__ . '::onMouseEnter');
+
+		$this->fMouseEnter = $v;
+	}
+	
+	public function set_onMouseLeave ($v)
+	{
+		event_set($this->self, 'onMouseLeave', __CLASS__ . '::onMouseLeave');
+
+		$this->fMouseLeave = $v;
+	}
+	
+	public function __initComponentInfo ()
+	{
+		parent::__initComponentInfo();
 		
-		$shape = new TShape($this->parent);
+		$this->fMouseUp = event_get($this->self, 'onMouseUp');
+		$this->fMouseDown = event_get($this->self, 'onMouseDown');
+		$this->fMouseMove = event_get($this->self, 'onMouseMove');
+		$this->fMouseLeave = event_get($this->self, 'onMouseLeave');
+		$this->fMouseEnter = event_get($this->self, 'onMouseEnter');
+		
+		event_set($this->self, 'onMouseUp', __CLASS__ . '::onMouseUp');
+		event_set($this->self, 'onMouseDown', __CLASS__ . '::onMouseDown');
+		event_set($this->self, 'onMouseMove', __CLASS__ . '::onMouseMove');
+		event_set($this->self, 'onMouseLeave', __CLASS__ . '::onMouseLeave');
+		event_set($this->self, 'onMouseEnter', __CLASS__ . '::onMouseEnter');
+		
+		$shape = new TShape ($this->parent);
 		$shape->parent = $this->parent;
+
 		$shape->x = $this->x;
 		$shape->y = $this->y;
-		$shape->w = $this->w / 2;
+		$shape->w = (int)($this->w / 2);
 		$shape->h = $this->h;
+
 		$shape->brushColor = $this->disabledColor;
-		$shape->penColor = 15329769;
-		$shape->name = $this->name . "SW";
-		
-		$shape->create();
-		
-		event_set($this->self, 'onMouseUp', 'TSwitcher::onMouseUp');
-		event_set($shape->self, 'onMouseUp', 'TSwitcher::onMouseUpSwitch');
-		
-		if ($this->smoothness){
-			if (!class_exists("resize")){
-				$this->smoothness = false;
-				alert("Для плавного переключения необходимо подключить класс Resizer.");
-			}
-		}
-		
-		if ($this->switched){
-			$shape->x = $shape->x + $shape->w;
+		$shape->penColor   = 15329769;
+
+		event_set ($shape->self, 'onMouseUp', __CLASS__  . '::onMouseUp');
+		event_set ($shape->self, 'onMouseDown', __CLASS__  . '::onMouseDown');
+		event_set ($shape->self, 'onMouseMove', __CLASS__  . '::onMouseMove');
+		event_set ($shape->self, 'onMouseEnter', __CLASS__  . '::onMouseEnter');
+		event_set ($shape->self, 'onMouseLeave', __CLASS__  . '::onMouseLeave');
+
+		if ($this->switched)
+		{
+			$shape->x = $this->x + $this->w - $shape->w;
 			$shape->brushColor = $this->enabledColor;
 		}
+
+		$this->switcher = $shape;
 		
+		self::$switchers[$shape->self] = &$this;
+		self::$switchers[$this->self]  = &$this;
+
+		setTimer (20, '
+
+			$switcher = TSwitcher::$switchers['. $this->self .'];
+
+			$switcher->switcher->y = $switcher->y;
+			$switcher->switcher->w = (int)($switcher->w / 2);
+			$switcher->switcher->h = $switcher->h;
+
+			if ($switcher->smoothness)
+				$switcher->switcher->x += ceil (($switcher->switched ?
+						$switcher->x + $switcher->w - $switcher->switcher->w - $switcher->switcher->x :
+						$switcher->x - $switcher->switcher->x) / 2);
+
+			else $switcher->switcher->x = $switcher->switched ?
+					$switcher->x + $switcher->w - $switcher->switcher->w :
+					$switcher->x;
+
+		');
+
+		$shape->visible = $this->visible;
+		$shape->enabled = $this->enabled;
+		$shape->hint = $this->hint;
+		$shape->showHint = $this->showHint;
+		
+		$shape->cursor = $this->cursor;
 	}
-	
-	public function __construct($owner = nil, $init = true, $self = nil){
-		parent::__construct($owner, $init, $self);
+
+	public static function onMouseUp ($self, $button, $shift, $x, $y)
+	{
+		$switcher = self::$switchers[$self];
 		
-		if ($init){
-			$this->brushColor = 16777215;
-			$this->penColor = 15329769;
-			$this->enabledColor = 7457838;
-			$this->disabledColor = 3951847;
-		
-		}
-	}
-	
-	public static function onMouseUp($self){
-		$switch = c($self);
-		$switchShape = c($switch->name . "SW");
-		
-		if ($switch->smoothness){
-			if (!class_exists("resize")){
-				$switch->smoothness = false;
-				alert("Для плавного переключения необходимо подключить класс Resizer.");
-				
-				if ($switch->switched){
-					$switchShape->x = $switch->x;
-					$switchShape->brushColor = $switch->disabledColor;
-					$switch->switched = false;
-				} else {
-					$switchShape->x = $switch->x + $switchShape->w;
-					$switchShape->brushColor = $switch->enabledColor;
-					$switch->switched = true;
-				}
-			} else {
-				if ($switch->switched){
-					resize::resize_object($switchShape, array("x" => $switch->x));
-					$switchShape->brushColor = $switch->disabledColor;
-					$switch->switched = false;
-				} else {
-					resize::resize_object($switchShape, array("x" => $switch->x + $switchShape->w));
-					$switchShape->brushColor = $switch->enabledColor;
-					$switch->switched = true;
-				}
-			}
-		
-		} else {
-			if ($switch->switched){
-				$switchShape->x = $switch->x;
-				$switchShape->brushColor = $switch->disabledColor;
-				$switch->switched = false;
-			} else {
-				$switchShape->x = $switch->x + $switchShape->w;
-				$switchShape->brushColor = $switch->enabledColor;
-				$switch->switched = true;
-			}
-			
+		if ($button === 0)
+		{
+			$switcher->switcher->brushColor = $switcher->switched ?
+				$switcher->disabledColor : $switcher->enabledColor;
+
+			$switcher->switched = !$switcher->switched;
 		}
 		
+		if ($switcher->fMouseUp)
+			call_user_func_array($switcher->fMouseUp, array($switcher->self, $button, $shift, $x, $y));
 	}
 	
-	public static function onMouseUpSwitch($self){
-		 $name = str_replace("SW", null, c($self)->name);
-		//$name = substr(c($self->name), 2);
-		$switch = c($name);
-		$switchShape = c($self);
+	public static function onMouseDown ($self, $button, $shift, $x, $y)
+	{
+		$switcher = self::$switchers[$self];
 		
-		if ($switch->smoothness){
-			if (!class_exists("resize")){
-				$switch->smoothness = false;
-				alert("Для плавного переключения необходимо подключить класс Resizer.");
-				
-				if ($switch->switched){
-					$switchShape->x = $switch->x;
-					$switchShape->brushColor = $switch->disabledColor;
-					$switch->switched = false;
-				} else {
-					$switchShape->x = $switch->x + $switchShape->w;
-					$switchShape->brushColor = $switch->enabledColor;
-					$switch->switched = true;
-				}
-			} else {
-				if ($switch->switched){
-					resize::resize_object($switchShape, array("x" => $switch->x));
-					$switchShape->brushColor = $switch->disabledColor;
-					$switch->switched = false;
-				} else {
-					resize::resize_object($switchShape, array("x" => $switch->x + $switchShape->w));
-					$switchShape->brushColor = $switch->enabledColor;
-					$switch->switched = true;
-				}
-			}
-		
-		} else {
-			if ($switch->switched){
-				$switchShape->x = $switch->x;
-				$switchShape->brushColor = $switch->disabledColor;
-				$switch->switched = false;
-			} else {
-				$switchShape->x = $switch->x + $switchShape->w;
-				$switchShape->brushColor = $switch->enabledColor;
-				$switch->switched = true;
-			}
-			
-		}
-		
+		if ($switcher->fMouseDown)
+			call_user_func_array($switcher->fMouseDown, array($switcher->self, $button, $shift, $x, $y));
+	}
+	
+	public static function onMouseMove ($self, $shift, $x, $y)
+	{
+		$switcher = self::$switchers[$self];
+
+		if ($switcher->fMouseMove)
+			call_user_func_array($switcher->fMouseMove, array($switcher->self, $shift, $x, $y));
+	}
+	
+	public static function onMouseEnter ($self)
+	{
+		$switcher = self::$switchers[$self];
+
+		if ($switcher->fMouseEnter)
+			call_user_func_array($switcher->fMouseEnter, array($switcher->self));
+	}
+	
+	public static function onMouseLeave ($self)
+	{
+		$switcher = self::$switchers[$self];
+
+		if ($switcher->fMouseLeave)
+			call_user_func_array($switcher->fMouseLeave, array($switcher->self));
 	}
 }
 
-// add class
-class ozSwitch extends TSwitcher {
-	
-}
+class_alias ('TSwitcher', 'ozSwitch');

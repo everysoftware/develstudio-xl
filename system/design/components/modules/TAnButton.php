@@ -28,11 +28,6 @@ class TAnButton extends TLabel
 		
 		if ($init)
 		{
-			if (!$GLOBALS['APP_DESIGN_MODE'])
-			{
-				$this->__initComponentInfo();
-			}
-			
 			$obj              = $this;
 			$obj->i           = 0;
 			$obj->FourColor   = 11184810;
@@ -41,6 +36,11 @@ class TAnButton extends TLabel
 			$obj->OneColor    = 8026746;
 			$obj->Color       = $obj->FourColor;
 			$obj->transparent = false;
+			
+			if (!$GLOBALS['APP_DESIGN_MODE'])
+			{
+				$this->__initComponentInfo();
+			}
 		}
 	}
 	

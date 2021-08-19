@@ -216,15 +216,17 @@ class myActions {
         $x_line = PHPSyntax::clearSkobki($line);
         foreach ($arrayActions as $name => $action)
 		{
-            if ($action['PREG']){
-                if (preg_match($action['PREG'], $x_line))
-                    return $action;
-            }
+			if (isset($action['PREG']))
+				if ($action['PREG']){
+					if (preg_match($action['PREG'], $x_line))
+						return $action;
+				}
             
-            if ($action['EREG']){
-                if (eregi($action['EREG'],$x_line))
-                    return $action;
-            }
+			if (isset($action['EREG']))
+				if ($action['EREG']){
+					if (eregi($action['EREG'],$x_line))
+						return $action;
+				}
         }
         
         return false;

@@ -103,7 +103,7 @@ class TLinkLabel extends TLabel
 					$x->show();
 				
 			} else {
-				RunLink($obj->link);
+				Run($obj->link);
 			}
 		}
 		

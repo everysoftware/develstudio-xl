@@ -8,8 +8,6 @@ $result[] = array(
                   'PROP'=>'images',
 				  'CLASS'=>'TImageList'
                   );
-				  
-PropertiesList::add('DefaultVisual', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Tabs'),
@@ -17,8 +15,7 @@ $result[] = array(
                   'PROP'=>'text',
                   );
 				  
-PropertiesList::add ('Font', &$result);
-
+addDefProp('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Tab Index'),
@@ -39,7 +36,7 @@ $result[] = array(
                   'CAPTION'=>t('Tab Position'),
                   'TYPE'=>'combo',
                   'PROP'=>'tabPosition',
-                  'VALUES'=>array('tpTop', 'tpBottom', 'tpRight', 'tpLeft'),
+                  'VALUES'=>array('tpTop', 'tpBottom', 'tpLeft', 'tpRight'),
                   );
 $result[] = array(
                   'CAPTION'=>t('Hot Track'),
@@ -73,11 +70,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'scrollOpposite',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -88,4 +81,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+				  
+addDefProp('DefaultVisual', &$result);
+
 return $result;

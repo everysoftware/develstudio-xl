@@ -1,6 +1,5 @@
 <?
 
-
 class ev_fmEditorSettings 
 {
     public static $bColor;
@@ -34,10 +33,16 @@ class ev_fmEditorSettings
     public static function fontSelect($self)
 	{
         $self = _c($self);
-
-        $dlg = new TFontDialog;
-		$dlg->options = 'fdAnsiOnly';
-		$dlg->font->assign ( c('fmPHPEditor->memo')->font );
+		
+		static $dlg;
+		
+		if (!isset($dlg))
+		{
+			$dlg = new TFontDialog;
+			$dlg->options = 'fdAnsiOnly';
+		}
+		
+		$dlg->font->assign (c('fmPHPEditor->memo')->font);
 		
         if ($dlg->execute())
         {
@@ -48,9 +53,6 @@ class ev_fmEditorSettings
 			
             self::$font->caption = $dlg->font->name . ', ' . $dlg->font->size . ' px';
         }
-		
-		$dlg->free();
-		unset($dlg);
     }
 	
     public static function fColorSelect($self, $color)
@@ -85,8 +87,7 @@ class ev_fmEditorSettings
         $highlight = self::getHighlight();
         c('fmEditorSettings->c_config')->text = $highlight;
 		c('fmPHPEditor->SynPHPSyn')->saveToArray($arr);
-        // c('fmEditorSettings->c_config')->itemIndex = -1;
-		
+
 		foreach($highlight as $name)
 		{
 			$file = DS_USERDIR.'/highlight/'.$name.'.ini';
@@ -139,24 +140,31 @@ class ev_fmEditorSettings
 		
 		c('fmPHPEditor->SynPHPSyn')->loadFromArray($arr);
 		c('fmPHPEditor->memo')->color = $synColor;
-		c('fmPHPEditor->memo')->gutter->color = $synColor;
+		
 		c('fmPHPEditor->memo')->gutter->font->name = $ex[0];
 		c('fmPHPEditor->memo')->gutter->font->size = $ex[1];
 		c('fmPHPEditor->memo')->font->name = $ex[0];
 		c('fmPHPEditor->memo')->font->size = $ex[1];
-		
+
+		// Определение темы подсветки
 		if ($synColor == clWhite || abs($synColor) == 16382457 || abs($synColor) == 16121086)
 		{
 			c('fmPHPEditor->memo')->activeLineColor = 15790320;
+			c('fmPHPEditor->memo')->gutter->color = 15000804;
+
 			$evalMemo->activeLineColor = 15790320;
-		} 
-		else {
+			$evalMemo->gutter->color = 15000804;
+		}
+		else
+		{
 			c('fmPHPEditor->memo')->activeLineColor = 4144959;
+			c('fmPHPEditor->memo')->gutter->color = $synColor;
+			
 			$evalMemo->activeLineColor = 4144959;
+			$evalMemo->gutter->color = $synColor;
 		}
 
 		$evalMemo->color = $synColor;
-		$evalMemo->gutter->color = $synColor;
 	}
     
     public static function deleteHighlight($name)

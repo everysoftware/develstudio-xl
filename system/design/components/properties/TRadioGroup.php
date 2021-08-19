@@ -2,8 +2,7 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-PropertiesList::add('Items', &$result);
+addDefProp('Items', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Items'),
@@ -20,7 +19,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'color',
                   );				  
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Ctl3D'),
@@ -37,12 +36,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'parentColor',
                   );
-				  
-$result[] = array(
-                  'CAPTION'=>t('Parent Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentShowHint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Item Index'),
                   'TYPE'=>'number',
@@ -52,16 +46,6 @@ $result[] = array(
                   'CAPTION'=>t('Columns'),
                   'TYPE'=>'number',
                   'PROP'=>'columns',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'showHint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
                   );
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
@@ -74,4 +58,5 @@ $result[] = array(
                   'PROP'=>'tabStop',
                   );
 
+addDefProp('DefaultVisual', &$result);
 return $result;

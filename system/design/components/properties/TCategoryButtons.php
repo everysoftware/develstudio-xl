@@ -9,12 +9,9 @@ $result[] = array(
 				  'CLASS'=>'TImageList'
                   );
 				  
-$result[] = array('CAPTION'=>t('Current Category'), 'PROP'=>'currentCategory');
 $result[] = array('CAPTION'=>t('Selected Item'),'PROP'=>'selectedItem');
-$result[] = array('CAPTION'=>t('Focused Item'),'PROP'=>'focusedItem');
 
-PropertiesList::add('DefaultVisual', &$result);
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Gradient Direction'),
@@ -93,42 +90,8 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'parentColor',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Inner'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelInner',
-                  'VALUES'=>array('bvNone', 'bvLowered', 'bvRaised', 'bvSpace'),
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Kind'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelKind',
-                  'VALUES'=>array('bkNone', 'bkTile', 'bkSoft', 'bkFlat'),
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Bevel Outer'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'bevelOuter',
-                  'VALUES'=>array('bvNone', 'bvLowered', 'bvRaised', 'bvSpace'),
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Bevel Width'),
-                  'TYPE'=>'number',
-                  'PROP'=>'bevelWidth',
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Border Style'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'borderStyle',
-                  'VALUES'=>array('bsNone', 'bsSingle'),
-                  );
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Bevel', &$result);
+addDefProp ('Hint', &$result);
+addDefProp ('DefaultVisual', &$result);
 
 return $result;

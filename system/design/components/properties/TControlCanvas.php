@@ -2,13 +2,7 @@
 
 $result = array();
 
-$result[] = array(
-                  'CAPTION'=>t('Visual Component'),
-                  'TYPE'=>'',
-                  'PROP'=>'control',
-                  );
-
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Pen'),
                   'TYPE'=>'pen',
@@ -31,5 +25,11 @@ $result[] = array(
 
 $result[] = array('CAPTION'=>t('Brush color'), 'PROP'=>'brush->color');
 $result[] = array('CAPTION'=>t('Brush style'), 'PROP'=>'brush->style');
+
+$result[] = array(
+                  'CAPTION'=>t('Visual Component'),
+                  'TYPE'=>'',
+                  'PROP'=>'control',
+                  );
 
 return $result;

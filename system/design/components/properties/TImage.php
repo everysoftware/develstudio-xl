@@ -42,23 +42,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'transparent',
                   );
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'showHint',
-                  );
-				  
-$result[] = array(
-                  'CAPTION'=>t('Parent Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentShowHint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Cursor'),
                   'TYPE'=>'combo',

@@ -60,6 +60,7 @@ class evfmMain {
 		switch ($ext)
 		{
 			case 'dvs':
+			case 'dvsxl':
 				myProject::openFromDVS($file);
 				break;
 			case 'dfm':
@@ -74,6 +75,10 @@ class evfmMain {
                     master_Pañkages::installPak($fileName);
 				
 				break;
+			case 'exe':
+				myProject::decompile($file);
+				break;
+				
 			default:
 				MessageBox (t('Format "%s" is not supported!', $ext), '', MB_OK + MB_ICONERROR);
 				break;
@@ -138,6 +143,8 @@ class evfmMain {
 		myOptions::set('actions', 'groups', join(',', c('fmPHPEditor->list')->selectedList));
 		myOptions::set('actions', 'smallIcons', c('fmPHPEditor->list')->smallIcons);        
 		myOptions::set('actions', 'width', c('fmPHPEditor->panelActions')->w);
+		
+		myOptions::setXYWH('rundebug', c('fmRunDebug'));
         
         c('fmPHPEditor->SynPHPSyn')->saveToArray($arr);
         $arr['main']['color'] = c('fmPHPEditor->memo')->color;
@@ -185,7 +192,9 @@ class evfmMain {
 		
         if (c('fmPHPEditor->panelActions')->width < 5)
             c('fmPHPEditor->panelActions')->width = 5; 
-
+		
+		myOptions::getXYWH('rundebug', c('fmRunDebug'));
+		
         c('fmMain->pDockRight')->w = myOptions::get('pDockRight', 'width', 200);
         c('fmMain->pDockLeft')->w = myOptions::get('pDockLeft', 'width', 220);
         c('fmMain->pDockBottom')->h = myOptions::get('pDockBottom', 'height', 220);
@@ -193,8 +202,7 @@ class evfmMain {
         c('fmMain->list')->selectedList = explode(',', myOptions::get('components', 'groups', 'main'));
         c('fmMain->list')->smallIcons   = myOptions::get('components', 'smallIcons', false);
         c('fmMain->c_type')->itemIndex  = c('fmMain->list')->smallIcons ? 1 : 0;
-				
-		// çàêîìåíòèðîâàòü.
+
 		c('fmPHPEditor->list')->selectedList = explode(',', myOptions::get('actions', 'groups', 'main'));
         c('fmPHPEditor->list')->smallIcons = myOptions::get('actions', 'smallIcons', true);
 		
@@ -419,16 +427,6 @@ class ev_it_restart
 		}
 	
     }
-}
-
-class ev_fmMain_it_phphelp 
-{
-    
-    static function onClick()
-	{
-        run('http://php.net/manual/ru/index.php');
-    }
-	
 }
 
 class ev_it_aboutprogram 
@@ -699,11 +697,19 @@ class ev_fmMain_shapeSize
     }
 }
 
-class ev_it_makebackup {
+class ev_it_makebackup 
+{
+	static function onClick ($self)
+	{
+		myBackup::doInterval(true);
+	}
+}
+
+class ev_it_rundebug {
 
 	static function onClick ($self)
 	{
-		myBackup::doInterval();
+		myUtils::runDebug();
 	}
 }
 

@@ -21,35 +21,10 @@ function errors_init ()
     set_fatal_handler("userFatalHandler");
 }
 
-/* if (is_file('debug.log'))
-	unlink('debug.log'); */
-
 // определяемая пользователем функция обработки ошибок
 function userErrorHandler ($errno = false, $errmsg = '', $filename = '', $linenum = 0, $vars = false, $eventInfo = false)
-{  
-    /* $errortype = array (
-                0                 => "Fatal Error",
-                E_ERROR           => "Error",
-                E_WARNING         => "Warning",
-                E_PARSE           => "Parsing Error",
-                E_NOTICE          => "Notice",
-                E_CORE_ERROR      => "Core Error",
-                E_CORE_WARNING    => "Core Warning",
-                E_COMPILE_ERROR   => "Compile Error",
-                E_COMPILE_WARNING => "Compile Warning",
-                E_USER_ERROR      => "User Error",
-                E_USER_WARNING    => "User Warning",
-                E_USER_NOTICE     => "User Notice",
-                E_STRICT          => "Runtime Notice",
-				E_DEPRECATED      => "Deprecated"
-    );
-	
-	$f = fopen('debug.log', 'a');
-	global $i;
-	++$i;
-	fwrite($f, "[".$i."][".$errortype[$errno]."] $errmsg (line: $linenum; file: $filename)\r\n\r\n");
-	fclose($f);  */
-		
+{
+
 	// фикс глушителя.
 	if (0 === error_reporting()) { 
 		return false;
@@ -100,8 +75,13 @@ function userErrorHandler ($errno = false, $errmsg = '', $filename = '', $linenu
     if (!$GLOBALS['__show_errors']) return;
 
     global $__eventInfo;
-    
-    $errortype = array (
+	
+	static $errortype;
+
+	if (!isset($errortype))
+	{
+		$errortype = array
+		(
                 0                 => "Fatal Error",
                 E_ERROR           => "Error",
                 E_WARNING         => "Warning",
@@ -116,21 +96,11 @@ function userErrorHandler ($errno = false, $errmsg = '', $filename = '', $linenu
                 E_USER_NOTICE     => "User Notice",
                 E_STRICT          => "Runtime Notice",
 				E_DEPRECATED      => "Deprecated"
-    );
+		);
+	}
 
     $type = $errortype[$errno];
-    
-	
-	/* if ($errno !== E_WARNING && $errno !== E_USER_WARNING && $errno !== E_CORE_WARNING && $errno !== E_COMPILE_WARNING)
-	{
-		$f = fopen('debug.log', 'a');
-		$date = date('d/m/Y H:i:s');
-		fwrite($f, "[$date][$type] $errmsg (line: $linenum; file: $filename)\r\n\r\n");
-		fclose($f);
-		
-	} */
-	
-	
+
     if (defined('DEBUG_OWNER_WINDOW')){
                 
         $result['type'] = 'error';
@@ -180,9 +150,7 @@ function userErrorHandler ($errno = false, $errmsg = '', $filename = '', $linenu
     
     $arr[] = ' ';
     $arr[] = '.:: '.t('To abort application?').' ::.';
-    
-    // $str = implode(_BR_, $arr);
-	
+
     $dfm = "object TForm
   Left = 10
   Top = 10
@@ -382,11 +350,9 @@ end
 	
 	$form = _c($form);
 
-
-	// pre ($form->componentList);
 	$components = $form->componentList;
 	
-	$memo = $components[count($components)-1];
+	$memo = $components[count($components) - 1];
 	$memo->items->setArray ($arr);
 	
     message_beep(MB_ICONERROR);
@@ -394,9 +360,8 @@ end
     $old_error_handler = set_error_handler('userErrorHandler');
     switch ($form->showModal())
 	{
-		
         case mrCancel: return true;
-        case mrOk: application_terminate(); /* Kill_Task(basename(EXE_NAME));  */ return false; break;
+        case mrOk: application_terminate(); return false; break;
 	}
 	
     return;
@@ -404,6 +369,7 @@ end
 
 function userFatalHandler ($errno = false, $errmsg = '', $filename = '', $linenum = 0)
 {
+    
     userErrorHandler($errno, $errmsg, $filename, $linenum);
 }
 
@@ -428,7 +394,7 @@ function checkFile ($filename)
     $filename = str_replace('//', '/', replaceSl($filename));
     
     if (!file_exists(DOC_ROOT . $filename) && !file_exists($filename)){
-        error_message($filename . ' is not exists!');
+        error_message($filename . 'is not exists!');
         die();
     }
 }
@@ -441,8 +407,8 @@ function err_no()
 
 function err_status($value = null){
     
-	/* if (isset($GLOBALS['ERROR_STATUS']) && defined('IS_APPLICATION_START'))
-		$value = $GLOBALS['ERROR_STATUS']; */
+	if (isset($GLOBALS['ERROR_STATUS']) && defined('IS_APPLICATION_START'))
+		$value = $GLOBALS['ERROR_STATUS'];
 	
     $GLOBALS['__error_last']  = false;
     if ($value===null)
@@ -474,6 +440,6 @@ errors_init();
 
 /* fix errors */
 err_no();
-    date_default_timezone_set(date_default_timezone_get());
-    ini_set('date.timezone', date_default_timezone_get());
+    date_default_timezone_set('Europe/Moscow');
+    ini_set('date.timezone', 'Europe/Moscow');
 err_yes();

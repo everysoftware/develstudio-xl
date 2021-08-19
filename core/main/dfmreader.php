@@ -1,17 +1,25 @@
 <?
 
 /*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
+/*
   
   SoulEngine DFM Forms reader & writer
-  2019 ver 0.6
   
-  Dim-S Software, Every Software (c) 2019
+  2009 ver 0.5
+  
+  Dim-S Software (c) 2009
 		
 		functions:
 		createForm, createFormWithEvents, saveFormAsDfm
-		object_resource2text, object_text2resource, dfm_read
+		object_resource2text, object_text2resource
 		
-  Ѓиблиотека для загрузки и сохранения форм из dfm файлов...
+  Библиотека для загрузки и сохранения форм из dfm файлов...
   
   
 */

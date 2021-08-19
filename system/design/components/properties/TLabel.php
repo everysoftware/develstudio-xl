@@ -2,16 +2,13 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
                   'PROP'=>'caption',
                   'UPDATE_DSGN'=>1,
                   );
-PropertiesList::add ('Font', &$result);
-
+addDefProp('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -48,23 +45,14 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'wordWrap',
                   );
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Show Accel Char'),
                   'TYPE'=>'check',
                   'PROP'=>'showAccelChar',
                   'ADD_GROUP'=>true,
                   );
-$result[] = array(
-                  'CAPTION'=>t('Drag Mode'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'dragMode',
-                  'VALUES'=>array('dmManual', 'dmAutomatic'),
-                  );
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

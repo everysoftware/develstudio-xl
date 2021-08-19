@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
@@ -15,7 +13,7 @@ $result[] = array(
                   'PROP'=>'RTFText',
                   );
 
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Color'),
                   'TYPE'=>'color',
@@ -61,7 +59,7 @@ $result[] = array(
                   'PROP'=>'borderStyle',
                   'VALUES'=>array('bsNone', 'bsSingle'),
                   );
-PropertiesList::add ('Bevel', &$result);
+addDefProp ('Bevel', &$result);
 $result[] = array(
                   'CAPTION'=>t('Max Length'),
                   'TYPE'=>'number',
@@ -78,16 +76,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'hideScrollBars',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'showHint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -111,5 +100,7 @@ $result[] = array('CAPTION'=>t('bold'), 'PROP'=>'bold');
 $result[] = array('CAPTION'=>t('italic'), 'PROP'=>'italic');
 $result[] = array('CAPTION'=>t('strikeOut'), 'PROP'=>'strikeOut');
 $result[] = array('CAPTION'=>t('underline'), 'PROP'=>'underline');
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

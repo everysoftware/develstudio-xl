@@ -1,11 +1,23 @@
 <?php
 
-/*
-	Felty 1.0 API
-	by @KRypt0n_
-	
-	Special for DevelStudio XL/X
-*/
+/**
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * @package     Felty API
+ * @copyright   2021 Nikita Podvirnyy (Observer KRypt0n_)
+ * @license     GNU GPL-3.0 <https://www.gnu.org/licenses/gpl-3.0.html>
+ * @author      Nikita Podvirnyy (Observer KRypt0n_)
+ * 
+ * Contacts:
+ *
+ * Email: <suimin.tu.mu.ga.mi@gmail.com>
+ * GitHub: https://github.com/KRypt0nn
+ * VK:     https://vk.com/technomindlp
+ * 
+ */
 
 class FeltyAPI
 {
@@ -310,52 +322,49 @@ class FeltyAPI
 		);
 	}
 	
-	static function encrypt($data)
+	/**
+	 * php-obfuscator
+	 * Copyright © 2020 Podvirnyy Nikita (Observer KRypt0n_)
+	 * This program comes with ABSOLUTELY NO WARRANTY;
+	 * This is free software, and you are welcome to redistribute it under certain conditions; lookup LICENSE for details.
+	 * 
+	 * @see https://github.com/KRypt0nn/php-obfuscator
+	 * @see https://github.com/KRypt0nn/php-obfuscator/blob/a067462a4cbdb053147cf75365a144968671db98/bin/modules/StringEncoder.php#L62
+	 */
+	static function encrypt ($string)
 	{
-		$odata = $data;
-		$encs  = array(
-			'base64_encode(implode("%key_part%",array_map("ord",str_split(%data%))))' => 'join(array_map("chr",explode("%key_part%",base64_decode(%data%))))',
-			'base64_encode(gzdeflate(base64_encode (%data%), 9))' => 'base64_decode(gzinflate(base64_decode(%data%)))',
-			'base64_encode(base64_encode (%data%) ^ "%key%")' => 'base64_decode(base64_decode(%data%) ^ "%key%")',
-			'str_rot13 (%data% . %key%)' => 'substr (str_rot13 (%data%), 0, strlen ("%key%"))'
+		if ($string == '')
+			return '\'\'';
+	
+		$encoders = array(
+			function ($string)
+			{
+				$return = array();
+				$length = strlen ($string);
+				
+				for ($i = 0; $i < $length; ++$i)
+					$return[] = 'chr('. ord ($string[$i]) .')';
+	
+				return '('. join ('.', $return) .')';
+			},
+	
+			function ($string)
+			{
+				return '~base64_decode(\''. base64_encode (~$string) .'\')';
+			},
+	
+			function ($string)
+			{
+				$key = base64_encode (md5 (microtime (true), true));
+				$key = substr (str_repeat ($key, ceil (($s = strlen ($string)) / strlen ($key))), 0, $s);
+	
+				return '(base64_decode(\''. base64_encode ($string ^ $key) .'\')^('. FeltyAPI::encrypt ($key) .'))';
+			}
 		);
-		$nums  = rand(3, 7);
-		$data  = base64_encode($data);
-		$key   = self::generateRandomName();
-		for ($i = 0; $i < $nums; ++$i)
-		{
-			$j    = array_rand($encs);
-			$dlen = strlen(addslashes($data)) + 4;
-			$tkey = $key;
-			while (strlen($tkey) < $dlen)
-				$tkey .= $tkey;
-			$data     = eval(str_replace(array(
-				'%data%',
-				'%key%',
-				'%key_part%'
-			), array(
-				'"' . addslashes($data) . '"',
-				$tkey,
-				$tkey[($i + 1) % strlen($tkey)]
-			), "return ($j);"));
-			$decode[] = $encs[$j];
-			$tkeys[]  = $tkey;
-		}
-		$dec = "\"$data\"";
-		foreach ($decode as $id => $decFunc)
-			$dec = str_replace(array(
-				'%data%',
-				'%key%',
-				'%key_part%'
-			), array(
-				$dec,
-				$tkeys[$nums - $id - 1],
-				$tkeys[$nums - $id - 1][$nums - $id]
-			), $decFunc);
-		$dec = "base64_decode($dec)";
-		while (eval("return ($dec);") != $odata)
-			$dec = self::encrypt($odata);
-		return $dec;
+	
+		$encoder = rand (0, sizeof ($encoders) - 1);
+	
+		return 'base64_decode('. $encoders[$encoder] (base64_encode ($string)) .')';
 	}
 	
 	static function generateRandomName($length = -1)

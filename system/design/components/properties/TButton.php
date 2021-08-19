@@ -2,21 +2,14 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('caption'),
                   'TYPE'=>'text',
                   'PROP'=>'caption',
                   );
 				  
-PropertiesList::add ('Font', &$result, array('FontColor'));
+addDefProp ('Font', &$result);
 
-$result[] = array(
-                  'CAPTION'=>t('Use as').' "'.t('Cancel').'"',
-                  'TYPE'=>'check',
-                  'PROP'=>'cancel',
-                  );
 $result[] = array(
                   'CAPTION'=>t('Focused'),
                   'TYPE'=>'check',
@@ -41,7 +34,19 @@ $result[] = array(
                                   mrYesToAll=>'mrYesToAll'
                                   ),
                   );
-PropertiesList::add('Hint', &$result);	
-PropertiesList::add('Tab', &$result);	
-PropertiesList::add('Drag', &$result);	
+addDefProp('Hint', &$result);	
+
+$result[] = array(
+				  'CAPTION'=>t('Tab Order'),
+				  'TYPE'=>'number',
+				  'PROP'=>'tabOrder',
+				  );
+				  
+$result[] = array(
+	  'CAPTION'=>t('Tab Stop'),
+	  'TYPE'=>'check',
+	  'PROP'=>'tabStop',
+	  );
+
+addDefProp('DefaultVisual', &$result);
 return $result;

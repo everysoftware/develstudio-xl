@@ -2,7 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
 $result[] = array(
                   'CAPTION'=>t('Caption'),
                   'TYPE'=>'text',
@@ -14,7 +13,7 @@ $result[] = array(
                   'PROP'=>'color',
                   );
 				  
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Ctl3D'),
@@ -22,48 +21,22 @@ $result[] = array(
                   'PROP'=>'ctl3D',
                   );
 $result[] = array(
-                  'CAPTION'=>t('Dock Site'),
-                  'TYPE'=>'check',
-                  'PROP'=>'dockSite',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Drag Kind'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'dragKind',
-                  'VALUES'=>array('dkDock', 'dkDrag'),
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Drag Mode'),
-                  'TYPE'=>'combo',
-                  'PROP'=>'dragMode',
-                  'VALUES'=>array('dmManual', 'dmAutomatic'),
-                  );
-
-$result[] = array(
                   'CAPTION'=>t('Parent Background'),
                   'TYPE'=>'check',
                   'PROP'=>'parentBackground',
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('Parent Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentShowHint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Transparent'),
                   'TYPE'=>'check',
                   'PROP'=>'transparent',
                   );
 $result[] = array(
-                  'CAPTION'=>t('Double Buffer'),
-                  'TYPE'=>'check',
-                  'PROP'=>'doubleBuffer',
+                  'CAPTION'=>t('Double Buffered'),
+                  'PROP'=>'doubleBuffered',
                   );
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

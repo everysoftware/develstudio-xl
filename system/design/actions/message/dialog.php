@@ -4,7 +4,7 @@ $r = array();
 
 $r[] = array(
              'TYPE'=>'INPUT_DLG',
-             'CAPTION'=>('Text message'),
+             'CAPTION'=>t('Text message'),
              'USE_QUOTE'=>true,
             );
 $r[] = array(

@@ -308,15 +308,14 @@ class myUtils {
             self::loadForCache($fmEdit);
             
             $fmEdit->repaint();
-			
-        } 
+        }
 		else {
             $fmEdit = new TForm;
             $fmEdit->position = poDesigned;
             self::loadFormDFM($file, $fmEdit);
             $fmEdit->x = 10;
             $fmEdit->y = 10;
-            
+
 			$fmEdit->clientHeight = 400;
             $fmEdit->clientWidth = 504;
 			
@@ -549,7 +548,22 @@ class myUtils {
         if (!CApi::doEvent('onRunAfter')) return;
         /****** ---- *****/
     }
-
+	
+    static function runDebug(){
+        
+        /****** event *****/
+        if (!CApi::doEvent('onRunDebug')) return;
+        /****** ---- *****/
+        
+        self::stop();
+        myCompile::start(true, true);
+        c('fmRunDebug')->show();
+        
+        /****** event *****/
+        if (!CApi::doEvent('onRunDebugAfter')) return;
+        /****** ---- *****/
+    }
+	
     static function stop(){
         
         /****** event *****/
@@ -566,7 +580,6 @@ class myUtils {
     
     static function createForm ($name)
 	{
-        
         global $projectFile, $_FORMS, $myProject;
         
         if (!file_exists(SYSTEM_DIR . '/blanks/form.dfm'))
@@ -574,7 +587,6 @@ class myUtils {
             
         if (!file_exists(dirname($projectFile)))
             mkdir(dirname($projectFile), 0777, true);
-        
         
         copy(SYSTEM_DIR . '/blanks/form.dfm', dirname($projectFile) .'/'. $name . '.dfm');
         $_FORMS[] = $name;
@@ -588,9 +600,7 @@ class myUtils {
         $info ['i_max']   = true;
         
         $myProject->formsInfo[$name] = $info;
-        
-      
-        
+
         c('fmMain->tabForms',1)->addPage($name);
         self::saveProject();
     }
@@ -609,11 +619,9 @@ class myUtils {
 		}
 	 
 		$name = inputText(t('Create new form'), t('Form name'), $newName);
-		
-        // $name = inputText(t('Create new form'),t('Form name'));
-        
+
         if ($name)
-			if (eregi('([a-z0-9\_]+)',$name))
+			if (eregi('([a-z0-9\_]+)', $name))
 			{
 				foreach ($_FORMS as $el)
 				{

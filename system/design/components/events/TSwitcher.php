@@ -3,12 +3,6 @@
 $result = array();
 
 $result[] = array(
-                  'CAPTION'=>t('On DblClick'),
-                  'EVENT'=>'onDblClick',
-                  'INFO'=>'%func%($self)',
-                  'ICON'=>'ondblclick',
-                  );
-$result[] = array(
                   'CAPTION'=>t('On Mouse Down'),
                   'EVENT'=>'onMouseDown',
                   'INFO'=>'%func%($self,$button,$shift,$x,$y)',

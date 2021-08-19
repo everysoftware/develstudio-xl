@@ -1,19 +1,13 @@
 <?
 
 $result = array();
-PropertiesList::add ('Font', &$result);
-
-$result[] = array('CAPTION'=>t('Parent'),'PROP'=>'parent');
-$result[] = array('CAPTION'=>t('Index'),'PROP'=>'index');
-$result[] = array('CAPTION'=>t('Name'),'PROP'=>'name');
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Caption'),
                   'TYPE'=>'text',
                   'PROP'=>'caption',
                   );
-
-
 $result[] = array(
                   'CAPTION'=>t('Short Cut'),
                   'TYPE'=>'hotkey',
@@ -55,11 +49,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'autoMerge',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Images'),
-                  'TYPE'=>'', // TImageList
-                  'PROP'=>'images',
-                  );
+
 $result[] = array(
                   'CAPTION'=>t('Image Index'),
                   'TYPE'=>'number',
@@ -70,4 +60,15 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'groupIndex',
                   );
+
+$result[] = array('CAPTION'=>t('Parent'),'PROP'=>'parent');
+$result[] = array('CAPTION'=>t('Index'),'PROP'=>'index');
+$result[] = array('CAPTION'=>t('Name'),'PROP'=>'name');
+
+$result[] = array(
+                  'CAPTION'=>t('Images'),
+                  'TYPE'=>'', // TImageList
+                  'PROP'=>'images',
+                  );
+				  
 return $result;

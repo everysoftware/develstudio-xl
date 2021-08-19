@@ -5,8 +5,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Picture'),
                   'TYPE'=>'image',
@@ -53,12 +51,8 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'transparent',
                   );
+addDefProp ('Hint', &$result);
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-
+addDefProp('DefaultVisual', &$result);
 
 return $result;

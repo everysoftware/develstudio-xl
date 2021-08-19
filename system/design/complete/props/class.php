@@ -166,7 +166,8 @@ class complete_Props {
         
         foreach ($info as $class){
             
-            if (!$class['info']) continue;
+            if (!$class['info']) 
+				continue;
 			
             if (strtolower($class['NAME']) == $x_class) 
 			{

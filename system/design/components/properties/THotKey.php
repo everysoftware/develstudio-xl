@@ -4,7 +4,6 @@ $result = array();
 
 
 
-
 $result[] = array(
                   'CAPTION'=>t('Hot Key'),
                   'TYPE'=>'hotkey',
@@ -15,12 +14,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'autoSize',
                   );
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',

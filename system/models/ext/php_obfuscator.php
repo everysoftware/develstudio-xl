@@ -1,12 +1,5 @@
 <?php
 
-/**
-	DevelStudio Events Obfuscator
-	By MrCloudCraft
-	Version 0.2
-	
-**/
-
 class DS_Obfuscator
 {
 	public static $tokens; // токены текущего кода

@@ -7,7 +7,7 @@ $result[] = array(
                   'TYPE'=>'number',
                   'PROP'=>'imageIndex',
                   );
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Caption'),

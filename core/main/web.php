@@ -47,18 +47,14 @@ class TChromium extends TControl
     
     public $class_name = __CLASS__;
     public $_options;
-    
-	// не работает, вместо этого используем наследственный метод от TControl
-	
-	/* 
-	
+
 	public function free()
 	{
 		chromium_free($this->self);
+		
+		gui_destroy($this->self);
 	} 
-	
-	*/
-	
+
 	public function reload()
 	{
 		chromium_exec($this->self, CHROMIUM_EXEC_RELOAD, 0);

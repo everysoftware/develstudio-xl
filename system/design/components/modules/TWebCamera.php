@@ -1,12 +1,5 @@
 <?php
 
-/*
-	class TWebCamera
-	for DevelStudio XL
-	
-	by @magic.breeze
-*/
-
 class TWebCamera extends TPanel 
 {
 	public $class_name_ex = __CLASS__;

@@ -1,10 +1,18 @@
 <?
 
+class ev_fmAbout_logo
+{
+	static function onClick ($self)
+	{
+		Run(dirname(EXE_NAME) . '/README.txt', false);
+	}
+}
+
 class ev_fmAbout_author
 {
-    static function onClick($self)
+    static function onClick ($self)
 	{
-        runLink(_c($self)->hint);
+        run(_c($self)->hint);
     }
 
 	static function onMouseEnter ($self)
@@ -26,9 +34,9 @@ class ev_fmAbout_author
 
 class ev_fmAbout_link1
 {
-    static function onClick($self)
+    static function onClick ($self)
 	{
-        runLink(_c($self)->hint);
+        run(_c($self)->hint);
     }
 
 	static function onMouseEnter ($self)

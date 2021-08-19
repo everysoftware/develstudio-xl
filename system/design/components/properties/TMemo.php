@@ -2,13 +2,6 @@
 
 $result = array();
 
-$result[] = array('CAPTION'=>t('Cursor Pos X'),'PROP'=>'CursorX');
-$result[] = array('CAPTION'=>t('Cursor Pos Y'),'PROP'=>'CursorY');
-
-PropertiesList::add('Items', &$result);
-
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
@@ -21,7 +14,7 @@ $result[] = array(
                   'VALUES'=>array('taLeftJustify', 'taRightJustify', 'taCenter'),
                   );
 				  
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -33,7 +26,16 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'parentColor',
                   );
-PropertiesList::add ('Ctl3D', &$result);
+$result[] = array(
+	  'CAPTION'=>t('Ctl3D'),
+	  'TYPE'=>'check',
+	  'PROP'=>'ctl3D',
+);
+$result[] = array(
+	  'CAPTION'=>t('Parent Ctl3D'),
+	  'TYPE'=>'check',
+	  'PROP'=>'parentCtl3D',
+);
 $result[] = array(
                   'CAPTION'=>t('Hide Selection'),
                   'TYPE'=>'check',
@@ -72,7 +74,7 @@ $result[] = array(
                   'PROP'=>'scrollBars',
                   'VALUES'=>array('ssNone', 'ssHorizontal', 'ssVertical', 'ssBoth'),
                   );
-PropertiesList::add ('Bevel', &$result);
+addDefProp ('Bevel', &$result);
 $result[] = array(
                   'CAPTION'=>t('Border Style'),
                   'TYPE'=>'combo',
@@ -85,8 +87,7 @@ $result[] = array(
                   'PROP'=>'maxLength',
                   );
 
-PropertiesList::add ('Drag', &$result);
-PropertiesList::add ('Hint', &$result);
+addDefProp ('Hint', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
@@ -100,10 +101,15 @@ $result[] = array(
                   );
 
 
+$result[] = array('CAPTION'=>t('Cursor Pos X'),'PROP'=>'CursorX');
+$result[] = array('CAPTION'=>t('Cursor Pos Y'),'PROP'=>'CursorY');
+
+addDefProp('Items', &$result);
 
 $result[] = array('CAPTION'=>t('selStart'), 'PROP'=>'selStart');
 $result[] = array('CAPTION'=>t('selLength'), 'PROP'=>'selLength');
 $result[] = array('CAPTION'=>t('selText'), 'PROP'=>'selText');
 
+addDefProp('DefaultVisual', &$result);
 
 return $result;

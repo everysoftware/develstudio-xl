@@ -1,18 +1,25 @@
 <?
 
 $result = array();
-
-PropertiesList::add('DefaultVisual', &$result);
-				  
+ 
 $result[] = array(
                   'CAPTION'=>t('Auto Size'),
                   'TYPE'=>'check',
                   'PROP'=>'autoSize',
                   );
 				  
-PropertiesList::add('Color', &$result);			
-	  
+$result[] = array(
+		  'CAPTION'=>t('Color'),
+		  'TYPE'=>'color',
+		  'PROP'=>'color',
+		  );
 
+$result[] = array(
+		  'CAPTION'=>t('Parent Color'),
+		  'TYPE'=>'check',
+		  'PROP'=>'parentColor',
+		  );
+			
 
 $result[] = array(
                   'CAPTION'=>t('Dock Site'),
@@ -24,16 +31,24 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'autoDock',
                   );
-				  
-PropertiesList::add('Drag', &$result);	
 
-PropertiesList::add('Bevel', &$result);
-				  
-PropertiesList::add('Ctl3D', &$result);	
-				  
-PropertiesList::add('Hint', &$result);
+addDefProp('Bevel', &$result);
 
-PropertiesList::add('Control', &$result);
+$result[] = array(
+  'CAPTION'=>t('Ctl3D'),
+  'TYPE'=>'check',
+  'PROP'=>'ctl3D',
+);
+
+$result[] = array(
+	  'CAPTION'=>t('Parent Ctl3D'),
+	  'TYPE'=>'check',
+	  'PROP'=>'parentCtl3D',
+);
+				  
+addDefProp('Hint', &$result);
+
+addDefProp('Control', &$result);
   
 $result[] = array(
                   'CAPTION'=>t('Border Width'),
@@ -59,4 +74,6 @@ $result[] = array(
                   'PROP'=>'rowSnap',
                   );
 
+addDefProp('DefaultVisual', &$result);
+				 
 return $result;

@@ -1,13 +1,20 @@
 <?
 
 /*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
+/*
   
   SoulEngine Buttons Library
   
-  2019 ver 0.2
+  2009 ver 0.1
   
-  Dim-S Software, Every Software(c) 2019
-
+  Dim-S Software (c) 2009
+  
 */
 
 global $_c;

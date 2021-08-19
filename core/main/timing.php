@@ -1,18 +1,25 @@
 <?
 
 /*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
+/*
   
   SoulEngine Timing Library
-
-  2018 ver 4
   
-  Dim-S Software, Every Software (c) 2018
+  2011 ver 3
+  
+  Dim-S Software (c) 2011
 		
 		classes:
-		TTimer, TTimerEx, Timer
+		TTimer,TTimerEx
 		
 		functions:
-		setTimer, setTimeout, setTimerEx, setBackTimer, setBackTimeout, setInterval
+		setTimer, setTimeout
 		
   Библиотека для для работы с таймерами и тайм линиями.
   

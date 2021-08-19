@@ -1,5 +1,11 @@
 <?
 
+/*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
 
 /*
  

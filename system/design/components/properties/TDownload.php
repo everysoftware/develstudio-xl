@@ -15,12 +15,6 @@ $result[] = array(
                   );
 
 $result[] = array(
-                  'CAPTION'=>t('File name'),
-                  'TYPE'=>'',
-                  'PROP'=>'fileName',
-                  );
-
-$result[] = array(
                   'CAPTION'=>t('Theater Mode'),
                   'TYPE'=>'check',
                   'PROP'=>'thread',
@@ -40,17 +34,7 @@ $result[] = array(
                   'PROP'=>'buffer',
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('Position'),
-                  'TYPE'=>'',
-                  'PROP'=>'pos',
-                  );
 
-$result[] = array(
-                  'CAPTION'=>t('Maximum'),
-                  'TYPE'=>'',
-                  'PROP'=>'max',
-                  );
 /*
 $result[] = array(
                   'CAPTION'=>t('Error'),
@@ -71,4 +55,22 @@ $result[] = array(
                   'PROP'=>'setProgress',
                   'ONE_FORM'=>0,
                   );
+
+$result[] = array(
+                  'CAPTION'=>t('File name'),
+                  'PROP'=>'fileName',
+                  );
+
+$result[] = array(
+                  'CAPTION'=>t('Maximum'),
+                  'TYPE'=>'',
+                  'PROP'=>'max',
+                  );
+
+$result[] = array(
+                  'CAPTION'=>t('Position'),
+                  'TYPE'=>'',
+                  'PROP'=>'pos',
+                  );				  
+				  
 return $result;

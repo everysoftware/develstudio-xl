@@ -9,8 +9,7 @@ $result[] = array(
                   'UPDATE_DSGN'=>1,
                   );
 				  
-PropertiesList::add ('Font', &$result);
-PropertiesList::add('DefaultVisual', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -27,10 +26,19 @@ $result[] = array(
                   'TYPE'=>'color',
                   'PROP'=>'enteredColor',
                   );
+addDefProp ('Hint', &$result);
 $result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+	'CAPTION' => t('Auto Size'),
+	'TYPE' => 'check',
+	'PROP' => 'autoSize',
+	'UPDATE_DSGN' => true
+);
+
+$result[] = array(
+	'CAPTION' => t('Word Wrap'),
+	'TYPE' => 'check',
+	'PROP' => 'wordWrap'
+);
+addDefProp('DefaultVisual', &$result);
 
 return $result;

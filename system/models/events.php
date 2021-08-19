@@ -34,46 +34,24 @@ class myEvents {
 	{
         $text = c('fmPHPEditor->memo')->text;
 
-        $find = c('fmReplaceDialog->findText')->text;
-		$reg  = val('fmReplaceDialog->reg');
-		$irreg = val('fmReplaceDialog->irreg');
-		
-		$index = -1; // fix bug
+        $find = c('fmFindDialog->findText')->text;
+		$reg = val('fmFindDialog->reg');
+
+		$index = -1;
 					
-		if (!$text || !$find) 
+		if (!$text or !$find) 
 			return;
 			
 		$GLOBALS['__find'] = array();
-		
-		if ($irreg)
-		{
-			err_no();
-			preg_match_all($find, $text, &$a);
-			
-			if (err_msg())
-				return;
-			err_yes();
-
-			foreach ($a[0] as $findText)
-			{
-				if (($index = strpos($text, $findText, $index+1)) === false)
-					break;
-				
-				$GLOBALS['__find'][] = array($index, strlen($findText));
-
-			}
-
-		} else {
-			
-			$len = strlen($find);
-			while (true)
-			{
-				if (($index = $reg ? strpos($text, $find, $index+1) : stripos($text, $find, $index+1)) === false)
-					break;
 	
-				$GLOBALS['__find'][] = array($index, $len);
-			}
-			
+		$len = strlen($find);
+		
+		while (true)
+		{
+			if (($index = $reg ? strpos($text, $find, $index + 1) : stripos($text, $find, $index + 1)) === false)
+				break;
+
+			$GLOBALS['__find'][] = array($index, $len);
 		}
     }
     
@@ -183,7 +161,7 @@ class myEvents {
 				
                 //myHistory::go();
 				
-				c('fmReplaceDialog')->visible = false;
+				c('fmFindDialog')->visible = false;
             }
             
             //c('fmPHPEditor')->text = $last_text;

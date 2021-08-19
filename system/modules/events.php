@@ -612,12 +612,8 @@ class __exEvents {
 	
 	static function OnChanging($self, &$allowChange){ self::callCodeChanging($self, $allowChange, __FUNCTION__); }
 	static function OnDestroy($self){ self::callCode($self, __FUNCTION__); }
-	// static function OnClickCheck($self){ self::callCode($self, __FUNCTION__); }
 	/* **************************************************************** */
 
-    static function OnFind($self){ self::callCode($self, __FUNCTION__); }  
-    static function OnReplace($self){ self::callCode($self, __FUNCTION__); }  
-	
     static function OnFocus($self){ self::callCode($self, __FUNCTION__); }
     static function OnBlur($self){ self::callCode($self, __FUNCTION__); } 
     

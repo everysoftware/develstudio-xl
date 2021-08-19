@@ -18,19 +18,17 @@ $result[] = array(
 $result[] = array('CAPTION'=>t('Active Page Caption'),'PROP'=>'activePage->caption');
 $result[] = array('CAPTION'=>t('Active Page Index'),'PROP'=>'activePage->pageIndex');				  
 				  
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Tabs'),
                   'TYPE'=>'text',
                   'PROP'=>'pagesList',
                   );
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Position'),
                   'TYPE'=>'combo',
                   'PROP'=>'tabPosition',
-                  'VALUES'=>array('tpTop', 'tpBottom', 'tpRight', 'tpLeft'),
+                  'VALUES'=>array('tpTop', 'tpBottom', 'tpLeft', 'tpRight'),
                   );
 				  
 
@@ -90,4 +88,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+				  
+addDefProp('DefaultVisual', &$result);
+
 return $result;

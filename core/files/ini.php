@@ -4,11 +4,8 @@
     SoulEngine ConfigIni library
     
     2009.04 v0.1
-	Updated by MrCloudCraft
-	for DevelStudio XL
-    
+
     Dim-S Software (c) 2009
-	Every Software (c) 2018
 */
 
 class __ini 

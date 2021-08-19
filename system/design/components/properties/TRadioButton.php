@@ -2,14 +2,12 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Caption'),
                   'TYPE'=>'text',
                   'PROP'=>'text',
                   );
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Alignment'),
                   'TYPE'=>'combo',
@@ -27,11 +25,7 @@ $result[] = array(
                   'PROP'=>'wordWrap',
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
@@ -43,5 +37,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Auto Size'),
                   'TYPE'=>'check',
@@ -44,17 +42,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'showToday',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Cal Colors'),
-                  'TYPE'=>'color',
-                  'PROP'=>'calColors',
-				  'UPDATE_DSGN'=>1,
-                  );
-$result[] = array(
-                  'CAPTION'=>t('First Day of Weak'),
-                  'TYPE'=>'',
-                  'PROP'=>'firstDayOfWeek',
-                  );				  
+		  
 $result[] = array(
                   'CAPTION'=>t('Show Today Circle'),
                   'TYPE'=>'check',
@@ -65,11 +53,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'weekNumbers',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -81,5 +65,12 @@ $result[] = array(
                   'PROP'=>'tabStop',
                   );
 
+$result[] = array(
+                  'CAPTION'=>t('First Day of Weak'),
+                  'TYPE'=>'',
+                  'PROP'=>'firstDayOfWeek',
+                  );		
+				  
+addDefProp('DefaultVisual', &$result);
 
 return $result;

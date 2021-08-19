@@ -1,16 +1,28 @@
 <?
 
 /*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
+/*
   
-	SoulEngine Additional Library
+  SoulEngine Additional Library
   
-	Dim-S Software, Every Software(c) 2018
+  2009 ver 0.1
   
-	TUpDown, TMonthCalendar, __TNoVisual, TCoolTrayIcon, TTrackBar, THotKey, TMaskEdit, 
-	TImage, TMImage, TDrawGrid, TShape, TBevel, TScrollBox, TCheckListBox, TSplitter, 
-	TStaticText, TControlBar, TValueListEditor, TLabeledEdit, TColorBox, TStatusBar, 
-	TColorListBox, TTabSet, TTabControl, TPageControl, TTabSheet, TSizeConstraints, TPadding, 
-	TListItems, TListItem, TListView, TDateTimePicker, TTreeView, TTreeNode
+  Dim-S Software (c) 2009
+  
+				TTrayIcon, TBalloonHint, TMaskEdit,
+                TStringGrid, TStringGridStrings,
+                TDrawGrid, TImage, TShape, TBevel,
+                TScrollBox, TCheckListBox, TSplitter,
+                TStaticText, TLinkLabel, TControlBar,
+                TValueListEditor, TValueListStrings,
+                TLabeledEdit, TColorBox, TColorListBox,
+                TDockTabSet, TTabSet, THotKey
   
 */
 
@@ -22,16 +34,15 @@ $_c->setConstList (array ('dmActiveForm', 'dmDesktop', 'dmMainForm', 'dmPrimary'
 $_c->setConstList (array ('dmManual', 'dmAutomatic'), 0);
 $_c->setConstList (array ('bsLowered', 'bsRaised'), 0);
 $_c->setConstList (array ('bkNone', 'bkTile', 'bkSoft', 'bkFlat'), 0);
-$_c->setConstList (array ('tpTop', 'tpBottom'), 0);
+$_c->setConstList (array ('tpTop', 'tpBottom', 'tpLeft', 'tpRight'), 0);
 $_c->setConstList (array ('rsLine', 'rsNone', 'rsPattern', 'rsUpdate'), 0);
 $_c->setConstList (array ('ptBottom', 'ptLeft', 'ptNone', 'ptRight', 'ptTop'), 0);
 $_c->setConstList (array ('stBoth', 'stData', 'stNone', 'stText'), 0);
 $_c->setConstList (array ('fpDefault', 'fpVariable', 'fpFixed'), 0);
 $_c->setConstList (array ('psDefault', 'psOffice2003', 'psOffice2007', 'psWhidbey'), 0);
 $_c->setConstList (array ('udRight', 'udLeft'), 0);
-$_c->setConstList (array ('udVertical', 'udHorizontal'), 0);
+$_c->setConstList (array ('udHorizontal', 'udVertical'), 0);
 
-// TColorBoxStyles = (cbStandardColors, cbExtendedColors, cbSystemColors, cbIncludeNone, cbIncludeDefault, cbCustomColor, cbPrettyNames);
 $_c->setConstList (array ('cbStandardColors',
 							'cbExtendedColors',
 							'cbSystemColors',
@@ -75,9 +86,32 @@ $_c->setConstList (array ('sbsNone', 'sbsSingle', 'sbsSunken'), 0);
 $_c->setConstList (array ('beLeft', 'beRight', 'beBottom', 'beTop'), 0);
 
 /* ****************************************************** */
-class TUpDown extends TControl {
+class TUpDown extends TControl
+{
 	public $class_name = __CLASS__;
 
+	public function get_type()
+	{
+		return $this->orientation;
+	}
+
+	public function set_type($v)
+	{
+		$type = constant($this->orientation);
+		
+		if($v !== $type)
+		{
+			$w = $this->w;
+			$h = $this->h;
+			
+			$this->orientation = (int) $v;
+			
+			$this->w = $h;
+			$this->h = $w;
+		}
+		
+		
+	}
 }
 
 class TMonthCalendar extends TControl{
@@ -584,6 +618,10 @@ class TColorBox extends TControl {
 	public $class_name = __CLASS__;
 }
 
+class TColorListBox extends TControl {
+	public $class_name = __CLASS__;
+}
+
 class TStatusBar extends TControl {
 	public $class_name = __CLASS__;
 	
@@ -596,11 +634,6 @@ class TStatusBar extends TControl {
 		}
 	}
 }
-
-class TColorListBox extends TControl {
-	public $class_name = __CLASS__;
-}
-
 
 class TTabSet extends TControl {
 	public $class_name = __CLASS__;
@@ -692,7 +725,7 @@ class TPageControl extends TControl
 		$p->parent = $this;
 		$p->parentControl = $this;
 		$p->caption = $caption;
-		$p->doubleBuffer = true;
+		$p->doubleBuffered = true;
 		$p->aenabled = true;
 		$p->avisible = true;
 		
@@ -995,7 +1028,7 @@ class TListItem extends TControl
 function MakeLong($A, $B)
 {
     return $A | ($B << 16);
-}	
+}
 	
 class TListView extends TControl 
 {
@@ -1260,8 +1293,6 @@ class TTreeView extends TControl {
 		tree_fullCollapse($this->self);
 	}
 }
-
-// LNYxhvrPmt6Mz5tzFjNFzxhdrpEtK2YsgE
 
 class TTreeNode extends TControl {
 	

@@ -1,11 +1,7 @@
 <?
 
 $result = array();
-
-
-				  
-PropertiesList::add('DefaultVisual', &$result);		
-		  
+ 
 //////////////////////////////////////////////////////////////////////////////////////  
 	
 $result[] = array(
@@ -25,11 +21,6 @@ $result[] = array(
                   'PROP'=>'default',
                   );
 $result[] = array(
-                  'CAPTION'=>t('Use as').' "'.t('Cancel').'"',
-                  'TYPE'=>'check',
-                  'PROP'=>'cancel',
-                  );
-$result[] = array(
                   'CAPTION'=>t('Kind'),
                   'TYPE'=>'combo',
                   'PROP'=>'kind',
@@ -46,13 +37,7 @@ $result[] = array(
 				  'UPDATE_DSGN'=>true
                   );
 				  
-PropertiesList::add ('Font', &$result);
-
-$result[] = array(
-                  'CAPTION'=>t('Double Buffer'),
-                  'TYPE'=>'check',
-                  'PROP'=>'doubleBuffer',
-                  );
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Picture'),
@@ -89,31 +74,9 @@ $result[] = array(
                                   mrYesToAll=>'mrYesToAll'
                                   ),
                   );
-$result[] = array(
-                  'CAPTION'=>t('Parent Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentCustomHint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Parent Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentShowHint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Parent Double Buffered'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentDoubleBuffered',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'showHint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+				  
+addDefProp ('Hint', &$result);
+
 $result[] = array(
                   'CAPTION'=>t('Word Wrap'),
                   'TYPE'=>'check',
@@ -130,4 +93,10 @@ $result[] = array(
                   'PROP'=>'tabStop',
                   );
 
+$result[] = array(
+                  'CAPTION'=>t('Double Buffered'),
+                  'PROP'=>'doubleBuffered',
+                  );
+				 
+addDefProp('DefaultVisual', &$result);		
 return $result;

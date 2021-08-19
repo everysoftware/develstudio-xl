@@ -1,7 +1,15 @@
 <?
+
+/*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
 /*
    Base classes
-   Author: Dmitriy Zaytsev, Dima Skripov (c) 2019
+   Author: Dmitriy Zaytsev (c) 2009
  
    Info:
         classes

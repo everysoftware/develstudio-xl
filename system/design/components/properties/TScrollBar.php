@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Ctl3D'),
                   'TYPE'=>'check',
@@ -45,11 +43,7 @@ $result[] = array(
                   'VALUES'=>array('sbHorizontal', 'sbVertical'),
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -60,5 +54,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

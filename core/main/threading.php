@@ -1,4 +1,12 @@
 <?
+
+/*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
 /*
  
     Class for real MultiThreading for PHP

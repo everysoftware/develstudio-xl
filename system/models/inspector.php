@@ -16,7 +16,7 @@ class myInspect {
 		
         $forms = myProject::getFormsObjects();
         $index = -1;
-        $result  = array($_FORMS[$formSelected].':TForm');
+        $result  = array($_FORMS[$formSelected].': TForm');
 		
         foreach ($forms[$_FORMS[$formSelected]] as $i => $el)
 		{

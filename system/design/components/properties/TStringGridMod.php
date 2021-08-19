@@ -2,8 +2,7 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 $result[] = array(
                   'CAPTION'=>t('Border Style'),
                   'TYPE'=>'combo',
@@ -114,4 +113,5 @@ $result[] = array(
                   'PROP'=>'tabs',
                   );
 
+addDefProp ('DefaultVisual', &$result);
 return $result;

@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Enabled color'),
                   'TYPE'=>'color',
@@ -27,11 +25,8 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'smoothness',
                   );
+addDefProp ('Hint', &$result);
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp('DefaultVisual', &$result);
 
 return $result;

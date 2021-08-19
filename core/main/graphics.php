@@ -1,12 +1,19 @@
 <?
 
 /*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
+/*
   
   SoulEngine Graphics Library
   
-  2019 ver 0.2
+  2009 ver 0.1
   
-  Dim-S Software (c) 2019
+  Dim-S Software (c) 2009
   
 */
 

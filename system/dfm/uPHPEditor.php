@@ -1,17 +1,18 @@
 <?
 
-// Тёмная тема
-$darkTheme = false;
 $memo = c('fmPHPEditor->memo');
 
-$memo->gutter->color = $memo->color;
 $memo->selectedColor->foreground = 0;
 $memo->selectedColor->background = 16766637;
-$memo->font->size = 10;
+$memo->font->size = 12;
+$memo->activeLineColor = 15790320;
+$memo->gutter->color = 15000804;
+
 
 class evfmPHPEditorMEMO 
 {
-    public static function onDblClick($self)
+	/*
+	public static function onDblClick($self)
 	{
         $w = c('fmPHPEditor->panelActions')->w;
         if ($w < 35) 
@@ -22,7 +23,8 @@ class evfmPHPEditorMEMO
         if ($action)
             action_Simple::openDialog($action['DIALOG'], $action);
     }
-    
+	*/
+	
     public static function onMouseDown($self)
 	{
         $action = myActions::getAction(action_Simple::getLine());
@@ -56,9 +58,6 @@ class evfmPHPEditorMEMO
     }
 }
 
-// $memo->font->name = 'Consolas';
-
-$memo->activeLineColor = $darkTheme ? 4144959 : 15790320;
 
 class ev_fmPHPEditor_btn_new 
 {
@@ -66,7 +65,6 @@ class ev_fmPHPEditor_btn_new
 	{ 
 		c('fmPHPEditor->memo')->text = ''; 
 	}
-	
 }
 
 
@@ -106,8 +104,8 @@ class ev_fmPHPEditor_btn_find {
 	
     public static function onClick() {
 
-		c('fmReplaceDialog')->show();
-		c('fmReplaceDialog->findText')->setFocus();
+		c('fmFindDialog')->show();
+		c('fmFindDialog->findText')->setFocus();
     }
 }
 
@@ -157,7 +155,7 @@ class ev_fmPHPEditor_it_copy {
 
 class ev_fmPHPEditor_it_paste {
     public static function onClick($self){
-        c('fmPHPEditor->memo')->pasteFromClipboard();
+		c('fmPHPEditor->memo')->pasteFromClipboard();
     }
 }
 
@@ -185,7 +183,7 @@ class ev_fmPHPEditor_exit
 {
     public static function onClick($self)
 	{
-		if ( !c('fmPHPEditor')->visible )
+		if (!c('fmPHPEditor')->visible)
 			return;
 		
 		if (trim(c('fmPHPEditor')->lastText) != trim(c('fmPHPEditor->memo')->text))
@@ -200,21 +198,19 @@ class ev_fmPHPEditor_exit
 		}
 		
 		c('fmPHPEditor')->hide();
-		
 	}
 }
 
-class ev_fmPHPEditor_btn_options {
-    public static function onClick($self){
-        
+class ev_fmPHPEditor_btn_options
+{
+    public static function onClick($self)
+	{
         c('fmPHPEditor->SynPHPSyn')->saveToArray($arr);
         $arr['main']['color'] = c('fmPHPEditor->memo')->color;
 		
         if (c('fmEditorSettings')->showModal() != mrOk)
 		{
 			ev_fmEditorSettings::loadArray($arr);
-            // c('fmPHPEditor->SynPHPSyn')->loadFromArray($arr);
-            // c('fmPHPEditor->memo')->color = $color;
         }
     }
 }
@@ -222,91 +218,93 @@ class ev_fmPHPEditor_btn_options {
 /* Форматирование кода */
 class ev_fmPHPEditor_btn_format 
 {
-    public static function onClick ($self)
+	static function checkInternet() 
 	{
-        if(!Formatter::checkInternet())
+		$host = 'google.com';
+		$obj = new COM('winmgmts://localhost/root/CIMV2');
+
+		foreach ($obj->ExecQuery('SELECT * FROM Win32_PingStatus WHERE Address = "' . $host . '"') as $ping)
+			return $ping->statusCode === 0;
+	}
+	
+	static function format($code)
+	{
+        if (!self::checkInternet())
 		{
-			MessageBox (t("No internet connection."), t("Formating code"), MB_OK + MB_ICONERROR);
+			MessageBox (t('No internet connection.'), t('Formating code'), MB_ICONERROR);
 			return;
 		}
-        
-        $code = trim (c("fmPHPEditor->memo")->text);
+		
+		$paramsArray = array(
+			'spaces_around_map_operator' => 'on',
+			'spaces_around_assignment_operators' => 'on',
+			'spaces_around_bitwise_operators' => 'on',
+			'spaces_around_relational_operators' => 'on',
+			'spaces_around_equality_operators' => 'on',
+			'spaces_around_logical_operators' => 'on',
+			'spaces_around_math_operators' => 'on',
+			'rewrite_short_tag' => 'on',
+			'space_after_structures' => 'on',
+			'align_assignments' => 'on',
+			'indent_case_default' => 'on',
+			'indent_number' => '4',
+			'first_indent_number' => '0',
+			'indent_char' => ' ',
+			'indent_char' => '\t',
+			//'remove_empty_lines' => 'off',
+			'charset' => 'utf-8',
+			//'remove_comments' => 'off',
+			'indent_number' => '1',
+			'indent_style' => 'Allman',
+			'code' => iconv("CP1251", "UTF-8", $code)
+		);
+		
+		$vars        = http_build_query($paramsArray);
+		$options     = array(
+			'http' => array(
+				'method' => 'POST',
+				'header' => 'Content-type: application/x-www-form-urlencoded',
+				'content' => $vars
+			)
+		);
+		
+		$context     = stream_context_create($options);
+		$result      = file_get_contents('http://phpformatter.com/Output/', false, $context);
+		$array       = (array) json_decode($result);
+		$toRet       = $array['plainoutput'];
+		
+		$code = iconv('UTF-8', 'CP1251', $toRet);
+		
+		return $code;
+	}
+
+	static function onClick($self)
+	{
+        $code = trim(c('fmPHPEditor->memo')->text);
         
 		if (MessageBox(t('Are you sure you want to format code?'), t('Formating code'), MB_YESNO + MB_ICONQUESTION) == mrNo) 
 			return;
 		
-		$findTags = ev_fmPHPEditor_btn_format::findTags($code);
+		if ($flag = (strpos($code, '<?') !== 0))
+			$code = '<? ' . $code;
 		
-		ev_fmPHPEditor_btn_format::deleteTags (&$code);
-		ev_fmPHPEditor_btn_format::addTags (&$code);
-		
-		$formatedCode = trim (Formatter::format ($code));
-        
-        $x = c("fmPHPEditor->memo")->caretX;
-        $y = c("fmPHPEditor->memo")->caretY;
-        
-        if(!$formatedCode && $code) 
-        {
-            return MessageBox(t("Failed to formatting. Check the code for syntax errors."), "", MB_OK + MB_ICONERROR);
-        }
-		
-		if (!$findTags)
-			ev_fmPHPEditor_btn_format::deleteTags (&$formatedCode);
-		
-        c("fmPHPEditor->memo")->text = $formatedCode;
-    
-        c("fmPHPEditor->memo")->caretX = $x;
-        c("fmPHPEditor->memo")->caretY = $y;
-    
-        if($code != $formatedCode)
-            c('fmPHPEditor->btn_cancel')->enabled = true;
-    }
-	
+		$x = c('fmPHPEditor->memo')->caretX;
+        $y = c('fmPHPEditor->memo')->caretY;
 
-	// Возвращает TRUE, если PHP тэги найдены.
-	public static function findTags ($code)
-	{
-		if (empty($code))
-			return false;
+		$formatedCode = self::format($code);
 		
-		return (strpos(trim($code), '<?') === 0);
-			
-	}
-	
-	// Добавляет PHP тэги в код
-	public static function addTags ($code, $allTags = true)
-	{
-		if (empty ($code))
+        if (!$formatedCode && $code)
+        {
+            MessageBox(t('Failed to formatting. Check the code for syntax errors.'), '', MB_ICONERROR);
 			return;
-		
-		if (!self::findTags ($code))
-			$code = ($allTags ? ('<?php' . "\n" . "\n" . $code . "\n" . "\n" . '?>') : ('<? ' . $code));
-		
-		return $code;
-		
+        }
+
+		c('fmPHPEditor->memo')->text = $flag ? substr($formatedCode, 6) : $formatedCode;
+
+        c('fmPHPEditor->memo')->caretX = $x;
+        c('fmPHPEditor->memo')->caretY = $y;
+    
+        if ($code != $formatedCode)
+            c('fmPHPEditor->btn_cancel')->enabled = true;
 	}
-	
-	// Удаляет все PHP тэги из кода
-	public static function deleteTags ($code)
-	{
-		if (empty($code))
-			return;
-		
-		$code = trim($code);
-		if (strpos($code, '<?php') === 0) {
-			$code = substr($code, 5);
-		
-		} elseif (strpos($code, '<?') === 0) {
-			$code = substr($code, 2);
-		}
-		
-		if (strrpos($code, '?>') === (strlen($code) - 2)) {
-			$code = substr($code, 0, -2);
-		}
-		
-		// удаляем лишние пробелы и символы табуляции
-		$code = trim($code);
-		return $code;
-	}
-	
 }

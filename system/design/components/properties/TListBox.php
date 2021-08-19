@@ -2,8 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('List'),
                   'TYPE'=>'text',
@@ -16,9 +14,9 @@ $result[] = array(
                   'VALUES'=>array('taLeftJustify', 'taRightJustify', 'taCenter'),
                   );
 				  
-PropertiesList::add ('Font', &$result);
-PropertiesList::add('Items', &$result);
-PropertiesList::add('Bevel', &$result);
+addDefProp ('Font', &$result);
+addDefProp('Bevel', &$result);
+
 $result[] = array(
                   'CAPTION'=>t('Read Only'),
                   'TYPE'=>'check',
@@ -102,11 +100,7 @@ $result[] = array(
                   'PROP'=>'borderStyle',
                   'VALUES'=>array('bsNone', 'bsSingle'),
                   );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -117,5 +111,9 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
+
+addDefProp('Items', &$result);
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

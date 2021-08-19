@@ -484,11 +484,9 @@ object fmAbout: TfmAbout
   object label1: TLabel
     Left = 8
     Top = 504
-    Width = 72
-    Height = 24
-    AutoSize = False
+    Width = 77
+    Height = 17
     Caption = '{Modified by:}'
-	AutoSize = True
   end
   object author: TLabel
     Left = 385
@@ -496,6 +494,7 @@ object fmAbout: TfmAbout
     Width = 98
     Height = 17
     Cursor = crHandPoint
+    Hint = 'http://vk.com/id3493478'
     Caption = #1044#1084#1080#1090#1088#1080#1081' '#1047#1072#1081#1094#1077#1074
     Font.Charset = RUSSIAN_CHARSET
     Font.Color = 8939529
@@ -503,22 +502,23 @@ object fmAbout: TfmAbout
     Font.Name = 'Segoe UI Semilight'
     Font.Style = []
     ParentFont = False
-	Hint = 'https://vk.com/dmitriy_zayceff'
+    ParentShowHint = False
+    ShowHint = True
   end
   object link1: TLabel
     Left = 97
     Top = 504
-    Width = 85
+    Width = 88
     Height = 17
     Cursor = crHandPoint
-    Caption = #1044#1080#1084#1072' '#1057#1082#1088#1080#1087#1086#1074
+    Hint = 'http://vk.com/magic.breeze'
+    Caption = #1048#1074#1072#1085' '#1057#1090#1072#1089#1077#1074#1080#1095
     Font.Charset = RUSSIAN_CHARSET
     Font.Color = 7952896
     Font.Height = -13
     Font.Name = 'Segoe UI Semilight'
     Font.Style = []
     ParentFont = False
-	Hint = 'https://vk.com/magic.breeze'
   end
   object label2: TLabel
     Left = 344

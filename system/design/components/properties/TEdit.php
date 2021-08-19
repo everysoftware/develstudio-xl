@@ -2,7 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
@@ -30,7 +29,7 @@ $result[] = array(
                   'PROP'=>'marginRight'
                   );
 				  
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -54,7 +53,7 @@ $result[] = array(
                   'PROP'=>'fontColorOnEnter',
                   );
 
-PropertiesList::add('Bevel', &$result);
+addDefProp('Bevel', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Char Case'),
@@ -73,7 +72,18 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabOnEnter',
                   );
-PropertiesList::add('Ctl3D', &$result);
+
+$result[] = array(
+  'CAPTION'=>t('Ctl3D'),
+  'TYPE'=>'check',
+  'PROP'=>'ctl3D',
+);
+
+$result[] = array(
+	  'CAPTION'=>t('Parent Ctl3D'),
+	  'TYPE'=>'check',
+	  'PROP'=>'parentCtl3D',
+);
 $result[] = array(
                   'CAPTION'=>t('Auto Size'),
                   'TYPE'=>'check',
@@ -105,7 +115,7 @@ $result[] = array(
                   'PROP'=>'passwordChar',
                   );
 
-PropertiesList::add('Hint', &$result);
+addDefProp('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -116,10 +126,9 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'tabStop',
                   );
-PropertiesList::add ('Drag', &$result);
-
 $result[] = array('CAPTION'=>t('selStart'), 'PROP'=>'selStart');
 $result[] = array('CAPTION'=>t('selLength'), 'PROP'=>'selLength');
 $result[] = array('CAPTION'=>t('selText'), 'PROP'=>'selText');
 
+addDefProp('DefaultVisual', &$result);
 return $result;

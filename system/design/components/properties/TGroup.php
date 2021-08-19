@@ -2,7 +2,6 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
 $result[] = array(
                   'CAPTION'=>t('caption'),
                   'TYPE'=>'text',
@@ -15,9 +14,7 @@ $result[] = array(
                   'CLASS'=>'TFont',
                   );
 
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
+
+addDefProp('DefaultVisual', &$result);
 return $result;

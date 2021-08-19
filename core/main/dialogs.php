@@ -1,4 +1,5 @@
 <?
+
 global $_c, $APPLICATION;
 
 /* MessageBox flags */

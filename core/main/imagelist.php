@@ -1,12 +1,19 @@
 <?
 
 /*
+
+	Edited by Every Software (c) 2021
+	For DevelStudio XL
+	
+*/
+
+/*
   
   SoulEngine ImageList Library
   
-  2019 ver 0.3
+  2009 ver 0.2
   
-  Dim-S Software, Every Software (c) 2019
+  Dim-S Software (c) 2009
   
 */
 

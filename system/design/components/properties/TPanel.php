@@ -6,14 +6,12 @@ $result[] = array('CAPTION'=>t('Control List'),'PROP'=>'controlList');
 $result[] = array('CAPTION'=>t('Component Links'),'PROP'=>'componentLinks');
 $result[] = array('CAPTION'=>t('Component List'),'PROP'=>'componentList');
 
-PropertiesList::add('DefaultVisual', &$result);
-
 $result[] = array(
                   'CAPTION'=>t('Text'),
                   'TYPE'=>'text',
                   'PROP'=>'text',
                   );
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -77,9 +75,8 @@ $result[] = array(
                   'PROP'=>'Ctl3D',
                   );
 $result[] = array(
-                  'CAPTION'=>t('Double Buffer'),
-                  'TYPE'=>'check',
-                  'PROP'=>'doubleBuffer',
+                  'CAPTION'=>t('Double Buffered'),
+                  'PROP'=>'doubleBuffered',
                   );	
 $result[] = array(
                   'CAPTION'=>t('Locked'),
@@ -96,28 +93,7 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'fullRepaint',
                   );
-				  
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'showHint',
-                  );
-				  
-$result[] = array(
-                  'CAPTION'=>t('Parent Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentCustomHint',
-                  );
-$result[] = array(
-                  'CAPTION'=>t('Parent Show Hint'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentShowHint',
-                  );
+	addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Parent Color'),
                   'TYPE'=>'check',
@@ -134,11 +110,6 @@ $result[] = array(
                   'PROP'=>'parentCtl3D',
                   );
 $result[] = array(
-                  'CAPTION'=>t('Parent Double Buffered'),
-                  'TYPE'=>'check',
-                  'PROP'=>'parentDoubleBuffered',
-                  );
-$result[] = array(
                   'CAPTION'=>t('Parent Font'),
                   'TYPE'=>'check',
                   'PROP'=>'parentFont',
@@ -147,5 +118,7 @@ $result[] = array(
 $result[] = array('CAPTION'=>t('Dock  List'), 'PROP'=>'dockList');
 $result[] = array('CAPTION'=>t('Dock  Client Count'), 'PROP'=>'dockClientCount');
 $result[] = array('CAPTION'=>t('Dock  Orientation'), 'PROP'=>'dockOrientation');
+
+addDefProp('DefaultVisual', &$result);
 
 return $result;

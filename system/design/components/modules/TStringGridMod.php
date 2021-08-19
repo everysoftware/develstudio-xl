@@ -1,7 +1,6 @@
 <?php
 
 /* mod by xsnakes */
-// Recoded by MrCloudCraft (09/08/2017)
 
 #01 - clearEx($fixed = true)
 #02 - addRow($index = "END")

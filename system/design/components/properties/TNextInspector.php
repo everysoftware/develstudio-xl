@@ -7,8 +7,6 @@ $result[] = array(
                   // 'TYPE'=>'number',
                   'PROP'=>'selectedIndex',
                   );
-				  
-PropertiesList::add('DefaultVisual', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Enable Visual Styles'),
@@ -28,7 +26,7 @@ $result[] = array(
                   'PROP'=>'rowHeight',
                   );
 				  
-PropertiesList::add('Font', &$result);
+addDefProp('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Border Style'),
@@ -88,11 +86,8 @@ $result[] = array(
                   'TYPE'=>'check',
                   'PROP'=>'collapseGlyph',
                   );
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
-
+addDefProp ('Hint', &$result);
+				  
+addDefProp('DefaultVisual', &$result);
 
 return $result;

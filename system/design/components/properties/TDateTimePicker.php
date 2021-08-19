@@ -2,8 +2,7 @@
 
 $result = array();
 
-PropertiesList::add('DefaultVisual', &$result);
-PropertiesList::add ('Font', &$result);
+addDefProp ('Font', &$result);
 
 $result[] = array(
                   'CAPTION'=>t('Color'),
@@ -62,12 +61,7 @@ $result[] = array(
                   'TYPE'=>'text',
                   'PROP'=>'time',
                   );
-
-$result[] = array(
-                  'CAPTION'=>t('Hint'),
-                  'TYPE'=>'text',
-                  'PROP'=>'hint',
-                  );
+addDefProp ('Hint', &$result);
 $result[] = array(
                   'CAPTION'=>t('Tab Order'),
                   'TYPE'=>'number',
@@ -79,4 +73,5 @@ $result[] = array(
                   'PROP'=>'tabStop',
                   );
 
+addDefProp ('DefaultVisual', &$result);
 return $result;

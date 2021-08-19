@@ -1278,13 +1278,5 @@ object fmBuildProgram: TfmBuildProgram
       Caption = '{Save settings}'
       TabOrder = 7
     end
-    object c_clearbuild: TCheckBox
-      Left = 220
-      Top = 104
-      Width = 185
-      Height = 17
-      Caption = '{Clear build}'
-      TabOrder = 8
-    end
   end
 end

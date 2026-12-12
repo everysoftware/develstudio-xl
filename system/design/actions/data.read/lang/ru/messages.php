@@ -1,8 +1,8 @@
 <?
 
-  $m['File name'] = 'Èìÿ ôàéëà';
-  $m['Buffer - variable or object'] = 'Áóôåð - ïåðåìåííàÿ èëè îáúåêò';
-  $m['Read data'] = '×òåíèå äàííûõ';
-  $m['To read any data from file'] = 'Ïðî÷èòàòü ëþáûå äàííûå èç ôàéëà';
-  $m['Read data from %pr1% file and write result to %pr1%'] = 'Ïðî÷èòàòü äàííûå èç %pr1% ôàéëà è çàïèñàòü ðåçóëüòàò â %pr1%';
+  $m['File name'] = 'Ð˜Ð¼Ñ Ñ„Ð°Ð¹Ð»Ð°';
+  $m['Buffer - variable or object'] = 'Ð‘ÑƒÑ„ÐµÑ€ - Ð¿ÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ð°Ñ Ð¸Ð»Ð¸ Ð¾Ð±ÑŠÐµÐºÑ‚';
+  $m['Read data'] = 'Ð§Ñ‚ÐµÐ½Ð¸Ðµ Ð´Ð°Ð½Ð½Ñ‹Ñ…';
+  $m['To read any data from file'] = 'ÐŸÑ€Ð¾Ñ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ Ð»ÑŽÐ±Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ Ð¸Ð· Ñ„Ð°Ð¹Ð»Ð°';
+  $m['Read data from %pr1% file and write result to %pr1%'] = 'ÐŸÑ€Ð¾Ñ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ Ð´Ð°Ð½Ð½Ñ‹Ðµ Ð¸Ð· %pr1% Ñ„Ð°Ð¹Ð»Ð° Ð¸ Ð·Ð°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð² %pr1%';
   $GLOBALS['__M'] =& $m;

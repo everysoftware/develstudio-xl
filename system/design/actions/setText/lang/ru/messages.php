@@ -1,5 +1,5 @@
 <?
 
-$m['Set text of object'] = 'Çàäàòü òåêñò îáúåêòà';
-$m['Text of %pr1% object = %pr2%'] = 'Òåêñò %pr1% îáúåêòà = %pr2%';
+$m['Set text of object'] = 'Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ñ‚ÐµÐºÑÑ‚ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°';
+$m['Text of %pr1% object = %pr2%'] = 'Ð¢ÐµÐºÑÑ‚ %pr1% Ð¾Ð±ÑŠÐµÐºÑ‚Ð° = %pr2%';
 $GLOBALS['__M'] =& $m;

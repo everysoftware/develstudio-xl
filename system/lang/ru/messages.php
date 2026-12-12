@@ -1,1316 +1,1316 @@
 <?
 
 /* 
-	Языковой пакет RU
+	РЇР·С‹РєРѕРІРѕР№ РїР°РєРµС‚ RU
 	DevelStudio XL
 */
 
-$m['Selected Item'] = 'Выбранный элемент';
+$m['Selected Item'] = 'Р’С‹Р±СЂР°РЅРЅС‹Р№ СЌР»РµРјРµРЅС‚';
 
 # Xors3D
-$m['gr_3D'] = 'Игровые движки';
+$m['gr_3D'] = 'РРіСЂРѕРІС‹Рµ РґРІРёР¶РєРё';
 
-# Новые группы компонентов
-$m['gr_DSXL'] = 'Дополнения';
+# РќРѕРІС‹Рµ РіСЂСѓРїРїС‹ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
+$m['gr_DSXL'] = 'Р”РѕРїРѕР»РЅРµРЅРёСЏ';
 
-# Подсказки кнопок
-$m['Format code'] = 'Форматировать код';
+# РџРѕРґСЃРєР°Р·РєРё РєРЅРѕРїРѕРє
+$m['Format code'] = 'Р¤РѕСЂРјР°С‚РёСЂРѕРІР°С‚СЊ РєРѕРґ';
 
-# Чекбоксы
-$m['Protect the project with Felty'] = 'Защитить проект с помощью Felty';
-$m['Obfuscate events'] = 'Обфусцировать события';
-$m['Join files with Enigma VB'] = 'Склеить файлы с помощью Enigma VB';
-$m['Join'] = 'Склеить';
+# Р§РµРєР±РѕРєСЃС‹
+$m['Protect the project with Felty'] = 'Р—Р°С‰РёС‚РёС‚СЊ РїСЂРѕРµРєС‚ СЃ РїРѕРјРѕС‰СЊСЋ Felty';
+$m['Obfuscate events'] = 'РћР±С„СѓСЃС†РёСЂРѕРІР°С‚СЊ СЃРѕР±С‹С‚РёСЏ';
+$m['Join files with Enigma VB'] = 'РЎРєР»РµРёС‚СЊ С„Р°Р№Р»С‹ СЃ РїРѕРјРѕС‰СЊСЋ Enigma VB';
+$m['Join'] = 'РЎРєР»РµРёС‚СЊ';
 
-# Непереведённое
-$m['Backup Projects'] = 'Резервное копирование';
-$m['To stop sound from %pr1%'] = 'Остановить воспроизведение %pr1%';
-$m['Show message with title'] = 'Показать сообщение с заголовком';
-$m['Show message'] = 'Сообщение';
-$m['Form Caption'] = 'Заголовок формы';
-$m['Small icons'] = 'Маленькие иконки';
-$m['Large icons'] = 'Большие иконки';
-$m['Big icons'] = 'Большие иконки';
-$m['on line'] = 'на строке';
-$m['Console'] = 'Консоль';
-$m['Language'] = 'Язык';
-$m['Project script'] = 'Скрипт проекта';
-$m['Eval'] = 'Выполнить код'; // утила Eval
-$m['Event'] = 'Событие';
-$m['To read description of module, click on it in this list'] = 'Чтобы прочесть описание модуля, кликните по нему в списке';
-$m['No description'] = 'Описание отсутствует';
-$m['Project scripts'] = 'Скрипты проекта';
-$m['Available scripts'] = 'Доступные скрипты';
-$m['Scripts'] = 'Скрипты';
-$m['Modified by:'] = 'Модификация:';
-$m['Component search'] = 'Поиск компонента';
-$m['Find component'] = 'Найти компонент';
-$m['Component name'] = 'Имя компонента';
-$m['Change font'] = 'Изменить шрифт';
-$m['Font:'] = 'Шрифт:';
+# РќРµРїРµСЂРµРІРµРґС‘РЅРЅРѕРµ
+$m['Backup Projects'] = 'Р РµР·РµСЂРІРЅРѕРµ РєРѕРїРёСЂРѕРІР°РЅРёРµ';
+$m['To stop sound from %pr1%'] = 'РћСЃС‚Р°РЅРѕРІРёС‚СЊ РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёРµ %pr1%';
+$m['Show message with title'] = 'РџРѕРєР°Р·Р°С‚СЊ СЃРѕРѕР±С‰РµРЅРёРµ СЃ Р·Р°РіРѕР»РѕРІРєРѕРј';
+$m['Show message'] = 'РЎРѕРѕР±С‰РµРЅРёРµ';
+$m['Form Caption'] = 'Р—Р°РіРѕР»РѕРІРѕРє С„РѕСЂРјС‹';
+$m['Small icons'] = 'РњР°Р»РµРЅСЊРєРёРµ РёРєРѕРЅРєРё';
+$m['Large icons'] = 'Р‘РѕР»СЊС€РёРµ РёРєРѕРЅРєРё';
+$m['Big icons'] = 'Р‘РѕР»СЊС€РёРµ РёРєРѕРЅРєРё';
+$m['on line'] = 'РЅР° СЃС‚СЂРѕРєРµ';
+$m['Console'] = 'РљРѕРЅСЃРѕР»СЊ';
+$m['Language'] = 'РЇР·С‹Рє';
+$m['Project script'] = 'РЎРєСЂРёРїС‚ РїСЂРѕРµРєС‚Р°';
+$m['Eval'] = 'Р’С‹РїРѕР»РЅРёС‚СЊ РєРѕРґ'; // СѓС‚РёР»Р° Eval
+$m['Event'] = 'РЎРѕР±С‹С‚РёРµ';
+$m['To read description of module, click on it in this list'] = 'Р§С‚РѕР±С‹ РїСЂРѕС‡РµСЃС‚СЊ РѕРїРёСЃР°РЅРёРµ РјРѕРґСѓР»СЏ, РєР»РёРєРЅРёС‚Рµ РїРѕ РЅРµРјСѓ РІ СЃРїРёСЃРєРµ';
+$m['No description'] = 'РћРїРёСЃР°РЅРёРµ РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚';
+$m['Project scripts'] = 'РЎРєСЂРёРїС‚С‹ РїСЂРѕРµРєС‚Р°';
+$m['Available scripts'] = 'Р”РѕСЃС‚СѓРїРЅС‹Рµ СЃРєСЂРёРїС‚С‹';
+$m['Scripts'] = 'РЎРєСЂРёРїС‚С‹';
+$m['Modified by:'] = 'РњРѕРґРёС„РёРєР°С†РёСЏ:';
+$m['Component search'] = 'РџРѕРёСЃРє РєРѕРјРїРѕРЅРµРЅС‚Р°';
+$m['Find component'] = 'РќР°Р№С‚Рё РєРѕРјРїРѕРЅРµРЅС‚';
+$m['Component name'] = 'РРјСЏ РєРѕРјРїРѕРЅРµРЅС‚Р°';
+$m['Change font'] = 'РР·РјРµРЅРёС‚СЊ С€СЂРёС„С‚';
+$m['Font:'] = 'РЁСЂРёС„С‚:';
 
-# Сообщения
-$m['ATTENTION! The compiled file will be glued together with ALL the files and folders that are in the compilation directory! Put in the compilation directory only those files with which you want to glue your exe.'] = 'ВНИМАНИЕ! Скомпилированный файл будет склеен со ВСЕМИ файлами и папками, которые находятся в директории компиляции! Поместите в директорию комплиляции только те файлы, с которыми хотите склеить ваш exe.';
-$m['The file is not a compiled DevelStudio project'] = 'Файл не является скомпилированным проектом DevelStudio';
-$m['Format "%s" is not supported!'] = 'Формат "%s" не поддерживается!';
-$m['Unable to remove the system highlighting'] = 'Невозможно удалить системную подсветку';
-$m['No internet connection.'] = 'Нет подключения к интернету';
-$m['Are you sure you want to format code?'] = 'Вы действительно хотите форматировать код?';
+# РЎРѕРѕР±С‰РµРЅРёСЏ
+$m['ATTENTION! The compiled file will be glued together with ALL the files and folders that are in the compilation directory! Put in the compilation directory only those files with which you want to glue your exe.'] = 'Р’РќРРњРђРќРР•! РЎРєРѕРјРїРёР»РёСЂРѕРІР°РЅРЅС‹Р№ С„Р°Р№Р» Р±СѓРґРµС‚ СЃРєР»РµРµРЅ СЃРѕ Р’РЎР•РњР С„Р°Р№Р»Р°РјРё Рё РїР°РїРєР°РјРё, РєРѕС‚РѕСЂС‹Рµ РЅР°С…РѕРґСЏС‚СЃСЏ РІ РґРёСЂРµРєС‚РѕСЂРёРё РєРѕРјРїРёР»СЏС†РёРё! РџРѕРјРµСЃС‚РёС‚Рµ РІ РґРёСЂРµРєС‚РѕСЂРёСЋ РєРѕРјРїР»РёР»СЏС†РёРё С‚РѕР»СЊРєРѕ С‚Рµ С„Р°Р№Р»С‹, СЃ РєРѕС‚РѕСЂС‹РјРё С…РѕС‚РёС‚Рµ СЃРєР»РµРёС‚СЊ РІР°С€ exe.';
+$m['The file is not a compiled DevelStudio project'] = 'Р¤Р°Р№Р» РЅРµ СЏРІР»СЏРµС‚СЃСЏ СЃРєРѕРјРїРёР»РёСЂРѕРІР°РЅРЅС‹Рј РїСЂРѕРµРєС‚РѕРј DevelStudio';
+$m['Format "%s" is not supported!'] = 'Р¤РѕСЂРјР°С‚ "%s" РЅРµ РїРѕРґРґРµСЂР¶РёРІР°РµС‚СЃСЏ!';
+$m['Unable to remove the system highlighting'] = 'РќРµРІРѕР·РјРѕР¶РЅРѕ СѓРґР°Р»РёС‚СЊ СЃРёСЃС‚РµРјРЅСѓСЋ РїРѕРґСЃРІРµС‚РєСѓ';
+$m['No internet connection.'] = 'РќРµС‚ РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє РёРЅС‚РµСЂРЅРµС‚Сѓ';
+$m['Are you sure you want to format code?'] = 'Р’С‹ РґРµР№СЃС‚РІРёС‚РµР»СЊРЅРѕ С…РѕС‚РёС‚Рµ С„РѕСЂРјР°С‚РёСЂРѕРІР°С‚СЊ РєРѕРґ?';
 
-$m['Failed to formatting. Check the code for syntax errors.'] = 'Ошибка форматирования. Проверьте код на наличие синтаксических ошибок.';
-$m['Not TIB!'] = 'Компонент TIB не найден на текущей форме!'; // TIB
+$m['Failed to formatting. Check the code for syntax errors.'] = 'РћС€РёР±РєР° С„РѕСЂРјР°С‚РёСЂРѕРІР°РЅРёСЏ. РџСЂРѕРІРµСЂСЊС‚Рµ РєРѕРґ РЅР° РЅР°Р»РёС‡РёРµ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёС… РѕС€РёР±РѕРє.';
+$m['Not TIB!'] = 'РљРѕРјРїРѕРЅРµРЅС‚ TIB РЅРµ РЅР°Р№РґРµРЅ РЅР° С‚РµРєСѓС‰РµР№ С„РѕСЂРјРµ!'; // TIB
 
-$m['To load %pr1% form with mode %pr2%'] = 'Загрузить форму %pr1% в режиме %pr2%'; // loadForm
-$m['The following non-existent classes are used in the project:'] = 'В проекте используются следующие несуществующие классы:';
-$m['You are trying to load an old format project, so it can work with errors. Do you want to continue?'] = 'Вы пытаетесь загрузить проект старого формата, он может работать с ошибками. Хотите продолжить?';
-$m["To apply the changes, restart DevelStudio. \nDo you want to do this now?"] = "Для применения изменений, перезапустите среду. \nХотите сделать это сейчас?";
-$m["All unsaved data will be lost. \nDo you want to save the project before exit?"] = "Все данные будут утеряны.\nВы хотите сохранить проект перед выходом?";
-$m["Changes to the project will not be saved! \nDo you really want to restart DevelStudio?"] = "Изменения в проекте не сохранены! \nВы действительно хотите перезапустить DevelStudio?";
-$m["Write the %s module in /core/php.ini to the extensions section"] = "Пропишите %s модуль в /core/php.ini в секцию extensions";
-$m["No access to write to the selected folder!"] = 'Нет доступа для записи к выбранной папке!';
-$m['Are you sure you want to delete the form'] = 'Вы точно хотите удалить форму';
-$m['Could not delete single form'] = 'Нельзя удалить единственную форму проекта';
-$m['Invalid syntax highlight name'] = 'Недопустимое имя подсветки синтаксиса.';
-$m['All available scripts are in the DevelStudio /system/classes folder. All ticked scripts are automatically attached to the exe file.'] = 'Все доступные скрипты находятся в папке среды /system/classes. Все отмеченные галочкой скрипты автоматически прикрепляются к exe файлу.';
-$m['All added scripts are in the project folder /scripts/. All of them are automatically attached to the exe file.'] = 'Все добавленные скрипты находятся в папке проекта /scripts/. Все они автоматически прикрепляются к exe файлу.';
-$m['Invalid syntax highlight name'] = 'Недопустимое имя подсветки синтаксиса.';
-$m['All data will be lost. Do you want to save the event?'] = 'Все данные будут утеряны. Вы хотите сохранить событие?';
-$m['Could not parse DSPAK file'] = 'Не удалось прочитать DSPAK файл';
-$m['Do you really want to delete the selected file?'] = 'Вы действительно хотите удалить выбранный файл?';
-$m['Component not found!'] = 'Компонент не найден!';
+$m['To load %pr1% form with mode %pr2%'] = 'Р—Р°РіСЂСѓР·РёС‚СЊ С„РѕСЂРјСѓ %pr1% РІ СЂРµР¶РёРјРµ %pr2%'; // loadForm
+$m['The following non-existent classes are used in the project:'] = 'Р’ РїСЂРѕРµРєС‚Рµ РёСЃРїРѕР»СЊР·СѓСЋС‚СЃСЏ СЃР»РµРґСѓСЋС‰РёРµ РЅРµСЃСѓС‰РµСЃС‚РІСѓСЋС‰РёРµ РєР»Р°СЃСЃС‹:';
+$m['You are trying to load an old format project, so it can work with errors. Do you want to continue?'] = 'Р’С‹ РїС‹С‚Р°РµС‚РµСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РїСЂРѕРµРєС‚ СЃС‚Р°СЂРѕРіРѕ С„РѕСЂРјР°С‚Р°, РѕРЅ РјРѕР¶РµС‚ СЂР°Р±РѕС‚Р°С‚СЊ СЃ РѕС€РёР±РєР°РјРё. РҐРѕС‚РёС‚Рµ РїСЂРѕРґРѕР»Р¶РёС‚СЊ?';
+$m["To apply the changes, restart DevelStudio. \nDo you want to do this now?"] = "Р”Р»СЏ РїСЂРёРјРµРЅРµРЅРёСЏ РёР·РјРµРЅРµРЅРёР№, РїРµСЂРµР·Р°РїСѓСЃС‚РёС‚Рµ СЃСЂРµРґСѓ. \nРҐРѕС‚РёС‚Рµ СЃРґРµР»Р°С‚СЊ СЌС‚Рѕ СЃРµР№С‡Р°СЃ?";
+$m["All unsaved data will be lost. \nDo you want to save the project before exit?"] = "Р’СЃРµ РґР°РЅРЅС‹Рµ Р±СѓРґСѓС‚ СѓС‚РµСЂСЏРЅС‹.\nР’С‹ С…РѕС‚РёС‚Рµ СЃРѕС…СЂР°РЅРёС‚СЊ РїСЂРѕРµРєС‚ РїРµСЂРµРґ РІС‹С…РѕРґРѕРј?";
+$m["Changes to the project will not be saved! \nDo you really want to restart DevelStudio?"] = "РР·РјРµРЅРµРЅРёСЏ РІ РїСЂРѕРµРєС‚Рµ РЅРµ СЃРѕС…СЂР°РЅРµРЅС‹! \nР’С‹ РґРµР№СЃС‚РІРёС‚РµР»СЊРЅРѕ С…РѕС‚РёС‚Рµ РїРµСЂРµР·Р°РїСѓСЃС‚РёС‚СЊ DevelStudio?";
+$m["Write the %s module in /core/php.ini to the extensions section"] = "РџСЂРѕРїРёС€РёС‚Рµ %s РјРѕРґСѓР»СЊ РІ /core/php.ini РІ СЃРµРєС†РёСЋ extensions";
+$m["No access to write to the selected folder!"] = 'РќРµС‚ РґРѕСЃС‚СѓРїР° РґР»СЏ Р·Р°РїРёСЃРё Рє РІС‹Р±СЂР°РЅРЅРѕР№ РїР°РїРєРµ!';
+$m['Are you sure you want to delete the form'] = 'Р’С‹ С‚РѕС‡РЅРѕ С…РѕС‚РёС‚Рµ СѓРґР°Р»РёС‚СЊ С„РѕСЂРјСѓ';
+$m['Could not delete single form'] = 'РќРµР»СЊР·СЏ СѓРґР°Р»РёС‚СЊ РµРґРёРЅСЃС‚РІРµРЅРЅСѓСЋ С„РѕСЂРјСѓ РїСЂРѕРµРєС‚Р°';
+$m['Invalid syntax highlight name'] = 'РќРµРґРѕРїСѓСЃС‚РёРјРѕРµ РёРјСЏ РїРѕРґСЃРІРµС‚РєРё СЃРёРЅС‚Р°РєСЃРёСЃР°.';
+$m['All available scripts are in the DevelStudio /system/classes folder. All ticked scripts are automatically attached to the exe file.'] = 'Р’СЃРµ РґРѕСЃС‚СѓРїРЅС‹Рµ СЃРєСЂРёРїС‚С‹ РЅР°С…РѕРґСЏС‚СЃСЏ РІ РїР°РїРєРµ СЃСЂРµРґС‹ /system/classes. Р’СЃРµ РѕС‚РјРµС‡РµРЅРЅС‹Рµ РіР°Р»РѕС‡РєРѕР№ СЃРєСЂРёРїС‚С‹ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїСЂРёРєСЂРµРїР»СЏСЋС‚СЃСЏ Рє exe С„Р°Р№Р»Сѓ.';
+$m['All added scripts are in the project folder /scripts/. All of them are automatically attached to the exe file.'] = 'Р’СЃРµ РґРѕР±Р°РІР»РµРЅРЅС‹Рµ СЃРєСЂРёРїС‚С‹ РЅР°С…РѕРґСЏС‚СЃСЏ РІ РїР°РїРєРµ РїСЂРѕРµРєС‚Р° /scripts/. Р’СЃРµ РѕРЅРё Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїСЂРёРєСЂРµРїР»СЏСЋС‚СЃСЏ Рє exe С„Р°Р№Р»Сѓ.';
+$m['Invalid syntax highlight name'] = 'РќРµРґРѕРїСѓСЃС‚РёРјРѕРµ РёРјСЏ РїРѕРґСЃРІРµС‚РєРё СЃРёРЅС‚Р°РєСЃРёСЃР°.';
+$m['All data will be lost. Do you want to save the event?'] = 'Р’СЃРµ РґР°РЅРЅС‹Рµ Р±СѓРґСѓС‚ СѓС‚РµСЂСЏРЅС‹. Р’С‹ С…РѕС‚РёС‚Рµ СЃРѕС…СЂР°РЅРёС‚СЊ СЃРѕР±С‹С‚РёРµ?';
+$m['Could not parse DSPAK file'] = 'РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ DSPAK С„Р°Р№Р»';
+$m['Do you really want to delete the selected file?'] = 'Р’С‹ РґРµР№СЃС‚РІРёС‚РµР»СЊРЅРѕ С…РѕС‚РёС‚Рµ СѓРґР°Р»РёС‚СЊ РІС‹Р±СЂР°РЅРЅС‹Р№ С„Р°Р№Р»?';
+$m['Component not found!'] = 'РљРѕРјРїРѕРЅРµРЅС‚ РЅРµ РЅР°Р№РґРµРЅ!';
 
 // eval
-$m['Syntax error!'] = 'Ошибка синтаксиса!';
-$m['An unsaved script will be lost! Create a new script?'] = 'Не сохраненный скрипт будет потерян! Создать новый скрипт?';
-$m['Do you want to overwrite the script "%s"?'] = 'Перезаписать скрипт "%s"?';
-$m['The script was not found!'] = 'Скрипт не найден!';
-$m['An unsaved script will be lost! Load the selected script?'] = 'Не сохраненный скрипт будет потерян! Загрузить выбранный скрипт?';
-$m['Are you sure you want to delete the selected script?'] = 'Вы действительно хотите удалить выбранный скрипт?';
-$m['A script with this name already exists! Replace?'] = 'Скрипт с таким именем уже существует! Заменить?';
-$m['Enter the name of the script!'] = 'Введите имя скрипта!';
+$m['Syntax error!'] = 'РћС€РёР±РєР° СЃРёРЅС‚Р°РєСЃРёСЃР°!';
+$m['An unsaved script will be lost! Create a new script?'] = 'РќРµ СЃРѕС…СЂР°РЅРµРЅРЅС‹Р№ СЃРєСЂРёРїС‚ Р±СѓРґРµС‚ РїРѕС‚РµСЂСЏРЅ! РЎРѕР·РґР°С‚СЊ РЅРѕРІС‹Р№ СЃРєСЂРёРїС‚?';
+$m['Do you want to overwrite the script "%s"?'] = 'РџРµСЂРµР·Р°РїРёСЃР°С‚СЊ СЃРєСЂРёРїС‚ "%s"?';
+$m['The script was not found!'] = 'РЎРєСЂРёРїС‚ РЅРµ РЅР°Р№РґРµРЅ!';
+$m['An unsaved script will be lost! Load the selected script?'] = 'РќРµ СЃРѕС…СЂР°РЅРµРЅРЅС‹Р№ СЃРєСЂРёРїС‚ Р±СѓРґРµС‚ РїРѕС‚РµСЂСЏРЅ! Р—Р°РіСЂСѓР·РёС‚СЊ РІС‹Р±СЂР°РЅРЅС‹Р№ СЃРєСЂРёРїС‚?';
+$m['Are you sure you want to delete the selected script?'] = 'Р’С‹ РґРµР№СЃС‚РІРёС‚РµР»СЊРЅРѕ С…РѕС‚РёС‚Рµ СѓРґР°Р»РёС‚СЊ РІС‹Р±СЂР°РЅРЅС‹Р№ СЃРєСЂРёРїС‚?';
+$m['A script with this name already exists! Replace?'] = 'РЎРєСЂРёРїС‚ СЃ С‚Р°РєРёРј РёРјРµРЅРµРј СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚! Р—Р°РјРµРЅРёС‚СЊ?';
+$m['Enter the name of the script!'] = 'Р’РІРµРґРёС‚Рµ РёРјСЏ СЃРєСЂРёРїС‚Р°!';
 
-// дополнения
-$m['Question'] = 'Вопрос';
-$m["Package %s is already installed, do you want to update it?"] = "Пакет %s уже установлен, вы хотите его обновить?";
-$m["The %s package is already installed with latest version!"] = "Пакет %s уже установлен более новой версии!";
-$m["The package %s is already installed!"] = "Пакет %s уже установлен!";
+// РґРѕРїРѕР»РЅРµРЅРёСЏ
+$m['Question'] = 'Р’РѕРїСЂРѕСЃ';
+$m["Package %s is already installed, do you want to update it?"] = "РџР°РєРµС‚ %s СѓР¶Рµ СѓСЃС‚Р°РЅРѕРІР»РµРЅ, РІС‹ С…РѕС‚РёС‚Рµ РµРіРѕ РѕР±РЅРѕРІРёС‚СЊ?";
+$m["The %s package is already installed with latest version!"] = "РџР°РєРµС‚ %s СѓР¶Рµ СѓСЃС‚Р°РЅРѕРІР»РµРЅ Р±РѕР»РµРµ РЅРѕРІРѕР№ РІРµСЂСЃРёРё!";
+$m["The package %s is already installed!"] = "РџР°РєРµС‚ %s СѓР¶Рµ СѓСЃС‚Р°РЅРѕРІР»РµРЅ!";
 
-// бэкап
-$m['Creating a Backup'] = 'Создание резервной копии';
-$m['The name of the backup folder should not contain the following characters'] = 'Название папки резервных копий не должно содержать следующих символов';
+// Р±СЌРєР°Рї
+$m['Creating a Backup'] = 'РЎРѕР·РґР°РЅРёРµ СЂРµР·РµСЂРІРЅРѕР№ РєРѕРїРёРё';
+$m['The name of the backup folder should not contain the following characters'] = 'РќР°Р·РІР°РЅРёРµ РїР°РїРєРё СЂРµР·РµСЂРІРЅС‹С… РєРѕРїРёР№ РЅРµ РґРѕР»Р¶РЅРѕ СЃРѕРґРµСЂР¶Р°С‚СЊ СЃР»РµРґСѓСЋС‰РёС… СЃРёРјРІРѕР»РѕРІ';
 
 // core/debug/debugclass.php
-$m['Component "%s" not found for set "%s" property'] = 'Компонент "%s" не найден для установки свойства "%s"';
-$m['Component "%s" not found for set "%s" property'] = 'Компонент "%s" не найден для получения свойства "%s"';
-$m['Component "%s" not found for call "%s" method'] = 'Компонент "%s" не найден для вызова метода "%s"';
-$m['Change the GUI in the thread forbidden - SET "%s"->"%s" = ...'] = 'Изменение GUI в потоке недоступно';
-$m['Component "%s" not found for call "%s" method'] = 'Компонент "%s" не найден для вызова метода "%s"';
-$m['Component "%s" not found for call "%s" method'] = 'Компонент "%s" не найден для вызова метода "%s"'; 
+$m['Component "%s" not found for set "%s" property'] = 'РљРѕРјРїРѕРЅРµРЅС‚ "%s" РЅРµ РЅР°Р№РґРµРЅ РґР»СЏ СѓСЃС‚Р°РЅРѕРІРєРё СЃРІРѕР№СЃС‚РІР° "%s"';
+$m['Component "%s" not found for set "%s" property'] = 'РљРѕРјРїРѕРЅРµРЅС‚ "%s" РЅРµ РЅР°Р№РґРµРЅ РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ СЃРІРѕР№СЃС‚РІР° "%s"';
+$m['Component "%s" not found for call "%s" method'] = 'РљРѕРјРїРѕРЅРµРЅС‚ "%s" РЅРµ РЅР°Р№РґРµРЅ РґР»СЏ РІС‹Р·РѕРІР° РјРµС‚РѕРґР° "%s"';
+$m['Change the GUI in the thread forbidden - SET "%s"->"%s" = ...'] = 'РР·РјРµРЅРµРЅРёРµ GUI РІ РїРѕС‚РѕРєРµ РЅРµРґРѕСЃС‚СѓРїРЅРѕ';
+$m['Component "%s" not found for call "%s" method'] = 'РљРѕРјРїРѕРЅРµРЅС‚ "%s" РЅРµ РЅР°Р№РґРµРЅ РґР»СЏ РІС‹Р·РѕРІР° РјРµС‚РѕРґР° "%s"';
+$m['Component "%s" not found for call "%s" method'] = 'РљРѕРјРїРѕРЅРµРЅС‚ "%s" РЅРµ РЅР°Р№РґРµРЅ РґР»СЏ РІС‹Р·РѕРІР° РјРµС‚РѕРґР° "%s"'; 
 
-# Заголовки окон
-$m['Lang switch'] = 'Смена языков';
-$m['Formating code'] = 'Форматировние кода';
-$m['array_editor'] = 'Редактор списков';
-$m['Find'] = 'Поиск';
+# Р—Р°РіРѕР»РѕРІРєРё РѕРєРѕРЅ
+$m['Lang switch'] = 'РЎРјРµРЅР° СЏР·С‹РєРѕРІ';
+$m['Formating code'] = 'Р¤РѕСЂРјР°С‚РёСЂРѕРІРЅРёРµ РєРѕРґР°';
+$m['array_editor'] = 'Р РµРґР°РєС‚РѕСЂ СЃРїРёСЃРєРѕРІ';
+$m['Find'] = 'РџРѕРёСЃРє';
 
-# Логгер
-$m['Welcome to DevelStudio XL'] = 'Добро пожаловать в DevelStudio XL'; // Приветствие
+# Р›РѕРіРіРµСЂ
+$m['Welcome to DevelStudio XL'] = 'Р”РѕР±СЂРѕ РїРѕР¶Р°Р»РѕРІР°С‚СЊ РІ DevelStudio XL'; // РџСЂРёРІРµС‚СЃС‚РІРёРµ
 
-$m['Error'] = 'Ошибка';
-$m['Done'] = 'Готово';
-$m['Warning'] = 'Предупреждение';
-$m['Info'] = 'Инфо';
-$m['Debug'] = 'Отладка';
-$m['Backup'] = 'Резервные копии';
+$m['Error'] = 'РћС€РёР±РєР°';
+$m['Done'] = 'Р“РѕС‚РѕРІРѕ';
+$m['Warning'] = 'РџСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµ';
+$m['Info'] = 'РРЅС„Рѕ';
+$m['Debug'] = 'РћС‚Р»Р°РґРєР°';
+$m['Backup'] = 'Р РµР·РµСЂРІРЅС‹Рµ РєРѕРїРёРё';
 
-$m['Build the program'] = 'Сборка программы';
-$m['Run the program'] = 'Запускаем программу';
-$m['Program file is busy, try again'] = 'Файл программы занят, пробуем снова';
-$m['Try to start the DevelStudio with administrator rights'] = 'Попробуйте запустить среду с правами администратора';
-$m['Compile error'] = 'Ошибка компиляции';
-$m['Compiling the Project'] = 'Компиляция проекта';
-$m['Protecting the Project with Felty'] = 'Защита проекта';
-$m['Use BCompiler!'] = 'Используем BCompiler!';
-$m['Generate code for events'] = 'Генерируем код для событий';
-$m['Modify the events for BCompiler'] = 'Модифицируем события для BCompiler\'a';
-$m['Compile the sources with BCompiler'] = 'Компилируем исходники BCompiler\'ом';
-$m['Generate the main module'] = 'Генерируем основной модуль';
-$m['Save the main module'] = 'Сохраняем основной модуль';
-$m['Generate Forms'] = 'Генерируем формы';
-$m['Save project configuration'] = 'Сохраняем конфигурацию проекта';
-$m['Attaching PHP Modules'] = 'Добавляем PHP Модули';
-$m['Attaching Resources'] = 'Добавляем ресурсы';
-$m['Generating the PHP.ini configuration'] = 'Генерируем конфигурацию PHP.ini';
-$m['Compiling the file with bcompiler '] = 'Компилируем файл bcompier-ом ';
-$m['Build completed in'] = 'Сборка завершена за';
-$m['in'] = 'за';
-$m['sec'] = 'сек';
-$m['Obfuscating events'] = 'Обфускация событий';
-$m['Joining files'] = 'Склейка файлов';
+$m['Build the program'] = 'РЎР±РѕСЂРєР° РїСЂРѕРіСЂР°РјРјС‹';
+$m['Run the program'] = 'Р—Р°РїСѓСЃРєР°РµРј РїСЂРѕРіСЂР°РјРјСѓ';
+$m['Program file is busy, try again'] = 'Р¤Р°Р№Р» РїСЂРѕРіСЂР°РјРјС‹ Р·Р°РЅСЏС‚, РїСЂРѕР±СѓРµРј СЃРЅРѕРІР°';
+$m['Try to start the DevelStudio with administrator rights'] = 'РџРѕРїСЂРѕР±СѓР№С‚Рµ Р·Р°РїСѓСЃС‚РёС‚СЊ СЃСЂРµРґСѓ СЃ РїСЂР°РІР°РјРё Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°';
+$m['Compile error'] = 'РћС€РёР±РєР° РєРѕРјРїРёР»СЏС†РёРё';
+$m['Compiling the Project'] = 'РљРѕРјРїРёР»СЏС†РёСЏ РїСЂРѕРµРєС‚Р°';
+$m['Protecting the Project with Felty'] = 'Р—Р°С‰РёС‚Р° РїСЂРѕРµРєС‚Р°';
+$m['Use BCompiler!'] = 'РСЃРїРѕР»СЊР·СѓРµРј BCompiler!';
+$m['Generate code for events'] = 'Р“РµРЅРµСЂРёСЂСѓРµРј РєРѕРґ РґР»СЏ СЃРѕР±С‹С‚РёР№';
+$m['Modify the events for BCompiler'] = 'РњРѕРґРёС„РёС†РёСЂСѓРµРј СЃРѕР±С‹С‚РёСЏ РґР»СЏ BCompiler\'a';
+$m['Compile the sources with BCompiler'] = 'РљРѕРјРїРёР»РёСЂСѓРµРј РёСЃС…РѕРґРЅРёРєРё BCompiler\'РѕРј';
+$m['Generate the main module'] = 'Р“РµРЅРµСЂРёСЂСѓРµРј РѕСЃРЅРѕРІРЅРѕР№ РјРѕРґСѓР»СЊ';
+$m['Save the main module'] = 'РЎРѕС…СЂР°РЅСЏРµРј РѕСЃРЅРѕРІРЅРѕР№ РјРѕРґСѓР»СЊ';
+$m['Generate Forms'] = 'Р“РµРЅРµСЂРёСЂСѓРµРј С„РѕСЂРјС‹';
+$m['Save project configuration'] = 'РЎРѕС…СЂР°РЅСЏРµРј РєРѕРЅС„РёРіСѓСЂР°С†РёСЋ РїСЂРѕРµРєС‚Р°';
+$m['Attaching PHP Modules'] = 'Р”РѕР±Р°РІР»СЏРµРј PHP РњРѕРґСѓР»Рё';
+$m['Attaching Resources'] = 'Р”РѕР±Р°РІР»СЏРµРј СЂРµСЃСѓСЂСЃС‹';
+$m['Generating the PHP.ini configuration'] = 'Р“РµРЅРµСЂРёСЂСѓРµРј РєРѕРЅС„РёРіСѓСЂР°С†РёСЋ PHP.ini';
+$m['Compiling the file with bcompiler '] = 'РљРѕРјРїРёР»РёСЂСѓРµРј С„Р°Р№Р» bcompier-РѕРј ';
+$m['Build completed in'] = 'РЎР±РѕСЂРєР° Р·Р°РІРµСЂС€РµРЅР° Р·Р°';
+$m['in'] = 'Р·Р°';
+$m['sec'] = 'СЃРµРє';
+$m['Obfuscating events'] = 'РћР±С„СѓСЃРєР°С†РёСЏ СЃРѕР±С‹С‚РёР№';
+$m['Joining files'] = 'РЎРєР»РµР№РєР° С„Р°Р№Р»РѕРІ';
 
-# Заголовки новых компонентов
-$m['TSynEdit_Caption'] = 'Синт. редактор';
-$m['TSkinManager_Caption'] = 'Менеджер скинов';
-$m['TListView_Caption'] = 'Список просмотра';
-$m['TClicker_Caption'] = 'Кликер';
-$m['TServer_Caption'] = 'Сервер';
-$m['TColorPalette_Caption'] = 'Палитра цветов';
-$m['TSwitcher_Caption'] = 'Переключатель';
-$m['TMonthCalendar_Caption'] = 'Календарь';
-$m['TCategoryButtons_Caption'] = 'Кнопки по категориям';
-$m['TMusic_Caption'] = 'Музыка';
-$m['TNextInspector_Caption'] = 'Инспектор'; 
-$m['TRadioButton_Caption'] = 'Переключатель';
-$m['TUpDown_Caption'] = 'Стрелки';
-$m['TFlatButton_Caption'] = 'Плоская кнопка';
-$m['TRunningline_Caption'] = 'Бегущая строка';
-$m['TStaticText_Caption'] = 'Статичный текст';
-$m['TStringGridMod_Caption'] = 'Модиф. таблица';
-$m['TMImage_Caption'] = 'Изображение';
-$m['TControlBar_Caption'] = 'Контрол бар';
+# Р—Р°РіРѕР»РѕРІРєРё РЅРѕРІС‹С… РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
+$m['TSynEdit_Caption'] = 'РЎРёРЅС‚. СЂРµРґР°РєС‚РѕСЂ';
+$m['TSkinManager_Caption'] = 'РњРµРЅРµРґР¶РµСЂ СЃРєРёРЅРѕРІ';
+$m['TListView_Caption'] = 'РЎРїРёСЃРѕРє РїСЂРѕСЃРјРѕС‚СЂР°';
+$m['TClicker_Caption'] = 'РљР»РёРєРµСЂ';
+$m['TServer_Caption'] = 'РЎРµСЂРІРµСЂ';
+$m['TColorPalette_Caption'] = 'РџР°Р»РёС‚СЂР° С†РІРµС‚РѕРІ';
+$m['TSwitcher_Caption'] = 'РџРµСЂРµРєР»СЋС‡Р°С‚РµР»СЊ';
+$m['TMonthCalendar_Caption'] = 'РљР°Р»РµРЅРґР°СЂСЊ';
+$m['TCategoryButtons_Caption'] = 'РљРЅРѕРїРєРё РїРѕ РєР°С‚РµРіРѕСЂРёСЏРј';
+$m['TMusic_Caption'] = 'РњСѓР·С‹РєР°';
+$m['TNextInspector_Caption'] = 'РРЅСЃРїРµРєС‚РѕСЂ'; 
+$m['TRadioButton_Caption'] = 'РџРµСЂРµРєР»СЋС‡Р°С‚РµР»СЊ';
+$m['TUpDown_Caption'] = 'РЎС‚СЂРµР»РєРё';
+$m['TFlatButton_Caption'] = 'РџР»РѕСЃРєР°СЏ РєРЅРѕРїРєР°';
+$m['TRunningline_Caption'] = 'Р‘РµРіСѓС‰Р°СЏ СЃС‚СЂРѕРєР°';
+$m['TStaticText_Caption'] = 'РЎС‚Р°С‚РёС‡РЅС‹Р№ С‚РµРєСЃС‚';
+$m['TStringGridMod_Caption'] = 'РњРѕРґРёС„. С‚Р°Р±Р»РёС†Р°';
+$m['TMImage_Caption'] = 'РР·РѕР±СЂР°Р¶РµРЅРёРµ';
+$m['TControlBar_Caption'] = 'РљРѕРЅС‚СЂРѕР» Р±Р°СЂ';
 
-# Новые свойства компонентов
+# РќРѕРІС‹Рµ СЃРІРѕР№СЃС‚РІР° РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
 
-/* Кастомные компоненты */
+/* РљР°СЃС‚РѕРјРЅС‹Рµ РєРѕРјРїРѕРЅРµРЅС‚С‹ */
 
 // TVideoBox 
-$m['Zoom'] = 'Увеличение';
+$m['Zoom'] = 'РЈРІРµР»РёС‡РµРЅРёРµ';
 
 // TXors3D
-$m['Disable splash'] = 'Выключить сплэшскрин';
+$m['Disable splash'] = 'Р’С‹РєР»СЋС‡РёС‚СЊ СЃРїР»СЌС€СЃРєСЂРёРЅ';
 
 // TServer
-$m['Alternative Link'] = 'Альтарнативная ссылка';
+$m['Alternative Link'] = 'РђР»СЊС‚Р°СЂРЅР°С‚РёРІРЅР°СЏ СЃСЃС‹Р»РєР°';
 
 // TSkinManager
-$m['Enable skin'] = 'Скинизация';
+$m['Enable skin'] = 'РЎРєРёРЅРёР·Р°С†РёСЏ';
 
 // TStringGridMod
-$m['Col Moving'] = 'Передвижение колонок';
+$m['Col Moving'] = 'РџРµСЂРµРґРІРёР¶РµРЅРёРµ РєРѕР»РѕРЅРѕРє';
 
 // TColor
-$m['Color'] = 'Цвет';
+$m['Color'] = 'Р¦РІРµС‚';
 
 // TFlatButton
-$m['Pressed color'] = 'Цвет при нажатии';
-$m['Entered color'] = 'Цвет при наведении';
+$m['Pressed color'] = 'Р¦РІРµС‚ РїСЂРё РЅР°Р¶Р°С‚РёРё';
+$m['Entered color'] = 'Р¦РІРµС‚ РїСЂРё РЅР°РІРµРґРµРЅРёРё';
 
 // TRunningline
-$m['Running line'] = 'Бегущая строка';
-$m['To the left?'] = 'В левую сторону?';
+$m['Running line'] = 'Р‘РµРіСѓС‰Р°СЏ СЃС‚СЂРѕРєР°';
+$m['To the left?'] = 'Р’ Р»РµРІСѓСЋ СЃС‚РѕСЂРѕРЅСѓ?';
 
 // TMusic
-$m['Link to file'] = 'Ссылка на файл';
+$m['Link to file'] = 'РЎСЃС‹Р»РєР° РЅР° С„Р°Р№Р»';
 
-/* Порты с Delphi */
+/* РџРѕСЂС‚С‹ СЃ Delphi */
 
 // TContolBar
-$m['Row Size'] = 'Размер ряда';
-$m['Row Snap'] = 'Прилипание ряда';
-$m['Auto Dock'] = 'Авто Док';
+$m['Row Size'] = 'Р Р°Р·РјРµСЂ СЂСЏРґР°';
+$m['Row Snap'] = 'РџСЂРёР»РёРїР°РЅРёРµ СЂСЏРґР°';
+$m['Auto Dock'] = 'РђРІС‚Рѕ Р”РѕРє';
 
 // TFindDialog
-$m['Text To Find'] = 'Искумый текст';
+$m['Text To Find'] = 'РСЃРєСѓРјС‹Р№ С‚РµРєСЃС‚';
 
 // TReplaceDialog
-$m['Replace on'] = 'Заменять на';
+$m['Replace on'] = 'Р—Р°РјРµРЅСЏС‚СЊ РЅР°';
 
 // TPageSetupDialog
-$m['PageHeight'] = 'Высота страницы';
-$m['PageWidth'] = 'Ширина страницы';
-$m['Units'] = 'Единцы измерения';
-$m['MarginLeft'] = 'Позиция поля слева';
-$m['MarginRight'] = 'Позиция поля справа';
-$m['MarginTop'] = 'Позиция поля сверху';
-$m['MarginBottom'] = 'Позиция поля снизу';
+$m['PageHeight'] = 'Р’С‹СЃРѕС‚Р° СЃС‚СЂР°РЅРёС†С‹';
+$m['PageWidth'] = 'РЁРёСЂРёРЅР° СЃС‚СЂР°РЅРёС†С‹';
+$m['Units'] = 'Р•РґРёРЅС†С‹ РёР·РјРµСЂРµРЅРёСЏ';
+$m['MarginLeft'] = 'РџРѕР·РёС†РёСЏ РїРѕР»СЏ СЃР»РµРІР°';
+$m['MarginRight'] = 'РџРѕР·РёС†РёСЏ РїРѕР»СЏ СЃРїСЂР°РІР°';
+$m['MarginTop'] = 'РџРѕР·РёС†РёСЏ РїРѕР»СЏ СЃРІРµСЂС…Сѓ';
+$m['MarginBottom'] = 'РџРѕР·РёС†РёСЏ РїРѕР»СЏ СЃРЅРёР·Сѓ';
 
 // TFont
-$m['Font height'] = 'Высота шрифта';
-$m['Font pitch'] = 'Наклон шрифта';
-$m['Font name'] = 'Имя шрифта';
-$m['Font orientation'] = 'Поворот шрифта';
-$m['Font charset'] = 'Набор символов';
+$m['Font height'] = 'Р’С‹СЃРѕС‚Р° С€СЂРёС„С‚Р°';
+$m['Font pitch'] = 'РќР°РєР»РѕРЅ С€СЂРёС„С‚Р°';
+$m['Font name'] = 'РРјСЏ С€СЂРёС„С‚Р°';
+$m['Font orientation'] = 'РџРѕРІРѕСЂРѕС‚ С€СЂРёС„С‚Р°';
+$m['Font charset'] = 'РќР°Р±РѕСЂ СЃРёРјРІРѕР»РѕРІ';
 
 // TSizeCtrl
-$m['Move Only'] = 'Только перемещение';
-$m['Btn Color'] = 'Цвет выделения';
-$m['Btn Color Disabled'] = 'Цвет недоступного объекта';
-$m['Grid Size'] = 'Размер сетки';
-$m['Multi Target Resize'] = 'Мультирастягивание';
-$m['Show Grid'] = 'Отображать сетку';
+$m['Move Only'] = 'РўРѕР»СЊРєРѕ РїРµСЂРµРјРµС‰РµРЅРёРµ';
+$m['Btn Color'] = 'Р¦РІРµС‚ РІС‹РґРµР»РµРЅРёСЏ';
+$m['Btn Color Disabled'] = 'Р¦РІРµС‚ РЅРµРґРѕСЃС‚СѓРїРЅРѕРіРѕ РѕР±СЉРµРєС‚Р°';
+$m['Grid Size'] = 'Р Р°Р·РјРµСЂ СЃРµС‚РєРё';
+$m['Multi Target Resize'] = 'РњСѓР»СЊС‚РёСЂР°СЃС‚СЏРіРёРІР°РЅРёРµ';
+$m['Show Grid'] = 'РћС‚РѕР±СЂР°Р¶Р°С‚СЊ СЃРµС‚РєСѓ';
 
 // TColorBox
-$m['Default Color'] = 'Цвет умолчания (clDefault)';
-$m['None Color'] = 'Цвет пустоты (clNone)';
+$m['Default Color'] = 'Р¦РІРµС‚ СѓРјРѕР»С‡Р°РЅРёСЏ (clDefault)';
+$m['None Color'] = 'Р¦РІРµС‚ РїСѓСЃС‚РѕС‚С‹ (clNone)';
 
 // TButton
-$m['Use as default'] = 'Использовать по умолчанию';
-$m['Align With Margins'] = 'Выровнять по полям';
+$m['Use as default'] = 'РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ';
+$m['Align With Margins'] = 'Р’С‹СЂРѕРІРЅСЏС‚СЊ РїРѕ РїРѕР»СЏРј';
 
 // TUpDown 
-$m['Increment'] = 'Инкремент';
-$m['Thousands'] = 'Тысячный';
-$m['Align Button'] = 'Выравнивание кнопки';
-$m['Wrap'] = 'Перенос';
-$m['Arrow Keys'] = 'Стрелки';
+$m['Increment'] = 'РРЅРєСЂРµРјРµРЅС‚';
+$m['Thousands'] = 'РўС‹СЃСЏС‡РЅС‹Р№';
+$m['Align Button'] = 'Р’С‹СЂР°РІРЅРёРІР°РЅРёРµ РєРЅРѕРїРєРё';
+$m['Wrap'] = 'РџРµСЂРµРЅРѕСЃ';
+$m['Arrow Keys'] = 'РЎС‚СЂРµР»РєРё';
 
 // TChromium
-$m['Default User CSS Path'] = 'Папка CSS стилей по умолчанию';
-$m['Default Encoding'] = 'Кодировка по умолчанию';
+$m['Default User CSS Path'] = 'РџР°РїРєР° CSS СЃС‚РёР»РµР№ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ';
+$m['Default Encoding'] = 'РљРѕРґРёСЂРѕРІРєР° РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ';
 
 // TNextInspector
-$m['Margin Color'] = 'Цвет поля';
-$m['Selection Color'] = 'Цвет выделения';
-$m['Grid Color'] = 'Цвет сетки';
-$m['Splitter Position'] = 'Позиция сплиттера';
+$m['Margin Color'] = 'Р¦РІРµС‚ РїРѕР»СЏ';
+$m['Selection Color'] = 'Р¦РІРµС‚ РІС‹РґРµР»РµРЅРёСЏ';
+$m['Grid Color'] = 'Р¦РІРµС‚ СЃРµС‚РєРё';
+$m['Splitter Position'] = 'РџРѕР·РёС†РёСЏ СЃРїР»РёС‚С‚РµСЂР°';
 $m['Collapse Glyph'] = 'Collapse Glyph';
-$m['Highlight Text Color'] = 'Цвет подсвечиваемого текста';
-$m['Row Height'] = 'Высота колонок';
-$m['Enable Visual Styles'] = 'Использовать визуальные стили';
+$m['Highlight Text Color'] = 'Р¦РІРµС‚ РїРѕРґСЃРІРµС‡РёРІР°РµРјРѕРіРѕ С‚РµРєСЃС‚Р°';
+$m['Row Height'] = 'Р’С‹СЃРѕС‚Р° РєРѕР»РѕРЅРѕРє';
+$m['Enable Visual Styles'] = 'РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РІРёР·СѓР°Р»СЊРЅС‹Рµ СЃС‚РёР»Рё';
 
 // TMonthCalendar
-$m['Show Today'] = 'Выделять сегодня';
-$m['Show Today Circle'] = 'Обводить сегодня';
-$m['Week Numbers'] = 'Номера недель';
-$m['Max Select Range'] = 'Макс. кол-во выбора';
-$m['First Day of Weak'] = 'Первый день недели';
-$m['Cal Colors'] = 'Цвет элементов';
-$m['End Date'] = 'Конечная дата';
+$m['Show Today'] = 'Р’С‹РґРµР»СЏС‚СЊ СЃРµРіРѕРґРЅСЏ';
+$m['Show Today Circle'] = 'РћР±РІРѕРґРёС‚СЊ СЃРµРіРѕРґРЅСЏ';
+$m['Week Numbers'] = 'РќРѕРјРµСЂР° РЅРµРґРµР»СЊ';
+$m['Max Select Range'] = 'РњР°РєСЃ. РєРѕР»-РІРѕ РІС‹Р±РѕСЂР°';
+$m['First Day of Weak'] = 'РџРµСЂРІС‹Р№ РґРµРЅСЊ РЅРµРґРµР»Рё';
+$m['Cal Colors'] = 'Р¦РІРµС‚ СЌР»РµРјРµРЅС‚РѕРІ';
+$m['End Date'] = 'РљРѕРЅРµС‡РЅР°СЏ РґР°С‚Р°';
 
 // TCategoryButtons 
-$m['Hot Button Color'] = 'Цвет при наведении';
-$m['Regular Button Color'] = 'Цвет кнопки';
-$m['Selected Button Color'] = 'Цвет выделения';
-$m['Gradient Direction'] = 'Направление градиента';
-$m['Button Options'] = 'Опции кнопок';
-$m['Button Height'] = 'Высота кнопок';
-$m['Button Width'] = 'Ширина кнопок';
-$m['Button Flow'] = 'Направление кнопок';
-$m['Background Gradient Color'] = 'Цвет заднего градиента';
-$m['Background Gradient Direction'] = 'Направление заднего градиента';
+$m['Hot Button Color'] = 'Р¦РІРµС‚ РїСЂРё РЅР°РІРµРґРµРЅРёРё';
+$m['Regular Button Color'] = 'Р¦РІРµС‚ РєРЅРѕРїРєРё';
+$m['Selected Button Color'] = 'Р¦РІРµС‚ РІС‹РґРµР»РµРЅРёСЏ';
+$m['Gradient Direction'] = 'РќР°РїСЂР°РІР»РµРЅРёРµ РіСЂР°РґРёРµРЅС‚Р°';
+$m['Button Options'] = 'РћРїС†РёРё РєРЅРѕРїРѕРє';
+$m['Button Height'] = 'Р’С‹СЃРѕС‚Р° РєРЅРѕРїРѕРє';
+$m['Button Width'] = 'РЁРёСЂРёРЅР° РєРЅРѕРїРѕРє';
+$m['Button Flow'] = 'РќР°РїСЂР°РІР»РµРЅРёРµ РєРЅРѕРїРѕРє';
+$m['Background Gradient Color'] = 'Р¦РІРµС‚ Р·Р°РґРЅРµРіРѕ РіСЂР°РґРёРµРЅС‚Р°';
+$m['Background Gradient Direction'] = 'РќР°РїСЂР°РІР»РµРЅРёРµ Р·Р°РґРЅРµРіРѕ РіСЂР°РґРёРµРЅС‚Р°';
 
 // TMenuItem
-$m['Short Cut'] = 'Горячая клавиша';
-$m['Default'] = 'По умолчанию';
-$m['Break'] = 'Многоколончатый';
-$m['RadioItem'] = 'Переключатель';
-$m['Image Index'] = 'Индекс изображения';
-$m['Group Index'] = $m['GroupIndex'] = 'Индекс группы';
-$m['AutoMerge'] = 'Авторазделение';
-$m['Parent'] = 'Родительский компонент';
-$m['Auto Check'] = 'Авто отметка';
-$m['Index'] = 'Индекс';
+$m['Short Cut'] = 'Р“РѕСЂСЏС‡Р°СЏ РєР»Р°РІРёС€Р°';
+$m['Default'] = 'РџРѕ СѓРјРѕР»С‡Р°РЅРёСЋ';
+$m['Break'] = 'РњРЅРѕРіРѕРєРѕР»РѕРЅС‡Р°С‚С‹Р№';
+$m['RadioItem'] = 'РџРµСЂРµРєР»СЋС‡Р°С‚РµР»СЊ';
+$m['Image Index'] = 'РРЅРґРµРєСЃ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ';
+$m['Group Index'] = $m['GroupIndex'] = 'РРЅРґРµРєСЃ РіСЂСѓРїРїС‹';
+$m['AutoMerge'] = 'РђРІС‚РѕСЂР°Р·РґРµР»РµРЅРёРµ';
+$m['Parent'] = 'Р РѕРґРёС‚РµР»СЊСЃРєРёР№ РєРѕРјРїРѕРЅРµРЅС‚';
+$m['Auto Check'] = 'РђРІС‚Рѕ РѕС‚РјРµС‚РєР°';
+$m['Index'] = 'РРЅРґРµРєСЃ';
 
 // TPopupMenu 
-$m['Images'] = 'Изображения';
-$m['isShow'] = 'Показывается?';
+$m['Images'] = 'РР·РѕР±СЂР°Р¶РµРЅРёСЏ';
+$m['isShow'] = 'РџРѕРєР°Р·С‹РІР°РµС‚СЃСЏ?';
 
 // TImageList 
-$m['Masked'] = 'Маска';
-$m['Share Images'] = 'Общие изображения';
-$m['Image Type'] = 'Тип изображений';
-$m['Drawing Style'] = 'Стиль отрисовки';
-$m['Background Color'] = 'Цвет фона рисунка';
-$m['Blend Color'] = 'Цвет переднего плана';
+$m['Masked'] = 'РњР°СЃРєР°';
+$m['Share Images'] = 'РћР±С‰РёРµ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ';
+$m['Image Type'] = 'РўРёРї РёР·РѕР±СЂР°Р¶РµРЅРёР№';
+$m['Drawing Style'] = 'РЎС‚РёР»СЊ РѕС‚СЂРёСЃРѕРІРєРё';
+$m['Background Color'] = 'Р¦РІРµС‚ С„РѕРЅР° СЂРёСЃСѓРЅРєР°';
+$m['Blend Color'] = 'Р¦РІРµС‚ РїРµСЂРµРґРЅРµРіРѕ РїР»Р°РЅР°';
 
 // TFont 
-$m['Font Pitch'] = 'Наклон шрифта';
-$m['Font Height'] = 'Высота шрифта';
-$m['Font Orientation'] = 'Поворот шрифта';
-$m['Font Size'] = 'Размер шрифта';
+$m['Font Pitch'] = 'РќР°РєР»РѕРЅ С€СЂРёС„С‚Р°';
+$m['Font Height'] = 'Р’С‹СЃРѕС‚Р° С€СЂРёС„С‚Р°';
+$m['Font Orientation'] = 'РџРѕРІРѕСЂРѕС‚ С€СЂРёС„С‚Р°';
+$m['Font Size'] = 'Р Р°Р·РјРµСЂ С€СЂРёС„С‚Р°';
 
 // TListView 
-$m['Check Boxes'] = 'Флажки';
-$m['Flat Scroll Bars'] = 'Плоский скролл бар';
-$m['FullDrag'] = 'Полное перетягивание';
-$m['View Style'] = 'Стиль просмотра';
-$m['Grid Lines'] = 'Сетка';
+$m['Check Boxes'] = 'Р¤Р»Р°Р¶РєРё';
+$m['Flat Scroll Bars'] = 'РџР»РѕСЃРєРёР№ СЃРєСЂРѕР»Р» Р±Р°СЂ';
+$m['FullDrag'] = 'РџРѕР»РЅРѕРµ РїРµСЂРµС‚СЏРіРёРІР°РЅРёРµ';
+$m['View Style'] = 'РЎС‚РёР»СЊ РїСЂРѕСЃРјРѕС‚СЂР°';
+$m['Grid Lines'] = 'РЎРµС‚РєР°';
 
 // TSynEdit
-$m['FontSmoothing'] = 'Сглаживание шрифта';
-$m['IsScrolling'] = 'Прокручивается';
-$m['Class Name'] = 'Имя класса';
-$m['Active Line Color'] = 'Цвет активной строки';
-$m['Always Show Caret'] = 'Всегда показывать Caret';
-$m['Show Line Numbers'] = 'Отображать номер строки';
-$m['Options'] = 'Параметры';
-$m['Right Edge Color'] = 'Цвет правого края';
-$m['Right Edge'] = 'Правый край';
-$m['Top Line'] = 'Верхняя строка';
-$m['Hint Mode'] = 'Режим подсказки';
-$m['Scroll Hint Format'] = 'Формат подсказки скролла';
-$m['Scroll Hint Color'] = 'Цвет подсказки скролла';
-$m['Max Scroll Width'] = 'Макс. ширина скролла';
-$m['Highlighter'] = 'Подсветка';
-$m['Max Undo'] = 'Максимальный отступ';
-$m['Tab Width'] = 'Ширина таба';
-$m['Line Text'] = 'Текст текущей строки';
-$m['Selected Color Background'] = 'Цвет фона выделения';
-$m['Selected Color Foreground'] = 'Цвет шрифта выделения';
-$m['Overwrite Caret'] = 'Отступ Caret';
-$m['Insert Caret'] = 'Размещение Caret';
-$m['Selection Mode'] = 'Режим выделения';
-$m['Scroll Bar'] = 'Скролл бар';
-$m['Use Font Style'] = 'Пользовательский шрифт';
-$m['Gradient End Color'] = 'Конечный Цвет градиента';
-$m['Left Offset'] = 'Отступ слева';
-$m['Right Offset'] = 'Отступ справа';
-$m['Zero Start'] = 'Отсчёт с нуля';
-$m['Border Color'] = 'Цвет рамки';
-$m['Gradient Start Color'] = 'Начальный Цвет градиента';
-$m['Gradient'] = 'Градиент';
-$m['Digit Count'] = 'Количество цифр';
+$m['FontSmoothing'] = 'РЎРіР»Р°Р¶РёРІР°РЅРёРµ С€СЂРёС„С‚Р°';
+$m['IsScrolling'] = 'РџСЂРѕРєСЂСѓС‡РёРІР°РµС‚СЃСЏ';
+$m['Class Name'] = 'РРјСЏ РєР»Р°СЃСЃР°';
+$m['Active Line Color'] = 'Р¦РІРµС‚ Р°РєС‚РёРІРЅРѕР№ СЃС‚СЂРѕРєРё';
+$m['Always Show Caret'] = 'Р’СЃРµРіРґР° РїРѕРєР°Р·С‹РІР°С‚СЊ Caret';
+$m['Show Line Numbers'] = 'РћС‚РѕР±СЂР°Р¶Р°С‚СЊ РЅРѕРјРµСЂ СЃС‚СЂРѕРєРё';
+$m['Options'] = 'РџР°СЂР°РјРµС‚СЂС‹';
+$m['Right Edge Color'] = 'Р¦РІРµС‚ РїСЂР°РІРѕРіРѕ РєСЂР°СЏ';
+$m['Right Edge'] = 'РџСЂР°РІС‹Р№ РєСЂР°Р№';
+$m['Top Line'] = 'Р’РµСЂС…РЅСЏСЏ СЃС‚СЂРѕРєР°';
+$m['Hint Mode'] = 'Р РµР¶РёРј РїРѕРґСЃРєР°Р·РєРё';
+$m['Scroll Hint Format'] = 'Р¤РѕСЂРјР°С‚ РїРѕРґСЃРєР°Р·РєРё СЃРєСЂРѕР»Р»Р°';
+$m['Scroll Hint Color'] = 'Р¦РІРµС‚ РїРѕРґСЃРєР°Р·РєРё СЃРєСЂРѕР»Р»Р°';
+$m['Max Scroll Width'] = 'РњР°РєСЃ. С€РёСЂРёРЅР° СЃРєСЂРѕР»Р»Р°';
+$m['Highlighter'] = 'РџРѕРґСЃРІРµС‚РєР°';
+$m['Max Undo'] = 'РњР°РєСЃРёРјР°Р»СЊРЅС‹Р№ РѕС‚СЃС‚СѓРї';
+$m['Tab Width'] = 'РЁРёСЂРёРЅР° С‚Р°Р±Р°';
+$m['Line Text'] = 'РўРµРєСЃС‚ С‚РµРєСѓС‰РµР№ СЃС‚СЂРѕРєРё';
+$m['Selected Color Background'] = 'Р¦РІРµС‚ С„РѕРЅР° РІС‹РґРµР»РµРЅРёСЏ';
+$m['Selected Color Foreground'] = 'Р¦РІРµС‚ С€СЂРёС„С‚Р° РІС‹РґРµР»РµРЅРёСЏ';
+$m['Overwrite Caret'] = 'РћС‚СЃС‚СѓРї Caret';
+$m['Insert Caret'] = 'Р Р°Р·РјРµС‰РµРЅРёРµ Caret';
+$m['Selection Mode'] = 'Р РµР¶РёРј РІС‹РґРµР»РµРЅРёСЏ';
+$m['Scroll Bar'] = 'РЎРєСЂРѕР»Р» Р±Р°СЂ';
+$m['Use Font Style'] = 'РџРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРёР№ С€СЂРёС„С‚';
+$m['Gradient End Color'] = 'РљРѕРЅРµС‡РЅС‹Р№ Р¦РІРµС‚ РіСЂР°РґРёРµРЅС‚Р°';
+$m['Left Offset'] = 'РћС‚СЃС‚СѓРї СЃР»РµРІР°';
+$m['Right Offset'] = 'РћС‚СЃС‚СѓРї СЃРїСЂР°РІР°';
+$m['Zero Start'] = 'РћС‚СЃС‡С‘С‚ СЃ РЅСѓР»СЏ';
+$m['Border Color'] = 'Р¦РІРµС‚ СЂР°РјРєРё';
+$m['Gradient Start Color'] = 'РќР°С‡Р°Р»СЊРЅС‹Р№ Р¦РІРµС‚ РіСЂР°РґРёРµРЅС‚Р°';
+$m['Gradient'] = 'Р“СЂР°РґРёРµРЅС‚';
+$m['Digit Count'] = 'РљРѕР»РёС‡РµСЃС‚РІРѕ С†РёС„СЂ';
 
 // TForm
-$m['Double Buffer'] = 'Двойная буфферизация';
-$m['Double Buffered'] = 'Двойная буфферизация';
-$m['Pixels Per Inch'] = 'Пикселей на дюйм';
-$m['Max Height'] = 'Максимальная высота';
-$m['Max Width'] = 'Максимальная ширина';
-$m['Min Height'] = 'Минимальная высота';
-$m['Min Width'] = 'Минимальная ширина';
-$m['Scale for pixels'] = 'Растягивать под пиксели';
-$m['Component Links'] = 'Ссылки компонентов';
-$m['Print Scale'] = 'Масштаб печати';
-$m['Drag Mode'] = 'Режим перетягивания';
-$m['Drag Kind'] = 'Стиль перетягивания';
-$m['Default Monitor'] = 'Стандартный монитор';
-$m['Dock Site'] = 'Док';
-$m['Active Control'] = 'Текущий компонент';
-$m['Owner'] = 'Владелец';
-$m['Control Index'] = 'Индекс контроллера';
-$m['Control List'] = 'Список контроллеров (дочерних компонентов)';
-$m['Popup Menu'] = 'Попап меню';
+$m['Double Buffer'] = 'Р”РІРѕР№РЅР°СЏ Р±СѓС„С„РµСЂРёР·Р°С†РёСЏ';
+$m['Double Buffered'] = 'Р”РІРѕР№РЅР°СЏ Р±СѓС„С„РµСЂРёР·Р°С†РёСЏ';
+$m['Pixels Per Inch'] = 'РџРёРєСЃРµР»РµР№ РЅР° РґСЋР№Рј';
+$m['Max Height'] = 'РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ РІС‹СЃРѕС‚Р°';
+$m['Max Width'] = 'РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ С€РёСЂРёРЅР°';
+$m['Min Height'] = 'РњРёРЅРёРјР°Р»СЊРЅР°СЏ РІС‹СЃРѕС‚Р°';
+$m['Min Width'] = 'РњРёРЅРёРјР°Р»СЊРЅР°СЏ С€РёСЂРёРЅР°';
+$m['Scale for pixels'] = 'Р Р°СЃС‚СЏРіРёРІР°С‚СЊ РїРѕРґ РїРёРєСЃРµР»Рё';
+$m['Component Links'] = 'РЎСЃС‹Р»РєРё РєРѕРјРїРѕРЅРµРЅС‚РѕРІ';
+$m['Print Scale'] = 'РњР°СЃС€С‚Р°Р± РїРµС‡Р°С‚Рё';
+$m['Drag Mode'] = 'Р РµР¶РёРј РїРµСЂРµС‚СЏРіРёРІР°РЅРёСЏ';
+$m['Drag Kind'] = 'РЎС‚РёР»СЊ РїРµСЂРµС‚СЏРіРёРІР°РЅРёСЏ';
+$m['Default Monitor'] = 'РЎС‚Р°РЅРґР°СЂС‚РЅС‹Р№ РјРѕРЅРёС‚РѕСЂ';
+$m['Dock Site'] = 'Р”РѕРє';
+$m['Active Control'] = 'РўРµРєСѓС‰РёР№ РєРѕРјРїРѕРЅРµРЅС‚';
+$m['Owner'] = 'Р’Р»Р°РґРµР»РµС†';
+$m['Control Index'] = 'РРЅРґРµРєСЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°';
+$m['Control List'] = 'РЎРїРёСЃРѕРє РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ (РґРѕС‡РµСЂРЅРёС… РєРѕРјРїРѕРЅРµРЅС‚РѕРІ)';
+$m['Popup Menu'] = 'РџРѕРїР°Рї РјРµРЅСЋ';
 
 // TBitBtn 
-$m['Pictures count'] = 'Количество изображений';
-$m['Focused'] = 'Фокус';
-$m['Spacing'] = 'Отступ';
-$m['Use as'] = 'Использовать как';
+$m['Pictures count'] = 'РљРѕР»РёС‡РµСЃС‚РІРѕ РёР·РѕР±СЂР°Р¶РµРЅРёР№';
+$m['Focused'] = 'Р¤РѕРєСѓСЃ';
+$m['Spacing'] = 'РћС‚СЃС‚СѓРї';
+$m['Use as'] = 'РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РєР°Рє';
 
 // TCheckListBox
-$m['Scroll Width'] = 'Ширина скролла';
+$m['Scroll Width'] = 'РЁРёСЂРёРЅР° СЃРєСЂРѕР»Р»Р°';
 
 // TCheckBox
-$m['Allow Grayed'] = 'Разрешить помечать';
+$m['Allow Grayed'] = 'Р Р°Р·СЂРµС€РёС‚СЊ РїРѕРјРµС‡Р°С‚СЊ';
 
 // TComboBox
-$m['Auto Close Up'] = 'Автосворачивание';
-$m['Auto Drop Down'] = 'Автооткрытие';
+$m['Auto Close Up'] = 'РђРІС‚РѕСЃРІРѕСЂР°С‡РёРІР°РЅРёРµ';
+$m['Auto Drop Down'] = 'РђРІС‚РѕРѕС‚РєСЂС‹С‚РёРµ';
 
 // TEdit & TMemo
-$m['Tab Enter'] = 'Tab-Ввод';
-$m['Auto Select'] = 'Авто-выбор';
-$m['OEM Convert'] = 'OEM Конвертация';
-$m['Hide Selection'] = 'Скрыть выделение';
+$m['Tab Enter'] = 'Tab-Р’РІРѕРґ';
+$m['Auto Select'] = 'РђРІС‚Рѕ-РІС‹Р±РѕСЂ';
+$m['OEM Convert'] = 'OEM РљРѕРЅРІРµСЂС‚Р°С†РёСЏ';
+$m['Hide Selection'] = 'РЎРєСЂС‹С‚СЊ РІС‹РґРµР»РµРЅРёРµ';
 
 // TLabel
-$m['Show Accel Char'] = 'Показывать управляющие символы';
+$m['Show Accel Char'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ СѓРїСЂР°РІР»СЏСЋС‰РёРµ СЃРёРјРІРѕР»С‹';
 
 // TMImage
-$m['Increment Display'] = 'Инкремент дисплея';
+$m['Increment Display'] = 'РРЅРєСЂРµРјРµРЅС‚ РґРёСЃРїР»РµСЏ';
 
 // TPage-, TabControl
-$m['Scroll Opposite'] = 'Обратная прокрутка';
-$m['Ragged Right'] = 'Резкие углы';
-$m['Owner Draw'] = 'Родительская прорисовка';
-$m['MultiLine'] = 'Мультилинейность';
-$m['Tab Position'] = 'Положение табов';
+$m['Scroll Opposite'] = 'РћР±СЂР°С‚РЅР°СЏ РїСЂРѕРєСЂСѓС‚РєР°';
+$m['Ragged Right'] = 'Р РµР·РєРёРµ СѓРіР»С‹';
+$m['Owner Draw'] = 'Р РѕРґРёС‚РµР»СЊСЃРєР°СЏ РїСЂРѕСЂРёСЃРѕРІРєР°';
+$m['MultiLine'] = 'РњСѓР»СЊС‚РёР»РёРЅРµР№РЅРѕСЃС‚СЊ';
+$m['Tab Position'] = 'РџРѕР»РѕР¶РµРЅРёРµ С‚Р°Р±РѕРІ';
 
 // TPanel 
-$m['Locked'] = 'Блокировка';
-$m['Full Repaint'] = 'Полная отрисовка';
+$m['Locked'] = 'Р‘Р»РѕРєРёСЂРѕРІРєР°';
+$m['Full Repaint'] = 'РџРѕР»РЅР°СЏ РѕС‚СЂРёСЃРѕРІРєР°';
 
 // TRichEdit 
-$m['Hide Scrollbars'] = 'Скрыть скроллбар';
+$m['Hide Scrollbars'] = 'РЎРєСЂС‹С‚СЊ СЃРєСЂРѕР»Р»Р±Р°СЂ';
 
 // TSpeedButton 
-$m['Allow All Up'] = 'Разрешить отжатие кнопкам';
-$m['Margin'] = 'Смещение';
+$m['Allow All Up'] = 'Р Р°Р·СЂРµС€РёС‚СЊ РѕС‚Р¶Р°С‚РёРµ РєРЅРѕРїРєР°Рј';
+$m['Margin'] = 'РЎРјРµС‰РµРЅРёРµ';
 
 // TScrollBar
-$m['Small Change'] = 'Маленький сдвиг';
+$m['Small Change'] = 'РњР°Р»РµРЅСЊРєРёР№ СЃРґРІРёРі';
 
 // TScrollBox
-$m['Wheel Scrolling'] = 'Прокрутка колесиком мыши';
+$m['Wheel Scrolling'] = 'РџСЂРѕРєСЂСѓС‚РєР° РєРѕР»РµСЃРёРєРѕРј РјС‹С€Рё';
 
 // TTrackBar 
-$m['ToolTip Position'] = 'Позиция подсказки';
-$m['Show Select Range'] = 'Показывать границу выбора';
+$m['ToolTip Position'] = 'РџРѕР·РёС†РёСЏ РїРѕРґСЃРєР°Р·РєРё';
+$m['Show Select Range'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ РіСЂР°РЅРёС†Сѓ РІС‹Р±РѕСЂР°';
 
 // TProgressBar
-$m['Skinization'] = 'Скинизация';
+$m['Skinization'] = 'РЎРєРёРЅРёР·Р°С†РёСЏ';
 
-$m['Parent Costum Hint'] = 'Родительская подсказка пользователя';
+$m['Parent Costum Hint'] = 'Р РѕРґРёС‚РµР»СЊСЃРєР°СЏ РїРѕРґСЃРєР°Р·РєР° РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ';
 
-$m['Align With Margins'] = 'Выравнивание с краями';
-$m['Extended Select'] = 'Расширенный выбор';
-$m['Drag Cursor'] = 'Курсор перетягивания';
+$m['Align With Margins'] = 'Р’С‹СЂР°РІРЅРёРІР°РЅРёРµ СЃ РєСЂР°СЏРјРё';
+$m['Extended Select'] = 'Р Р°СЃС€РёСЂРµРЅРЅС‹Р№ РІС‹Р±РѕСЂ';
+$m['Drag Cursor'] = 'РљСѓСЂСЃРѕСЂ РїРµСЂРµС‚СЏРіРёРІР°РЅРёСЏ';
 
 // TTreeView 
-$m['Change Delay'] = 'Отклонение изменения';
-$m['Tooltips'] = 'Подсказки';
-$m['Multi Select Style'] = 'Стиль мультивыбора';
-$m['Right Click Select'] = 'Выделение правым кликом';
-$m['Indent'] = 'Отступ';
-$m['Sort Type'] = 'Тип сортировки';
+$m['Change Delay'] = 'РћС‚РєР»РѕРЅРµРЅРёРµ РёР·РјРµРЅРµРЅРёСЏ';
+$m['Tooltips'] = 'РџРѕРґСЃРєР°Р·РєРё';
+$m['Multi Select Style'] = 'РЎС‚РёР»СЊ РјСѓР»СЊС‚РёРІС‹Р±РѕСЂР°';
+$m['Right Click Select'] = 'Р’С‹РґРµР»РµРЅРёРµ РїСЂР°РІС‹Рј РєР»РёРєРѕРј';
+$m['Indent'] = 'РћС‚СЃС‚СѓРї';
+$m['Sort Type'] = 'РўРёРї СЃРѕСЂС‚РёСЂРѕРІРєРё';
 
 // TSaveDialog 
-$m['Default Ext'] = 'Расширение по умолчанию';
+$m['Default Ext'] = 'Р Р°СЃС€РёСЂРµРЅРёРµ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ';
 
-// Общие свойства компонентов
-$m['Ctl3D'] = '3D стиль';
-$m['Real Width'] = 'Ширина';
-$m['Real Height'] = 'Высота';
-$m['Component List'] = 'Список компонентов';
-$m['Modal result'] = 'Модальный результат';
-$m['Show Hint'] = 'Отображать подсказку';
+// РћР±С‰РёРµ СЃРІРѕР№СЃС‚РІР° РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
+$m['Ctl3D'] = '3D СЃС‚РёР»СЊ';
+$m['Real Width'] = 'РЁРёСЂРёРЅР°';
+$m['Real Height'] = 'Р’С‹СЃРѕС‚Р°';
+$m['Component List'] = 'РЎРїРёСЃРѕРє РєРѕРјРїРѕРЅРµРЅС‚РѕРІ';
+$m['Modal result'] = 'РњРѕРґР°Р»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚';
+$m['Show Hint'] = 'РћС‚РѕР±СЂР°Р¶Р°С‚СЊ РїРѕРґСЃРєР°Р·РєСѓ';
 
-// Parent-свойства компонентов
-$m['Parent Show Hint'] = 'Родительский показ подсказки';
-$m['Parent Hint'] = 'Родительская подсказка';
-$m['Parent Font'] = 'Родительский шрифт';
-$m['Parent Double Buffered'] = 'Родительская двойная буфферизация';
-$m['Parent Background'] = 'Родительский фон';
-$m['Parent Color'] = 'Родительский фон';
-$m['Parent Ctl3D'] = 'Родительский 3D стиль';
+// Parent-СЃРІРѕР№СЃС‚РІР° РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
+$m['Parent Show Hint'] = 'Р РѕРґРёС‚РµР»СЊСЃРєРёР№ РїРѕРєР°Р· РїРѕРґСЃРєР°Р·РєРё';
+$m['Parent Hint'] = 'Р РѕРґРёС‚РµР»СЊСЃРєР°СЏ РїРѕРґСЃРєР°Р·РєР°';
+$m['Parent Font'] = 'Р РѕРґРёС‚РµР»СЊСЃРєРёР№ С€СЂРёС„С‚';
+$m['Parent Double Buffered'] = 'Р РѕРґРёС‚РµР»СЊСЃРєР°СЏ РґРІРѕР№РЅР°СЏ Р±СѓС„С„РµСЂРёР·Р°С†РёСЏ';
+$m['Parent Background'] = 'Р РѕРґРёС‚РµР»СЊСЃРєРёР№ С„РѕРЅ';
+$m['Parent Color'] = 'Р РѕРґРёС‚РµР»СЊСЃРєРёР№ С„РѕРЅ';
+$m['Parent Ctl3D'] = 'Р РѕРґРёС‚РµР»СЊСЃРєРёР№ 3D СЃС‚РёР»СЊ';
 
-# Новые пункты в Main-/PopupMenu
-$m['Select All'] = 'Выделить всё';
-$m['Styled menus'] = 'Стильные меню';
-$m['Fullscreen mode'] = 'Полноэкранный режим';
-$m['Make backup'] = 'Создать бэкап';
-$m['ds_restart'] = 'Перезапуск';
-$m['VKontakte Group'] = 'Группа ВКонтакте';
-$m['Xors3DExamples'] = 'Примеры Xors3D';
+# РќРѕРІС‹Рµ РїСѓРЅРєС‚С‹ РІ Main-/PopupMenu
+$m['Select All'] = 'Р’С‹РґРµР»РёС‚СЊ РІСЃС‘';
+$m['Styled menus'] = 'РЎС‚РёР»СЊРЅС‹Рµ РјРµРЅСЋ';
+$m['Fullscreen mode'] = 'РџРѕР»РЅРѕСЌРєСЂР°РЅРЅС‹Р№ СЂРµР¶РёРј';
+$m['Make backup'] = 'РЎРѕР·РґР°С‚СЊ Р±СЌРєР°Рї';
+$m['ds_restart'] = 'РџРµСЂРµР·Р°РїСѓСЃРє';
+$m['VKontakte Group'] = 'Р“СЂСѓРїРїР° Р’РљРѕРЅС‚Р°РєС‚Рµ';
+$m['Xors3DExamples'] = 'РџСЂРёРјРµСЂС‹ Xors3D';
 
-# Новые события
-$m['On Mouse Wheel'] = 'Прокрутка колеса мышки';
-$m['On Mouse Wheel Down'] = 'Нажатие колеса мышки';
-$m['On Mouse Wheel Up'] = 'Отжатие колеса мышки';
-$m['On Mouse Activate'] = 'Взаимодействие мышки';
+# РќРѕРІС‹Рµ СЃРѕР±С‹С‚РёСЏ
+$m['On Mouse Wheel'] = 'РџСЂРѕРєСЂСѓС‚РєР° РєРѕР»РµСЃР° РјС‹С€РєРё';
+$m['On Mouse Wheel Down'] = 'РќР°Р¶Р°С‚РёРµ РєРѕР»РµСЃР° РјС‹С€РєРё';
+$m['On Mouse Wheel Up'] = 'РћС‚Р¶Р°С‚РёРµ РєРѕР»РµСЃР° РјС‹С€РєРё';
+$m['On Mouse Activate'] = 'Р’Р·Р°РёРјРѕРґРµР№СЃС‚РІРёРµ РјС‹С€РєРё';
 
-$m['On Button Clicked'] = 'Нажатие кнопки';
+$m['On Button Clicked'] = 'РќР°Р¶Р°С‚РёРµ РєРЅРѕРїРєРё';
 
-$m['On Edit'] = 'Редактирование';
-$m['On Toolbar Click'] = 'Нажатие на тулбар';
+$m['On Edit'] = 'Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ';
+$m['On Toolbar Click'] = 'РќР°Р¶Р°С‚РёРµ РЅР° С‚СѓР»Р±Р°СЂ';
 
-$m['On Find'] = 'Поиск';
-$m['On Replace'] = 'Замена';
+$m['On Find'] = 'РџРѕРёСЃРє';
+$m['On Replace'] = 'Р—Р°РјРµРЅР°';
 
-$m['On Can Resize'] = 'Попытка изменения размеров';
-$m['On Changing']  = 'Изменение';
+$m['On Can Resize'] = 'РџРѕРїС‹С‚РєР° РёР·РјРµРЅРµРЅРёСЏ СЂР°Р·РјРµСЂРѕРІ';
+$m['On Changing']  = 'РР·РјРµРЅРµРЅРёРµ';
 
-$m['onmousewheel'] = 'Прокрутка колеса мышки';
-$m['onmouseactivate'] = 'Взаимодействие мыши';
-$m['onmousewheeldown'] = 'Нажатие колеса мышки';
-$m['onmousewheelup'] = 'Отжатие колеса мышки';
-$m['onmouseactivate'] = 'Взаимодействие мыши';
-$m['onedit'] = 'Редактирование';
-$m['ontoolbarclick'] = 'Нажатие на тулбар';
-$m['onbuttonclicked'] = 'Нажатие кнопки';
-$m['oncanresize'] = 'Попытка изменения размеров';
-$m['onchanging']  = 'Изменение';
-$m['onreplace'] = 'Замена';
-$m['onfind'] = 'Поиск';
-
-
+$m['onmousewheel'] = 'РџСЂРѕРєСЂСѓС‚РєР° РєРѕР»РµСЃР° РјС‹С€РєРё';
+$m['onmouseactivate'] = 'Р’Р·Р°РёРјРѕРґРµР№СЃС‚РІРёРµ РјС‹С€Рё';
+$m['onmousewheeldown'] = 'РќР°Р¶Р°С‚РёРµ РєРѕР»РµСЃР° РјС‹С€РєРё';
+$m['onmousewheelup'] = 'РћС‚Р¶Р°С‚РёРµ РєРѕР»РµСЃР° РјС‹С€РєРё';
+$m['onmouseactivate'] = 'Р’Р·Р°РёРјРѕРґРµР№СЃС‚РІРёРµ РјС‹С€Рё';
+$m['onedit'] = 'Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ';
+$m['ontoolbarclick'] = 'РќР°Р¶Р°С‚РёРµ РЅР° С‚СѓР»Р±Р°СЂ';
+$m['onbuttonclicked'] = 'РќР°Р¶Р°С‚РёРµ РєРЅРѕРїРєРё';
+$m['oncanresize'] = 'РџРѕРїС‹С‚РєР° РёР·РјРµРЅРµРЅРёСЏ СЂР°Р·РјРµСЂРѕРІ';
+$m['onchanging']  = 'РР·РјРµРЅРµРЅРёРµ';
+$m['onreplace'] = 'Р—Р°РјРµРЅР°';
+$m['onfind'] = 'РџРѕРёСЃРє';
 
 
 
 
-$m['F'] = 'Ф';
-$m['Function'] = 'Функция';
 
-$m['file'] = 'Файл';
-$m['edit'] = 'Редактировать';
-$m['Edit'] = 'Редактировать';
-$m['project'] = 'Проект';
-$m['service'] = 'Сервис';
-$m['utils'] = 'Утилы';
-$m['help'] = 'Помощь';
 
-$m['new'] = 'Новый';
-$m['open'] = 'Открыть';
-$m['save'] = 'Сохранить';
+$m['F'] = 'Р¤';
+$m['Function'] = 'Р¤СѓРЅРєС†РёСЏ';
 
-$m['save_as'] = 'Сохранить как...';
-$m['save_as_exe'] = 'Сохранить как EXE-Приложение';
-$m['last_projects'] = 'Последние проекты';
-$m['exit'] = 'Выход';
+$m['file'] = 'Р¤Р°Р№Р»';
+$m['edit'] = 'Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ';
+$m['Edit'] = 'Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ';
+$m['project'] = 'РџСЂРѕРµРєС‚';
+$m['service'] = 'РЎРµСЂРІРёСЃ';
+$m['utils'] = 'РЈС‚РёР»С‹';
+$m['help'] = 'РџРѕРјРѕС‰СЊ';
 
-/* Группы компонентов (gr_%group%) */
-$m['gr_main'] = 'Главное';
-$m['gr_buttons'] = 'Кнопки';
-$m['gr_additional'] = 'Дополнительно';
+$m['new'] = 'РќРѕРІС‹Р№';
+$m['open'] = 'РћС‚РєСЂС‹С‚СЊ';
+$m['save'] = 'РЎРѕС…СЂР°РЅРёС‚СЊ';
+
+$m['save_as'] = 'РЎРѕС…СЂР°РЅРёС‚СЊ РєР°Рє...';
+$m['save_as_exe'] = 'РЎРѕС…СЂР°РЅРёС‚СЊ РєР°Рє EXE-РџСЂРёР»РѕР¶РµРЅРёРµ';
+$m['last_projects'] = 'РџРѕСЃР»РµРґРЅРёРµ РїСЂРѕРµРєС‚С‹';
+$m['exit'] = 'Р’С‹С…РѕРґ';
+
+/* Р“СЂСѓРїРїС‹ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ (gr_%group%) */
+$m['gr_main'] = 'Р“Р»Р°РІРЅРѕРµ';
+$m['gr_buttons'] = 'РљРЅРѕРїРєРё';
+$m['gr_additional'] = 'Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ';
 $m['gr_gutter'] = 'Gutter';
-$m['gr_system'] = 'Система';
-$m['gr_dialogs'] = 'Диалоги';
+$m['gr_system'] = 'РЎРёСЃС‚РµРјР°';
+$m['gr_dialogs'] = 'Р”РёР°Р»РѕРіРё';
 
-$m['gr_multimedia'] = 'Мультимедиа';
+$m['gr_multimedia'] = 'РњСѓР»СЊС‚РёРјРµРґРёР°';
 
-/* Заголовки компонентов (%class%_Caption) */
-$m['components'] = 'Компоненты';
+/* Р—Р°РіРѕР»РѕРІРєРё РєРѕРјРїРѕРЅРµРЅС‚РѕРІ (%class%_Caption) */
+$m['components'] = 'РљРѕРјРїРѕРЅРµРЅС‚С‹';
 
-$m['TButton_Caption'] = 'Кнопка';
-$m['TSpeedButton_Caption'] = 'Быстрая Кнопка';
-$m['TBitBtn_Caption'] = 'Кнопка';
-$m['TLabel_Caption'] = 'Текст';
-$m['TPanel_Caption'] = 'Панель';
-$m['TEdit_Caption']  = 'Однострочное поле';
-$m['TMemo_Caption']  = 'Многострочное поле';
-$m['TCombobox_Caption'] = 'Выпадающий список';
-$m['TCheckBox_Caption'] = 'Флажок';
-$m['TListbox_Caption'] = 'Список';
-$m['TPageControl_Caption'] = 'Закладки';
-$m['TRadioGroup_Caption'] = 'Переключатели';
-$m['TGroupBox_Caption'] = 'Группа';
-$m['TTabControl_Caption'] = 'Группа вкладок';
-$m['TFunction_Caption'] = 'Функция';
-$m['TFuncTimer_Caption'] = 'Таймер';
-$m['TRichEdit_Caption'] = 'Поле для RTF';
-$m['TImage_Caption'] = 'Изображение';
-$m['TShape_Caption'] = 'Фигура';
-$m['TMaskEdit_Caption'] = 'Поле текста по маске';
-$m['TImageList_Caption'] = 'Набор иконок';
-$m['TPopupMenu_Caption'] = 'Контекстное меню';
-$m['TMainMenu_Caption']  = 'Главное меню';
-$m['TMenuItem_Caption']  = 'Пункт меню';
-$m['TProgressBar_Caption'] = 'Прогресс';
-$m['TStatusBar_Caption'] = 'Статус панель';
-$m['TSQUALLPlayer_Caption'] = 'SQUALL Проигрыватель';
-$m['TTrackBar_Caption'] = 'Ползунок';
-$m['TScrollBox_Caption'] = 'Контейнер';
-$m['TScrollBar_Caption'] = 'Панель прокрутки';
-$m['THotKey_Caption'] = 'Горячая клавиша';
-$m['TTrayIcon_Caption'] = 'Трэй иконка';
-$m['TCheckListBox_Caption'] = 'Список флажков';
-$m['TDateTimePicker_Caption'] = 'Дата/Время Пикер';
-$m['TOpenDialogEx_Caption'] = 'Диалог открытия';
-$m['TSaveDialogEx_Caption'] = 'Диалог сохранения';
-$m['TColorDialogEx_Caption'] = 'Диалог цвета';
-$m['TFontDialogEx_Caption'] = 'Диалог шрифта';
-$m['TStringGrid_Caption'] = 'Таблица';
-$m['TLocalization_Caption'] = 'Многоязычность';
-$m['TDownload_Caption'] = 'Загрузчик файлов';
-$m['TDataVar_Caption'] = 'Данные';
-$m['TBevel_Caption'] = 'Рамка';
-$m['TTreeView_Caption'] = 'Дерево';
-$m['TDirDialog_Caption'] = 'Диалог выбора папки';
-$m['TDropFiles_Caption'] = 'Переносчик Файлов';
+$m['TButton_Caption'] = 'РљРЅРѕРїРєР°';
+$m['TSpeedButton_Caption'] = 'Р‘С‹СЃС‚СЂР°СЏ РљРЅРѕРїРєР°';
+$m['TBitBtn_Caption'] = 'РљРЅРѕРїРєР°';
+$m['TLabel_Caption'] = 'РўРµРєСЃС‚';
+$m['TPanel_Caption'] = 'РџР°РЅРµР»СЊ';
+$m['TEdit_Caption']  = 'РћРґРЅРѕСЃС‚СЂРѕС‡РЅРѕРµ РїРѕР»Рµ';
+$m['TMemo_Caption']  = 'РњРЅРѕРіРѕСЃС‚СЂРѕС‡РЅРѕРµ РїРѕР»Рµ';
+$m['TCombobox_Caption'] = 'Р’С‹РїР°РґР°СЋС‰РёР№ СЃРїРёСЃРѕРє';
+$m['TCheckBox_Caption'] = 'Р¤Р»Р°Р¶РѕРє';
+$m['TListbox_Caption'] = 'РЎРїРёСЃРѕРє';
+$m['TPageControl_Caption'] = 'Р—Р°РєР»Р°РґРєРё';
+$m['TRadioGroup_Caption'] = 'РџРµСЂРµРєР»СЋС‡Р°С‚РµР»Рё';
+$m['TGroupBox_Caption'] = 'Р“СЂСѓРїРїР°';
+$m['TTabControl_Caption'] = 'Р“СЂСѓРїРїР° РІРєР»Р°РґРѕРє';
+$m['TFunction_Caption'] = 'Р¤СѓРЅРєС†РёСЏ';
+$m['TFuncTimer_Caption'] = 'РўР°Р№РјРµСЂ';
+$m['TRichEdit_Caption'] = 'РџРѕР»Рµ РґР»СЏ RTF';
+$m['TImage_Caption'] = 'РР·РѕР±СЂР°Р¶РµРЅРёРµ';
+$m['TShape_Caption'] = 'Р¤РёРіСѓСЂР°';
+$m['TMaskEdit_Caption'] = 'РџРѕР»Рµ С‚РµРєСЃС‚Р° РїРѕ РјР°СЃРєРµ';
+$m['TImageList_Caption'] = 'РќР°Р±РѕСЂ РёРєРѕРЅРѕРє';
+$m['TPopupMenu_Caption'] = 'РљРѕРЅС‚РµРєСЃС‚РЅРѕРµ РјРµРЅСЋ';
+$m['TMainMenu_Caption']  = 'Р“Р»Р°РІРЅРѕРµ РјРµРЅСЋ';
+$m['TMenuItem_Caption']  = 'РџСѓРЅРєС‚ РјРµРЅСЋ';
+$m['TProgressBar_Caption'] = 'РџСЂРѕРіСЂРµСЃСЃ';
+$m['TStatusBar_Caption'] = 'РЎС‚Р°С‚СѓСЃ РїР°РЅРµР»СЊ';
+$m['TSQUALLPlayer_Caption'] = 'SQUALL РџСЂРѕРёРіСЂС‹РІР°С‚РµР»СЊ';
+$m['TTrackBar_Caption'] = 'РџРѕР»Р·СѓРЅРѕРє';
+$m['TScrollBox_Caption'] = 'РљРѕРЅС‚РµР№РЅРµСЂ';
+$m['TScrollBar_Caption'] = 'РџР°РЅРµР»СЊ РїСЂРѕРєСЂСѓС‚РєРё';
+$m['THotKey_Caption'] = 'Р“РѕСЂСЏС‡Р°СЏ РєР»Р°РІРёС€Р°';
+$m['TTrayIcon_Caption'] = 'РўСЂСЌР№ РёРєРѕРЅРєР°';
+$m['TCheckListBox_Caption'] = 'РЎРїРёСЃРѕРє С„Р»Р°Р¶РєРѕРІ';
+$m['TDateTimePicker_Caption'] = 'Р”Р°С‚Р°/Р’СЂРµРјСЏ РџРёРєРµСЂ';
+$m['TOpenDialogEx_Caption'] = 'Р”РёР°Р»РѕРі РѕС‚РєСЂС‹С‚РёСЏ';
+$m['TSaveDialogEx_Caption'] = 'Р”РёР°Р»РѕРі СЃРѕС…СЂР°РЅРµРЅРёСЏ';
+$m['TColorDialogEx_Caption'] = 'Р”РёР°Р»РѕРі С†РІРµС‚Р°';
+$m['TFontDialogEx_Caption'] = 'Р”РёР°Р»РѕРі С€СЂРёС„С‚Р°';
+$m['TStringGrid_Caption'] = 'РўР°Р±Р»РёС†Р°';
+$m['TLocalization_Caption'] = 'РњРЅРѕРіРѕСЏР·С‹С‡РЅРѕСЃС‚СЊ';
+$m['TDownload_Caption'] = 'Р—Р°РіСЂСѓР·С‡РёРє С„Р°Р№Р»РѕРІ';
+$m['TDataVar_Caption'] = 'Р”Р°РЅРЅС‹Рµ';
+$m['TBevel_Caption'] = 'Р Р°РјРєР°';
+$m['TTreeView_Caption'] = 'Р”РµСЂРµРІРѕ';
+$m['TDirDialog_Caption'] = 'Р”РёР°Р»РѕРі РІС‹Р±РѕСЂР° РїР°РїРєРё';
+$m['TDropFiles_Caption'] = 'РџРµСЂРµРЅРѕСЃС‡РёРє Р¤Р°Р№Р»РѕРІ';
 
-$m['Yes'] = 'Да';
-$m['No']  = 'Нет';
+$m['Yes'] = 'Р”Р°';
+$m['No']  = 'РќРµС‚';
 
-$m['About'] = 'Описание';
+$m['About'] = 'РћРїРёСЃР°РЅРёРµ';
 
-$m['page'] = 'Страница';
-$m['properties'] = 'Свойства';
-$m['events'] = 'События';
+$m['page'] = 'РЎС‚СЂР°РЅРёС†Р°';
+$m['properties'] = 'РЎРІРѕР№СЃС‚РІР°';
+$m['events'] = 'РЎРѕР±С‹С‚РёСЏ';
 
-/* Свойства компонентов (%property%) */
+/* РЎРІРѕР№СЃС‚РІР° РєРѕРјРїРѕРЅРµРЅС‚РѕРІ (%property%) */
 
-$m['Sorted'] = 'Сортировать';
-$m['Bevel Kind'] = 'Тип рамки';
+$m['Sorted'] = 'РЎРѕСЂС‚РёСЂРѕРІР°С‚СЊ';
+$m['Bevel Kind'] = 'РўРёРї СЂР°РјРєРё';
 
-$m['items'] = 'Строки';
-$m['Items lines'] = 'Список';
-$m['Items count'] = 'Количество строк';
-$m['Items selected'] = 'Выбранная строка';
+$m['items'] = 'РЎС‚СЂРѕРєРё';
+$m['Items lines'] = 'РЎРїРёСЃРѕРє';
+$m['Items count'] = 'РљРѕР»РёС‡РµСЃС‚РІРѕ СЃС‚СЂРѕРє';
+$m['Items selected'] = 'Р’С‹Р±СЂР°РЅРЅР°СЏ СЃС‚СЂРѕРєР°';
 
-$m['Font Name'] = 'Имя шрифта';
+$m['Font Name'] = 'РРјСЏ С€СЂРёС„С‚Р°';
 
-$m['Parent Color'] = 'Родительский цвет';
-$m['Bevel Inner'] = 'Внутренний наклон';
-$m['Bevel Outer'] = 'Внешний наклон';
-$m['Bevel Width'] = 'Ширина наклона';
-$m['Bevel Edges'] = 'Края рамки';
+$m['Parent Color'] = 'Р РѕРґРёС‚РµР»СЊСЃРєРёР№ С†РІРµС‚';
+$m['Bevel Inner'] = 'Р’РЅСѓС‚СЂРµРЅРЅРёР№ РЅР°РєР»РѕРЅ';
+$m['Bevel Outer'] = 'Р’РЅРµС€РЅРёР№ РЅР°РєР»РѕРЅ';
+$m['Bevel Width'] = 'РЁРёСЂРёРЅР° РЅР°РєР»РѕРЅР°';
+$m['Bevel Edges'] = 'РљСЂР°СЏ СЂР°РјРєРё';
 
-$m['caption'] = 'Заголовок';
-$m['text']    = 'Текст';
-$m['visible'] = 'Видимый';
-$m['font'] = 'Шрифт';
-$m['Font options'] = 'Параметры шрифта';
-$m['Repeat'] = 'Повторять';
-$m['Interval (ms)'] = 'Интервал (мс)';
-$m['Enable'] = 'Установлен';
+$m['caption'] = 'Р—Р°РіРѕР»РѕРІРѕРє';
+$m['text']    = 'РўРµРєСЃС‚';
+$m['visible'] = 'Р’РёРґРёРјС‹Р№';
+$m['font'] = 'РЁСЂРёС„С‚';
+$m['Font options'] = 'РџР°СЂР°РјРµС‚СЂС‹ С€СЂРёС„С‚Р°';
+$m['Repeat'] = 'РџРѕРІС‚РѕСЂСЏС‚СЊ';
+$m['Interval (ms)'] = 'РРЅС‚РµСЂРІР°Р» (РјСЃ)';
+$m['Enable'] = 'РЈСЃС‚Р°РЅРѕРІР»РµРЅ';
 
-$m['Name'] = 'Название';
-$m['Parameters'] = 'Параметры';
-$m['image'] = 'Изображение';
-$m['None']  = 'Пусто';
-$m['Picture'] = 'Картинка';
-$m['flat'] = 'Плоский';
-$m['transparent'] = 'Прозрачный';
-$m['Layout picture'] = 'Позиция картинки';
-$m['Number glyphs'] = 'Число картинок';
-$m['List'] = 'Список';
-$m['Item Index'] = 'Индекс списка';
-$m['Drop Down Count'] = 'Число отображаемых пунктов';
-$m['Color'] = 'Цвет';
-$m['Style'] = 'Стиль';
-$m['Item Height'] = 'Высота строки';
-$m['Word Wrap'] = 'Перенос строк';
-$m['Align'] = 'Выравнивание';
-$m['Valign'] = 'Выравнивание по вертикали';
-$m['Transparent'] = 'Прозрачность';
-$m['Text'] = 'Текст';
-$m['Auto Size'] = 'Авто размер';
-$m['Read Only'] = 'Только чтение';
-$m['Char Case'] = 'Регистр Символов';
-$m['Auto Scroll'] = 'Авто Скроллинг';
-$m['Alpha Blend'] = 'Альфа Прозрачность';
-$m['Alpha Blend Value'] = 'Уровень Альфа Прозрачности';
-$m['Border Style'] = 'Стиль Рамки';
-$m['Border Width'] = 'Ширина Рамки';
-$m['Screen Snap']  = 'Прилипание Окна';
-$m['Snap Buffer']  = 'Уровень Прилипания';
-$m['Transparent Color'] = 'Прозрачный Цвет';
-$m['Transparent Color Value'] = 'Значение Прозрачного Цвета';
-$m['Objects'] = 'Объекты';
+$m['Name'] = 'РќР°Р·РІР°РЅРёРµ';
+$m['Parameters'] = 'РџР°СЂР°РјРµС‚СЂС‹';
+$m['image'] = 'РР·РѕР±СЂР°Р¶РµРЅРёРµ';
+$m['None']  = 'РџСѓСЃС‚Рѕ';
+$m['Picture'] = 'РљР°СЂС‚РёРЅРєР°';
+$m['flat'] = 'РџР»РѕСЃРєРёР№';
+$m['transparent'] = 'РџСЂРѕР·СЂР°С‡РЅС‹Р№';
+$m['Layout picture'] = 'РџРѕР·РёС†РёСЏ РєР°СЂС‚РёРЅРєРё';
+$m['Number glyphs'] = 'Р§РёСЃР»Рѕ РєР°СЂС‚РёРЅРѕРє';
+$m['List'] = 'РЎРїРёСЃРѕРє';
+$m['Item Index'] = 'РРЅРґРµРєСЃ СЃРїРёСЃРєР°';
+$m['Drop Down Count'] = 'Р§РёСЃР»Рѕ РѕС‚РѕР±СЂР°Р¶Р°РµРјС‹С… РїСѓРЅРєС‚РѕРІ';
+$m['Color'] = 'Р¦РІРµС‚';
+$m['Style'] = 'РЎС‚РёР»СЊ';
+$m['Item Height'] = 'Р’С‹СЃРѕС‚Р° СЃС‚СЂРѕРєРё';
+$m['Word Wrap'] = 'РџРµСЂРµРЅРѕСЃ СЃС‚СЂРѕРє';
+$m['Align'] = 'Р’С‹СЂР°РІРЅРёРІР°РЅРёРµ';
+$m['Valign'] = 'Р’С‹СЂР°РІРЅРёРІР°РЅРёРµ РїРѕ РІРµСЂС‚РёРєР°Р»Рё';
+$m['Transparent'] = 'РџСЂРѕР·СЂР°С‡РЅРѕСЃС‚СЊ';
+$m['Text'] = 'РўРµРєСЃС‚';
+$m['Auto Size'] = 'РђРІС‚Рѕ СЂР°Р·РјРµСЂ';
+$m['Read Only'] = 'РўРѕР»СЊРєРѕ С‡С‚РµРЅРёРµ';
+$m['Char Case'] = 'Р РµРіРёСЃС‚СЂ РЎРёРјРІРѕР»РѕРІ';
+$m['Auto Scroll'] = 'РђРІС‚Рѕ РЎРєСЂРѕР»Р»РёРЅРі';
+$m['Alpha Blend'] = 'РђР»СЊС„Р° РџСЂРѕР·СЂР°С‡РЅРѕСЃС‚СЊ';
+$m['Alpha Blend Value'] = 'РЈСЂРѕРІРµРЅСЊ РђР»СЊС„Р° РџСЂРѕР·СЂР°С‡РЅРѕСЃС‚Рё';
+$m['Border Style'] = 'РЎС‚РёР»СЊ Р Р°РјРєРё';
+$m['Border Width'] = 'РЁРёСЂРёРЅР° Р Р°РјРєРё';
+$m['Screen Snap']  = 'РџСЂРёР»РёРїР°РЅРёРµ РћРєРЅР°';
+$m['Snap Buffer']  = 'РЈСЂРѕРІРµРЅСЊ РџСЂРёР»РёРїР°РЅРёСЏ';
+$m['Transparent Color'] = 'РџСЂРѕР·СЂР°С‡РЅС‹Р№ Р¦РІРµС‚';
+$m['Transparent Color Value'] = 'Р—РЅР°С‡РµРЅРёРµ РџСЂРѕР·СЂР°С‡РЅРѕРіРѕ Р¦РІРµС‚Р°';
+$m['Objects'] = 'РћР±СЉРµРєС‚С‹';
 
-$m['Scroll Bars'] = 'Скролл бар';
-$m['Want Tabs']   = 'Разрешить табы';
-$m['Want Returns']= 'Разрешить переносы строк';
-$m['Max Length']  = 'Максимальная длина';
-$m['Password Char']='Буква пароля';
-$m['Center'] = 'Центр';
+$m['Scroll Bars'] = 'РЎРєСЂРѕР»Р» Р±Р°СЂ';
+$m['Want Tabs']   = 'Р Р°Р·СЂРµС€РёС‚СЊ С‚Р°Р±С‹';
+$m['Want Returns']= 'Р Р°Р·СЂРµС€РёС‚СЊ РїРµСЂРµРЅРѕСЃС‹ СЃС‚СЂРѕРє';
+$m['Max Length']  = 'РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ РґР»РёРЅР°';
+$m['Password Char']='Р‘СѓРєРІР° РїР°СЂРѕР»СЏ';
+$m['Center'] = 'Р¦РµРЅС‚СЂ';
 
-$m['Position'] = 'Позиция';
-$m['Properties'] = 'Настройки';
-$m['Window State'] = 'Положение Окна';
-$m['Form Style'] = 'Стиль Формы';
-$m['Show form on startup'] = 'Показывать форму при старте';
-$m['Do not load the form at the start'] = 'Не загружать форму при старте';
-$m['Border Icons'] = 'Системное меню окна';
-$m['Close'] = 'Закрыть';
-$m['Minimize'] = 'Свернуть';
-$m['Maximize'] = 'Развернуть';
-$m['Min width'] = 'Минимальная ширина';
-$m['Min height'] = 'Минимальная высота';
-$m['Max width'] = 'Максимальная ширина';
-$m['Max height'] = 'Максимальная высота';
-$m['Constraints'] = 'Ограничения';
-$m['Form Properties'] = 'Настройки окна';
-$m['Caption'] = 'Заголовок';
-$m['Alignment'] = 'Выравнивание';
-$m['Checked'] = 'Отмечен';
-$m['State']   = 'Положение';
-$m['Scroll Width'] = 'Длина скролл бара';
-$m['Columns'] = 'Колонки';
-$m['Auto Complete'] = 'Автозаполнение';
-$m['Auto Complete Delay'] = 'Задержка автозаполнение';
-$m['Tabs'] = 'Табы';
-$m['Tab Index'] = 'Индекс табов';
-$m['Tab height'] = 'Высота табов';
-$m['Tab width']  = 'Ширина табов';
-$m['Hot Track'] = 'Выделение';
-$m['Items']     = 'Пункты';
-$m['Mask Text'] = 'Маска текста';
-$m['Use System Font'] = 'Использовать системный шрифт';
-$m['Auto Hint'] = 'Авто подсказка';
-$m['Menu Items']= 'Пункты меню';
-$m['Styled'] = 'Стильный';
-$m['Step'] = 'Шаг';
-$m['Minimum'] = 'Минимум';
-$m['Maximum'] = 'Максимум';
-$m['Position']= 'Позиция';
-$m['Orientation'] = 'Ориентация';
-$m['Smooth'] = 'Сглаживание';
-$m['Rename this form'] = 'Переименовать эту форму';
-$m['New form name'] = 'Новое название формы';
-$m['Brush Style']   = 'Стиль кисти';
-$m['Pen Color'] = 'Цвет Оконтовки';
-$m['Pen Mode']  = 'Режим Оконтовки';
-$m['Pen Style'] = 'Стиль Оконтовки';
-$m['Pen Width'] = 'Размер Оконтовки';
-$m['Pen Color'] = 'Цвет Оконтовки';
-$m['Shape']     = 'Фигура';
+$m['Position'] = 'РџРѕР·РёС†РёСЏ';
+$m['Properties'] = 'РќР°СЃС‚СЂРѕР№РєРё';
+$m['Window State'] = 'РџРѕР»РѕР¶РµРЅРёРµ РћРєРЅР°';
+$m['Form Style'] = 'РЎС‚РёР»СЊ Р¤РѕСЂРјС‹';
+$m['Show form on startup'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ С„РѕСЂРјСѓ РїСЂРё СЃС‚Р°СЂС‚Рµ';
+$m['Do not load the form at the start'] = 'РќРµ Р·Р°РіСЂСѓР¶Р°С‚СЊ С„РѕСЂРјСѓ РїСЂРё СЃС‚Р°СЂС‚Рµ';
+$m['Border Icons'] = 'РЎРёСЃС‚РµРјРЅРѕРµ РјРµРЅСЋ РѕРєРЅР°';
+$m['Close'] = 'Р—Р°РєСЂС‹С‚СЊ';
+$m['Minimize'] = 'РЎРІРµСЂРЅСѓС‚СЊ';
+$m['Maximize'] = 'Р Р°Р·РІРµСЂРЅСѓС‚СЊ';
+$m['Min width'] = 'РњРёРЅРёРјР°Р»СЊРЅР°СЏ С€РёСЂРёРЅР°';
+$m['Min height'] = 'РњРёРЅРёРјР°Р»СЊРЅР°СЏ РІС‹СЃРѕС‚Р°';
+$m['Max width'] = 'РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ С€РёСЂРёРЅР°';
+$m['Max height'] = 'РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ РІС‹СЃРѕС‚Р°';
+$m['Constraints'] = 'РћРіСЂР°РЅРёС‡РµРЅРёСЏ';
+$m['Form Properties'] = 'РќР°СЃС‚СЂРѕР№РєРё РѕРєРЅР°';
+$m['Caption'] = 'Р—Р°РіРѕР»РѕРІРѕРє';
+$m['Alignment'] = 'Р’С‹СЂР°РІРЅРёРІР°РЅРёРµ';
+$m['Checked'] = 'РћС‚РјРµС‡РµРЅ';
+$m['State']   = 'РџРѕР»РѕР¶РµРЅРёРµ';
+$m['Scroll Width'] = 'Р”Р»РёРЅР° СЃРєСЂРѕР»Р» Р±Р°СЂР°';
+$m['Columns'] = 'РљРѕР»РѕРЅРєРё';
+$m['Auto Complete'] = 'РђРІС‚РѕР·Р°РїРѕР»РЅРµРЅРёРµ';
+$m['Auto Complete Delay'] = 'Р—Р°РґРµСЂР¶РєР° Р°РІС‚РѕР·Р°РїРѕР»РЅРµРЅРёРµ';
+$m['Tabs'] = 'РўР°Р±С‹';
+$m['Tab Index'] = 'РРЅРґРµРєСЃ С‚Р°Р±РѕРІ';
+$m['Tab height'] = 'Р’С‹СЃРѕС‚Р° С‚Р°Р±РѕРІ';
+$m['Tab width']  = 'РЁРёСЂРёРЅР° С‚Р°Р±РѕРІ';
+$m['Hot Track'] = 'Р’С‹РґРµР»РµРЅРёРµ';
+$m['Items']     = 'РџСѓРЅРєС‚С‹';
+$m['Mask Text'] = 'РњР°СЃРєР° С‚РµРєСЃС‚Р°';
+$m['Use System Font'] = 'РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ СЃРёСЃС‚РµРјРЅС‹Р№ С€СЂРёС„С‚';
+$m['Auto Hint'] = 'РђРІС‚Рѕ РїРѕРґСЃРєР°Р·РєР°';
+$m['Menu Items']= 'РџСѓРЅРєС‚С‹ РјРµРЅСЋ';
+$m['Styled'] = 'РЎС‚РёР»СЊРЅС‹Р№';
+$m['Step'] = 'РЁР°Рі';
+$m['Minimum'] = 'РњРёРЅРёРјСѓРј';
+$m['Maximum'] = 'РњР°РєСЃРёРјСѓРј';
+$m['Position']= 'РџРѕР·РёС†РёСЏ';
+$m['Orientation'] = 'РћСЂРёРµРЅС‚Р°С†РёСЏ';
+$m['Smooth'] = 'РЎРіР»Р°Р¶РёРІР°РЅРёРµ';
+$m['Rename this form'] = 'РџРµСЂРµРёРјРµРЅРѕРІР°С‚СЊ СЌС‚Сѓ С„РѕСЂРјСѓ';
+$m['New form name'] = 'РќРѕРІРѕРµ РЅР°Р·РІР°РЅРёРµ С„РѕСЂРјС‹';
+$m['Brush Style']   = 'РЎС‚РёР»СЊ РєРёСЃС‚Рё';
+$m['Pen Color'] = 'Р¦РІРµС‚ РћРєРѕРЅС‚РѕРІРєРё';
+$m['Pen Mode']  = 'Р РµР¶РёРј РћРєРѕРЅС‚РѕРІРєРё';
+$m['Pen Style'] = 'РЎС‚РёР»СЊ РћРєРѕРЅС‚РѕРІРєРё';
+$m['Pen Width'] = 'Р Р°Р·РјРµСЂ РћРєРѕРЅС‚РѕРІРєРё';
+$m['Pen Color'] = 'Р¦РІРµС‚ РћРєРѕРЅС‚РѕРІРєРё';
+$m['Shape']     = 'Р¤РёРіСѓСЂР°';
 
-$m['Enabled'] = 'Доступный';
+$m['Enabled'] = 'Р”РѕСЃС‚СѓРїРЅС‹Р№';
 
-$m['p_Left'] = 'Позиция X';
-$m['p_Top']  = 'Позиция Y';
-$m['Width']  = 'Ширина';
-$m['Height'] = 'Высота';
+$m['p_Left'] = 'РџРѕР·РёС†РёСЏ X';
+$m['p_Top']  = 'РџРѕР·РёС†РёСЏ Y';
+$m['Width']  = 'РЁРёСЂРёРЅР°';
+$m['Height'] = 'Р’С‹СЃРѕС‚Р°';
 
-$m['Sizes and position'] = 'Размеры и позиция';
-$m['Sizes & Position']  = 'Размеры & Позиция';
-$m['Sizes && Position']  = 'Размеры && Позиция';
-$m['Anchors'] = 'Выравнивание';
+$m['Sizes and position'] = 'Р Р°Р·РјРµСЂС‹ Рё РїРѕР·РёС†РёСЏ';
+$m['Sizes & Position']  = 'Р Р°Р·РјРµСЂС‹ & РџРѕР·РёС†РёСЏ';
+$m['Sizes && Position']  = 'Р Р°Р·РјРµСЂС‹ && РџРѕР·РёС†РёСЏ';
+$m['Anchors'] = 'Р’С‹СЂР°РІРЅРёРІР°РЅРёРµ';
 
 // TSQUALLPlayer
-$m['Volume'] = 'Громкость';
-$m['Panorama'] = 'Панорама';
-$m['Loop'] = 'Цикличность';
-$m['File Name'] = 'Имя файла';
-$m['Frequency'] = 'Частота';
-$m['Length'] = 'Длина';
-$m['Length (Milliseconds)'] = 'Длина (Милисекунды)';
-$m['Position (Milliseconds)'] = 'Позиция (Милисекунды)';
-$m['Status'] = 'Статус';
-$m['Fragment'] = 'Фрагмент';
-$m['Fragment (Milliseconds)'] = 'Фрагмент (Милисекунды)';
-$m['Slider Visible'] = 'Отображать ползунок';
-$m['Thumb Length'] = 'Длина ползунка';
-$m['Tick Style'] = 'Стиль трека';
-$m['Tick Marks'] = 'Вид ползунка';
-$m['Line Size'] = 'Размер линии';
+$m['Volume'] = 'Р“СЂРѕРјРєРѕСЃС‚СЊ';
+$m['Panorama'] = 'РџР°РЅРѕСЂР°РјР°';
+$m['Loop'] = 'Р¦РёРєР»РёС‡РЅРѕСЃС‚СЊ';
+$m['File Name'] = 'РРјСЏ С„Р°Р№Р»Р°';
+$m['Frequency'] = 'Р§Р°СЃС‚РѕС‚Р°';
+$m['Length'] = 'Р”Р»РёРЅР°';
+$m['Length (Milliseconds)'] = 'Р”Р»РёРЅР° (РњРёР»РёСЃРµРєСѓРЅРґС‹)';
+$m['Position (Milliseconds)'] = 'РџРѕР·РёС†РёСЏ (РњРёР»РёСЃРµРєСѓРЅРґС‹)';
+$m['Status'] = 'РЎС‚Р°С‚СѓСЃ';
+$m['Fragment'] = 'Р¤СЂР°РіРјРµРЅС‚';
+$m['Fragment (Milliseconds)'] = 'Р¤СЂР°РіРјРµРЅС‚ (РњРёР»РёСЃРµРєСѓРЅРґС‹)';
+$m['Slider Visible'] = 'РћС‚РѕР±СЂР°Р¶Р°С‚СЊ РїРѕР»Р·СѓРЅРѕРє';
+$m['Thumb Length'] = 'Р”Р»РёРЅР° РїРѕР»Р·СѓРЅРєР°';
+$m['Tick Style'] = 'РЎС‚РёР»СЊ С‚СЂРµРєР°';
+$m['Tick Marks'] = 'Р’РёРґ РїРѕР»Р·СѓРЅРєР°';
+$m['Line Size'] = 'Р Р°Р·РјРµСЂ Р»РёРЅРёРё';
 
-$m['Sel Start'] = 'Старт выделения';
-$m['Sel End']   = 'Конец выделения';
+$m['Sel Start'] = 'РЎС‚Р°СЂС‚ РІС‹РґРµР»РµРЅРёСЏ';
+$m['Sel End']   = 'РљРѕРЅРµС† РІС‹РґРµР»РµРЅРёСЏ';
 
 // TImage
-$m['Proportional'] = 'Пропорциональность';
-$m['Stretch'] = 'Растягивать';
+$m['Proportional'] = 'РџСЂРѕРїРѕСЂС†РёРѕРЅР°Р»СЊРЅРѕСЃС‚СЊ';
+$m['Stretch'] = 'Р Р°СЃС‚СЏРіРёРІР°С‚СЊ';
 
-$m['Kind'] = 'Тип';
-$m['Page Size'] = 'Размер страницы';
-$m['Hot Key'] = 'Горячая клавиша';
+$m['Kind'] = 'РўРёРї';
+$m['Page Size'] = 'Р Р°Р·РјРµСЂ СЃС‚СЂР°РЅРёС†С‹';
+$m['Hot Key'] = 'Р“РѕСЂСЏС‡Р°СЏ РєР»Р°РІРёС€Р°';
 
 // TDateTimePicker
-$m['Date'] = 'Дата';
-$m['Time'] = 'Время';
-$m['Date Format'] = 'Формат даты';
-$m['Date Mode'] = 'Режим даты';
-$m['Format'] = 'Формат';
-$m['Max Date'] = 'Макс. дата';
-$m['Min Date'] = 'Мин. дата';
-$m['Show Checkbox'] = 'Показывать галочку';
+$m['Date'] = 'Р”Р°С‚Р°';
+$m['Time'] = 'Р’СЂРµРјСЏ';
+$m['Date Format'] = 'Р¤РѕСЂРјР°С‚ РґР°С‚С‹';
+$m['Date Mode'] = 'Р РµР¶РёРј РґР°С‚С‹';
+$m['Format'] = 'Р¤РѕСЂРјР°С‚';
+$m['Max Date'] = 'РњР°РєСЃ. РґР°С‚Р°';
+$m['Min Date'] = 'РњРёРЅ. РґР°С‚Р°';
+$m['Show Checkbox'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ РіР°Р»РѕС‡РєСѓ';
 
 // TFunction
-$m['Register as PHP Func'] = 'Регистрировать как PHP Функцию';
+$m['Register as PHP Func'] = 'Р РµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РєР°Рє PHP Р¤СѓРЅРєС†РёСЋ';
 
-$m['Left Popup'] = 'ЛКМ - Попап';
-$m['Hint'] = 'Подсказка';
-$m['Show Hint'] = 'Показывать подсказку';
-$m['Icon file'] = 'Путь к иконке';
-$m['Icon Visible'] = 'Отображать иконку';
-$m['Minimize to Tray'] = 'Минимизировать в Трэй';
-$m['Play on start'] = 'Играть при старте';
-$m['Flat'] = 'Плоский';
-$m['Checked Items'] = 'Отмеченные элементы';
-$m['Root'] = 'Начало';
-$m['Page Index'] = 'Индекс страницы';
-$m['Initialize properties...'] = 'Инициализация свойств...';
-$m['Work in background'] = 'Работать в фоне';
-$m['Priority'] = 'Приоритет';
+$m['Left Popup'] = 'Р›РљРњ - РџРѕРїР°Рї';
+$m['Hint'] = 'РџРѕРґСЃРєР°Р·РєР°';
+$m['Show Hint'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ РїРѕРґСЃРєР°Р·РєСѓ';
+$m['Icon file'] = 'РџСѓС‚СЊ Рє РёРєРѕРЅРєРµ';
+$m['Icon Visible'] = 'РћС‚РѕР±СЂР°Р¶Р°С‚СЊ РёРєРѕРЅРєСѓ';
+$m['Minimize to Tray'] = 'РњРёРЅРёРјРёР·РёСЂРѕРІР°С‚СЊ РІ РўСЂСЌР№';
+$m['Play on start'] = 'РРіСЂР°С‚СЊ РїСЂРё СЃС‚Р°СЂС‚Рµ';
+$m['Flat'] = 'РџР»РѕСЃРєРёР№';
+$m['Checked Items'] = 'РћС‚РјРµС‡РµРЅРЅС‹Рµ СЌР»РµРјРµРЅС‚С‹';
+$m['Root'] = 'РќР°С‡Р°Р»Рѕ';
+$m['Page Index'] = 'РРЅРґРµРєСЃ СЃС‚СЂР°РЅРёС†С‹';
+$m['Initialize properties...'] = 'РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ СЃРІРѕР№СЃС‚РІ...';
+$m['Work in background'] = 'Р Р°Р±РѕС‚Р°С‚СЊ РІ С„РѕРЅРµ';
+$m['Priority'] = 'РџСЂРёРѕСЂРёС‚РµС‚';
 
 // Dialogs
-$m['Filter'] = 'Фильтр';
-$m['Filter Index'] = 'Индекс Фильтра';
-$m['File name'] = 'Имя файла';
-$m['Initial Dir'] = 'Начальная директория';
-$m['Small mode'] = 'Миниатюрный режим';
-$m['Multi Select'] = 'Мульти выбор';
-$m['Device'] = 'Устройство';
-$m['Min Font size'] = 'Мин размер шрифта';
-$m['Max Font size'] = 'Макс размер шрифта';
+$m['Filter'] = 'Р¤РёР»СЊС‚СЂ';
+$m['Filter Index'] = 'РРЅРґРµРєСЃ Р¤РёР»СЊС‚СЂР°';
+$m['File name'] = 'РРјСЏ С„Р°Р№Р»Р°';
+$m['Initial Dir'] = 'РќР°С‡Р°Р»СЊРЅР°СЏ РґРёСЂРµРєС‚РѕСЂРёСЏ';
+$m['Small mode'] = 'РњРёРЅРёР°С‚СЋСЂРЅС‹Р№ СЂРµР¶РёРј';
+$m['Multi Select'] = 'РњСѓР»СЊС‚Рё РІС‹Р±РѕСЂ';
+$m['Device'] = 'РЈСЃС‚СЂРѕР№СЃС‚РІРѕ';
+$m['Min Font size'] = 'РњРёРЅ СЂР°Р·РјРµСЂ С€СЂРёС„С‚Р°';
+$m['Max Font size'] = 'РњР°РєСЃ СЂР°Р·РјРµСЂ С€СЂРёС„С‚Р°';
 
-$m['New Name'] = 'Новое имя';
-$m['To change name of object'] = 'Изменить имя объекта';
-$m['This object class %s must be one on form'] = 'Объект класса %s должен быть в одном экземпляре на форме';
+$m['New Name'] = 'РќРѕРІРѕРµ РёРјСЏ';
+$m['To change name of object'] = 'РР·РјРµРЅРёС‚СЊ РёРјСЏ РѕР±СЉРµРєС‚Р°';
+$m['This object class %s must be one on form'] = 'РћР±СЉРµРєС‚ РєР»Р°СЃСЃР° %s РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РІ РѕРґРЅРѕРј СЌРєР·РµРјРїР»СЏСЂРµ РЅР° С„РѕСЂРјРµ';
 
 // TScreen
-$m['activeForm'] = 'Активная форма';
-$m['formCount']  = 'Число форм';
+$m['activeForm'] = 'РђРєС‚РёРІРЅР°СЏ С„РѕСЂРјР°';
+$m['formCount']  = 'Р§РёСЃР»Рѕ С„РѕСЂРј';
 
-$m['busy'] = 'Занятость';
-$m['Location URL'] = 'Локальный URL';
-$m['Silent'] = 'Тихий';
-$m['Theater Mode'] = 'Фоновый режим';
-$m['Web Browser'] = 'Веб Браузер';
+$m['busy'] = 'Р—Р°РЅСЏС‚РѕСЃС‚СЊ';
+$m['Location URL'] = 'Р›РѕРєР°Р»СЊРЅС‹Р№ URL';
+$m['Silent'] = 'РўРёС…РёР№';
+$m['Theater Mode'] = 'Р¤РѕРЅРѕРІС‹Р№ СЂРµР¶РёРј';
+$m['Web Browser'] = 'Р’РµР± Р‘СЂР°СѓР·РµСЂ';
 
 // TStringGrid
-$m['Col Count'] = 'Число колонок';
-$m['Row Count'] = 'Число строк';
-$m['Default Col Width'] = 'Ширина колонок';
-$m['Default Row Height']= 'Высота строк';
-$m['Fixed Color'] = 'Фиксированный цвет';
-$m['Fixed Cols']  = 'Фиксированных колонок';
-$m['Fixed Rows']  = 'Фиксированных строк';
-$m['Grid Line Width'] = 'Ширина линий сетки';
-$m['Row Select'] = 'Выделять строки';
-$m['Focus Selected'] = 'Фокус на выделенных';
-$m['Editing'] = 'Редактирование';
-$m['Row Sizing'] = 'Ресайз строк';
-$m['Col Sizing'] = 'Ресайз колонок';
-$m['Row Moving'] = 'Перемещение строк';
+$m['Col Count'] = 'Р§РёСЃР»Рѕ РєРѕР»РѕРЅРѕРє';
+$m['Row Count'] = 'Р§РёСЃР»Рѕ СЃС‚СЂРѕРє';
+$m['Default Col Width'] = 'РЁРёСЂРёРЅР° РєРѕР»РѕРЅРѕРє';
+$m['Default Row Height']= 'Р’С‹СЃРѕС‚Р° СЃС‚СЂРѕРє';
+$m['Fixed Color'] = 'Р¤РёРєСЃРёСЂРѕРІР°РЅРЅС‹Р№ С†РІРµС‚';
+$m['Fixed Cols']  = 'Р¤РёРєСЃРёСЂРѕРІР°РЅРЅС‹С… РєРѕР»РѕРЅРѕРє';
+$m['Fixed Rows']  = 'Р¤РёРєСЃРёСЂРѕРІР°РЅРЅС‹С… СЃС‚СЂРѕРє';
+$m['Grid Line Width'] = 'РЁРёСЂРёРЅР° Р»РёРЅРёР№ СЃРµС‚РєРё';
+$m['Row Select'] = 'Р’С‹РґРµР»СЏС‚СЊ СЃС‚СЂРѕРєРё';
+$m['Focus Selected'] = 'Р¤РѕРєСѓСЃ РЅР° РІС‹РґРµР»РµРЅРЅС‹С…';
+$m['Editing'] = 'Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ';
+$m['Row Sizing'] = 'Р РµСЃР°Р№Р· СЃС‚СЂРѕРє';
+$m['Col Sizing'] = 'Р РµСЃР°Р№Р· РєРѕР»РѕРЅРѕРє';
+$m['Row Moving'] = 'РџРµСЂРµРјРµС‰РµРЅРёРµ СЃС‚СЂРѕРє';
 
 // THTMLViewer
-$m['HTML Code']  = 'HTML Код';
-$m['Busy'] = 'Занят';
+$m['HTML Code']  = 'HTML РљРѕРґ';
+$m['Busy'] = 'Р—Р°РЅСЏС‚';
 
 // TPageControl
-$m['Active Page'] = 'Активная страница';
+$m['Active Page'] = 'РђРєС‚РёРІРЅР°СЏ СЃС‚СЂР°РЅРёС†Р°';
 
-// Sel-свойства
-$m['selStart'] = 'Начало выделения';
-$m['selLength']= 'Длина выделения';
-$m['selText']  = 'Выделенный текст';
+// Sel-СЃРІРѕР№СЃС‚РІР°
+$m['selStart'] = 'РќР°С‡Р°Р»Рѕ РІС‹РґРµР»РµРЅРёСЏ';
+$m['selLength']= 'Р”Р»РёРЅР° РІС‹РґРµР»РµРЅРёСЏ';
+$m['selText']  = 'Р’С‹РґРµР»РµРЅРЅС‹Р№ С‚РµРєСЃС‚';
 
-$m['Color On Enter'] = 'Цвет Ввода';
-$m['Font Color On Enter'] = 'Цвет шрифта ввода';
-$m['Tab Stop'] = 'Табуляция';
-$m['Tab Order'] = 'Порядок табуляции';
-$m['Text Hint'] = 'Текст Подсказка';
+$m['Color On Enter'] = 'Р¦РІРµС‚ Р’РІРѕРґР°';
+$m['Font Color On Enter'] = 'Р¦РІРµС‚ С€СЂРёС„С‚Р° РІРІРѕРґР°';
+$m['Tab Stop'] = 'РўР°Р±СѓР»СЏС†РёСЏ';
+$m['Tab Order'] = 'РџРѕСЂСЏРґРѕРє С‚Р°Р±СѓР»СЏС†РёРё';
+$m['Text Hint'] = 'РўРµРєСЃС‚ РџРѕРґСЃРєР°Р·РєР°';
 
-$m['Two Color'] = 'Второй цвет';
-$m['Two Font Color'] = 'Второй цвет шрифта';
-$m['Border Selected'] = 'Рамка выделения';
+$m['Two Color'] = 'Р’С‚РѕСЂРѕР№ С†РІРµС‚';
+$m['Two Font Color'] = 'Р’С‚РѕСЂРѕР№ С†РІРµС‚ С€СЂРёС„С‚Р°';
+$m['Border Selected'] = 'Р Р°РјРєР° РІС‹РґРµР»РµРЅРёСЏ';
 
-$m['Margin Left'] = 'Левый Отступ';
-$m['Margin Right'] = 'Правый Отступ';
-
-
-/* События компонентов (%event%) */
-$m['Add Event'] = 'Добавить событие';
-$m['Edit Event'] = 'Редактировать';
-
-$m['Event Types'] = 'Типы Событий';
-
-$m['php_script_editor'] = 'PHP Редактор Кода';
-$m['script'] = 'Скрипт';
-$m['run']    = 'Запустить';
-$m['restart']= 'Рестарт';
-$m['about']  = 'О программе';
+$m['Margin Left'] = 'Р›РµРІС‹Р№ РћС‚СЃС‚СѓРї';
+$m['Margin Right'] = 'РџСЂР°РІС‹Р№ РћС‚СЃС‚СѓРї';
 
 
+/* РЎРѕР±С‹С‚РёСЏ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ (%event%) */
+$m['Add Event'] = 'Р”РѕР±Р°РІРёС‚СЊ СЃРѕР±С‹С‚РёРµ';
+$m['Edit Event'] = 'Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ';
+
+$m['Event Types'] = 'РўРёРїС‹ РЎРѕР±С‹С‚РёР№';
+
+$m['php_script_editor'] = 'PHP Р РµРґР°РєС‚РѕСЂ РљРѕРґР°';
+$m['script'] = 'РЎРєСЂРёРїС‚';
+$m['run']    = 'Р—Р°РїСѓСЃС‚РёС‚СЊ';
+$m['restart']= 'Р РµСЃС‚Р°СЂС‚';
+$m['about']  = 'Рћ РїСЂРѕРіСЂР°РјРјРµ';
 
 
-$m['On HotSpot Click'] = 'Клик по ссылке';
-$m['On HotSpot Covered'] = 'Наведение на ссылку';
-$m['On Form Submit'] = 'Отправка формы';
 
-$m['On Click'] = 'Клик';
-$m['On DblClick'] = '2х Клик';
-$m['On Mouse Down'] = 'Нажатие Мышки';
-$m['On Mouse Up'] = 'Отжатие Мышки';
-$m['On Mouse Move'] = 'Движение Мышки';
 
-$m['On Focus'] = 'Фокус';
-$m['On Blur'] = 'Потеря Фокуса';
+$m['On HotSpot Click'] = 'РљР»РёРє РїРѕ СЃСЃС‹Р»РєРµ';
+$m['On HotSpot Covered'] = 'РќР°РІРµРґРµРЅРёРµ РЅР° СЃСЃС‹Р»РєСѓ';
+$m['On Form Submit'] = 'РћС‚РїСЂР°РІРєР° С„РѕСЂРјС‹';
 
-$m['On Drop Files'] = 'Перенос Файлов';
+$m['On Click'] = 'РљР»РёРє';
+$m['On DblClick'] = '2С… РљР»РёРє';
+$m['On Mouse Down'] = 'РќР°Р¶Р°С‚РёРµ РњС‹С€РєРё';
+$m['On Mouse Up'] = 'РћС‚Р¶Р°С‚РёРµ РњС‹С€РєРё';
+$m['On Mouse Move'] = 'Р”РІРёР¶РµРЅРёРµ РњС‹С€РєРё';
 
-$m['On Mouse Enter'] = 'Курсор на объекте';
-$m['On Mouse Leave'] = 'Курсор вне объекта';
+$m['On Focus'] = 'Р¤РѕРєСѓСЃ';
+$m['On Blur'] = 'РџРѕС‚РµСЂСЏ Р¤РѕРєСѓСЃР°';
 
-$m['On Execute'] = 'Выполнение';
-$m['On Start']   = 'Старт Таймера'; #
-$m['On Timer']   = 'Таймер';
-$m['On Finish']  = 'Финиш Таймера'; #
-$m['On Change']  = 'Изменение';
-$m['On Key Down']= 'Нажатие клавиши';
-$m['On Key Press']= 'Клавиатура';
-$m['On Key Up']  = 'Отжатие клавиши';
-$m['On Close']   = 'Закрытие';
-$m['On Close Query'] = 'Запрос на закрытие';
-$m['On Activate']  = 'Активность';
-$m['On Deactivate'] = 'Деактивность';
-$m['On Show']    = 'Появление';
-$m['On Hide']    = 'Скрытие';
-$m['On Resize']  = 'Изменение размеров';
-$m['On Paint']   = 'Отрисовка';
-$m['On Start Track'] = 'Начало воспроизведения';
-$m['On End Track'] = 'Конец воспроизведения';
-$m['On Scroll'] = 'Скролинг';
-$m['On Create'] = 'Создание';
-$m['On Select'] = 'Выбор';
-$m['On Start Change'] = 'Начало изменения';
+$m['On Drop Files'] = 'РџРµСЂРµРЅРѕСЃ Р¤Р°Р№Р»РѕРІ';
 
-$m['onfocus'] = 'Фокус';
-$m['onblur'] = 'Потеря Фокуса';
+$m['On Mouse Enter'] = 'РљСѓСЂСЃРѕСЂ РЅР° РѕР±СЉРµРєС‚Рµ';
+$m['On Mouse Leave'] = 'РљСѓСЂСЃРѕСЂ РІРЅРµ РѕР±СЉРµРєС‚Р°';
 
-$m['ondropfiles'] = 'Перенос Файлов';
+$m['On Execute'] = 'Р’С‹РїРѕР»РЅРµРЅРёРµ';
+$m['On Start']   = 'РЎС‚Р°СЂС‚ РўР°Р№РјРµСЂР°'; #
+$m['On Timer']   = 'РўР°Р№РјРµСЂ';
+$m['On Finish']  = 'Р¤РёРЅРёС€ РўР°Р№РјРµСЂР°'; #
+$m['On Change']  = 'РР·РјРµРЅРµРЅРёРµ';
+$m['On Key Down']= 'РќР°Р¶Р°С‚РёРµ РєР»Р°РІРёС€Рё';
+$m['On Key Press']= 'РљР»Р°РІРёР°С‚СѓСЂР°';
+$m['On Key Up']  = 'РћС‚Р¶Р°С‚РёРµ РєР»Р°РІРёС€Рё';
+$m['On Close']   = 'Р—Р°РєСЂС‹С‚РёРµ';
+$m['On Close Query'] = 'Р—Р°РїСЂРѕСЃ РЅР° Р·Р°РєСЂС‹С‚РёРµ';
+$m['On Activate']  = 'РђРєС‚РёРІРЅРѕСЃС‚СЊ';
+$m['On Deactivate'] = 'Р”РµР°РєС‚РёРІРЅРѕСЃС‚СЊ';
+$m['On Show']    = 'РџРѕСЏРІР»РµРЅРёРµ';
+$m['On Hide']    = 'РЎРєСЂС‹С‚РёРµ';
+$m['On Resize']  = 'РР·РјРµРЅРµРЅРёРµ СЂР°Р·РјРµСЂРѕРІ';
+$m['On Paint']   = 'РћС‚СЂРёСЃРѕРІРєР°';
+$m['On Start Track'] = 'РќР°С‡Р°Р»Рѕ РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ';
+$m['On End Track'] = 'РљРѕРЅРµС† РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ';
+$m['On Scroll'] = 'РЎРєСЂРѕР»РёРЅРі';
+$m['On Create'] = 'РЎРѕР·РґР°РЅРёРµ';
+$m['On Select'] = 'Р’С‹Р±РѕСЂ';
+$m['On Start Change'] = 'РќР°С‡Р°Р»Рѕ РёР·РјРµРЅРµРЅРёСЏ';
 
-$m['onhotspotclick'] = 'Клик по ссылке';
-$m['onhotspotcovered'] = 'Наведение на ссылку';
-$m['onformsubmit'] = 'Отправка формы';
+$m['onfocus'] = 'Р¤РѕРєСѓСЃ';
+$m['onblur'] = 'РџРѕС‚РµСЂСЏ Р¤РѕРєСѓСЃР°';
 
-$m['onclick'] = 'Клик';
-$m['ondblclick'] = '2х Клик';
-$m['onmousedown'] = 'Нажатие Мышки';
-$m['onmouseup'] = 'Отжатие Мышки';
-$m['onmousemove'] = 'Движение Мышки';
-$m['onmouseenter'] = 'Курсор на объекте';
-$m['onmouseleave'] = 'Курсор вне объекта';
+$m['ondropfiles'] = 'РџРµСЂРµРЅРѕСЃ Р¤Р°Р№Р»РѕРІ';
 
-$m['onexecute'] = 'Выполнение';
-$m['onstart']   = 'Старт Таймера';
-$m['ontimer']   = 'Таймер';
-$m['onfinish']  = 'Финиш Таймера';
-$m['onchange']  = 'Изменение';
-$m['onkeydown']= 'Нажатие клавиши';
-$m['onkeypress']= 'Клавиатура';
-$m['onkeyup']  = 'Отжатие клавиши';
-$m['onclose']   = 'Закрытие';
-$m['onclosequery'] = 'Запрос на закрытие';
-$m['onactivate']  = 'Активность';
-$m['ondeactivate'] = 'Деактивность';
-$m['onshow']    = 'Появление';
-$m['onhide']    = 'Скрытие';
-$m['onresize']  = 'Изменение размеров';
-$m['onpaint']   = 'Отрисовка';
-$m['onstarttrack'] = 'Начало воспроизведения';
-$m['onendtrack'] = 'Конец воспроизведения';
-$m['onscroll'] = 'Скролинг';
-$m['oncreate'] = 'Создание';
-$m['onselect'] = 'Выбор';
-$m['onselectdialog'] = 'Выбор';
-$m['onstartchange'] = 'Начало изменения';
+$m['onhotspotclick'] = 'РљР»РёРє РїРѕ СЃСЃС‹Р»РєРµ';
+$m['onhotspotcovered'] = 'РќР°РІРµРґРµРЅРёРµ РЅР° СЃСЃС‹Р»РєСѓ';
+$m['onformsubmit'] = 'РћС‚РїСЂР°РІРєР° С„РѕСЂРјС‹';
+
+$m['onclick'] = 'РљР»РёРє';
+$m['ondblclick'] = '2С… РљР»РёРє';
+$m['onmousedown'] = 'РќР°Р¶Р°С‚РёРµ РњС‹С€РєРё';
+$m['onmouseup'] = 'РћС‚Р¶Р°С‚РёРµ РњС‹С€РєРё';
+$m['onmousemove'] = 'Р”РІРёР¶РµРЅРёРµ РњС‹С€РєРё';
+$m['onmouseenter'] = 'РљСѓСЂСЃРѕСЂ РЅР° РѕР±СЉРµРєС‚Рµ';
+$m['onmouseleave'] = 'РљСѓСЂСЃРѕСЂ РІРЅРµ РѕР±СЉРµРєС‚Р°';
+
+$m['onexecute'] = 'Р’С‹РїРѕР»РЅРµРЅРёРµ';
+$m['onstart']   = 'РЎС‚Р°СЂС‚ РўР°Р№РјРµСЂР°';
+$m['ontimer']   = 'РўР°Р№РјРµСЂ';
+$m['onfinish']  = 'Р¤РёРЅРёС€ РўР°Р№РјРµСЂР°';
+$m['onchange']  = 'РР·РјРµРЅРµРЅРёРµ';
+$m['onkeydown']= 'РќР°Р¶Р°С‚РёРµ РєР»Р°РІРёС€Рё';
+$m['onkeypress']= 'РљР»Р°РІРёР°С‚СѓСЂР°';
+$m['onkeyup']  = 'РћС‚Р¶Р°С‚РёРµ РєР»Р°РІРёС€Рё';
+$m['onclose']   = 'Р—Р°РєСЂС‹С‚РёРµ';
+$m['onclosequery'] = 'Р—Р°РїСЂРѕСЃ РЅР° Р·Р°РєСЂС‹С‚РёРµ';
+$m['onactivate']  = 'РђРєС‚РёРІРЅРѕСЃС‚СЊ';
+$m['ondeactivate'] = 'Р”РµР°РєС‚РёРІРЅРѕСЃС‚СЊ';
+$m['onshow']    = 'РџРѕСЏРІР»РµРЅРёРµ';
+$m['onhide']    = 'РЎРєСЂС‹С‚РёРµ';
+$m['onresize']  = 'РР·РјРµРЅРµРЅРёРµ СЂР°Р·РјРµСЂРѕРІ';
+$m['onpaint']   = 'РћС‚СЂРёСЃРѕРІРєР°';
+$m['onstarttrack'] = 'РќР°С‡Р°Р»Рѕ РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ';
+$m['onendtrack'] = 'РљРѕРЅРµС† РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ';
+$m['onscroll'] = 'РЎРєСЂРѕР»РёРЅРі';
+$m['oncreate'] = 'РЎРѕР·РґР°РЅРёРµ';
+$m['onselect'] = 'Р’С‹Р±РѕСЂ';
+$m['onselectdialog'] = 'Р’С‹Р±РѕСЂ';
+$m['onstartchange'] = 'РќР°С‡Р°Р»Рѕ РёР·РјРµРЅРµРЅРёСЏ';
 
 
 /* Dialogs (%message%) */
-$m['Create new form'] = 'Создание новой формы';
-$m['Form name'] = 'Название формы (только англ. буквы и "_")'; 
+$m['Create new form'] = 'РЎРѕР·РґР°РЅРёРµ РЅРѕРІРѕР№ С„РѕСЂРјС‹';
+$m['Form name'] = 'РќР°Р·РІР°РЅРёРµ С„РѕСЂРјС‹ (С‚РѕР»СЊРєРѕ Р°РЅРіР». Р±СѓРєРІС‹ Рё "_")'; 
 
-$m['Project Modules'] = 'Модули проекта';
-$m['Modules list'] = 'Список модулей';
-$m['PHP Modules'] = 'PHP Модули';
+$m['Project Modules'] = 'РњРѕРґСѓР»Рё РїСЂРѕРµРєС‚Р°';
+$m['Modules list'] = 'РЎРїРёСЃРѕРє РјРѕРґСѓР»РµР№';
+$m['PHP Modules'] = 'PHP РњРѕРґСѓР»Рё';
 
-$m['text_editor'] = 'Редактор текста';
+$m['text_editor'] = 'Р РµРґР°РєС‚РѕСЂ С‚РµРєСЃС‚Р°';
 $m['ok'] = 'OK';
-$m['cancel'] = 'Отмена';
+$m['cancel'] = 'РћС‚РјРµРЅР°';
 
-$m['modal_result'] = 'Результат диалога';
+$m['modal_result'] = 'Р РµР·СѓР»СЊС‚Р°С‚ РґРёР°Р»РѕРіР°';
  
-$m['Build project'] = 'Собрать программу';
-$m['Build options'] = 'Настройки сборки';
+$m['Build project'] = 'РЎРѕР±СЂР°С‚СЊ РїСЂРѕРіСЂР°РјРјСѓ';
+$m['Build options'] = 'РќР°СЃС‚СЂРѕР№РєРё СЃР±РѕСЂРєРё';
 
-$m['Project options'] = 'Настройки проекта';
-$m['Window options']  = 'Настройки окна';
+$m['Project options'] = 'РќР°СЃС‚СЂРѕР№РєРё РїСЂРѕРµРєС‚Р°';
+$m['Window options']  = 'РќР°СЃС‚СЂРѕР№РєРё РѕРєРЅР°';
 
-$m['utils'] = 'Утилы';
+$m['utils'] = 'РЈС‚РёР»С‹';
 
-$m['Load'] = 'Загрузить';
-$m['Save'] = 'Сохранить';
-$m['Clear'] = 'Очистить';
-$m['Copy'] = 'Копировать';
-$m['Paste'] = 'Вставить';
-$m['Image View'] = 'Просмотр изображения';
-$m['File "%s" already exists! You want to replace this file?'] = 'Файл "%s" уже существует! Вы хотите заменить этот файл?';
+$m['Load'] = 'Р—Р°РіСЂСѓР·РёС‚СЊ';
+$m['Save'] = 'РЎРѕС…СЂР°РЅРёС‚СЊ';
+$m['Clear'] = 'РћС‡РёСЃС‚РёС‚СЊ';
+$m['Copy'] = 'РљРѕРїРёСЂРѕРІР°С‚СЊ';
+$m['Paste'] = 'Р’СЃС‚Р°РІРёС‚СЊ';
+$m['Image View'] = 'РџСЂРѕСЃРјРѕС‚СЂ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ';
+$m['File "%s" already exists! You want to replace this file?'] = 'Р¤Р°Р№Р» "%s" СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚! Р’С‹ С…РѕС‚РёС‚Рµ Р·Р°РјРµРЅРёС‚СЊ СЌС‚РѕС‚ С„Р°Р№Р»?';
 
-$m['Project'] = 'Проект';
-$m['New Project'] = 'Новый проект';
-$m['Delete all files and folder in this path'] = 'Удалить все файлы и папки по выбраному пути';
-$m['Show on startup DevelStudio'] = 'Показывать при старте DevelStudio';
-$m['Path to file project *.msppr'] = 'Путь к файлу проекта *.msppr';
-$m['Project file must have a ".msppr" extension'] = 'Файл проекта должен иметь расширение ".msppr"';
+$m['Project'] = 'РџСЂРѕРµРєС‚';
+$m['New Project'] = 'РќРѕРІС‹Р№ РїСЂРѕРµРєС‚';
+$m['Delete all files and folder in this path'] = 'РЈРґР°Р»РёС‚СЊ РІСЃРµ С„Р°Р№Р»С‹ Рё РїР°РїРєРё РїРѕ РІС‹Р±СЂР°РЅРѕРјСѓ РїСѓС‚Рё';
+$m['Show on startup DevelStudio'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ РїСЂРё СЃС‚Р°СЂС‚Рµ DevelStudio';
+$m['Path to file project *.msppr'] = 'РџСѓС‚СЊ Рє С„Р°Р№Р»Сѓ РїСЂРѕРµРєС‚Р° *.msppr';
+$m['Project file must have a ".msppr" extension'] = 'Р¤Р°Р№Р» РїСЂРѕРµРєС‚Р° РґРѕР»Р¶РµРЅ РёРјРµС‚СЊ СЂР°СЃС€РёСЂРµРЅРёРµ ".msppr"';
 
 /* Popup Menus (%message%) */
-$m['delete'] = 'Удалить';
-$m['copy'] = 'Копировать';
-$m['cut']  = 'Вырезать';
-$m['paste'] = 'Вставить';
-$m['send_to_back'] = 'На задний план';
-$m['send_to_front'] = 'На передний план';
+$m['delete'] = 'РЈРґР°Р»РёС‚СЊ';
+$m['copy'] = 'РљРѕРїРёСЂРѕРІР°С‚СЊ';
+$m['cut']  = 'Р’С‹СЂРµР·Р°С‚СЊ';
+$m['paste'] = 'Р’СЃС‚Р°РІРёС‚СЊ';
+$m['send_to_back'] = 'РќР° Р·Р°РґРЅРёР№ РїР»Р°РЅ';
+$m['send_to_front'] = 'РќР° РїРµСЂРµРґРЅРёР№ РїР»Р°РЅ';
 
-$m['Import'] = 'Импорт'; #
-$m['Export'] = 'Экспорт'; #
-$m['Undo']   = 'Отменить';
-$m['Redo']   = 'Повторить';
-$m['Preference'] = 'Настройки';
+$m['Import'] = 'РРјРїРѕСЂС‚'; #
+$m['Export'] = 'Р­РєСЃРїРѕСЂС‚'; #
+$m['Undo']   = 'РћС‚РјРµРЅРёС‚СЊ';
+$m['Redo']   = 'РџРѕРІС‚РѕСЂРёС‚СЊ';
+$m['Preference'] = 'РќР°СЃС‚СЂРѕР№РєРё';
 
-$m['Group'] = 'Группировать';
-$m['Ungroup']  = 'Разгруппировать';
+$m['Group'] = 'Р“СЂСѓРїРїРёСЂРѕРІР°С‚СЊ';
+$m['Ungroup']  = 'Р Р°Р·РіСЂСѓРїРїРёСЂРѕРІР°С‚СЊ';
 
-$m['Clone'] = 'Клонировать';
-$m['Rename'] = 'Переименовать';
-$m['To left'] = 'Сдвинуть влево';
-$m['To right'] = 'Сдвинуть вправо';
+$m['Clone'] = 'РљР»РѕРЅРёСЂРѕРІР°С‚СЊ';
+$m['Rename'] = 'РџРµСЂРµРёРјРµРЅРѕРІР°С‚СЊ';
+$m['To left'] = 'РЎРґРІРёРЅСѓС‚СЊ РІР»РµРІРѕ';
+$m['To right'] = 'РЎРґРІРёРЅСѓС‚СЊ РІРїСЂР°РІРѕ';
 
 /* Forms (windows) in DevelStudio */
-$m['Version']   = 'Версия';
-$m['Company Name'] = 'Название компании';
-$m['Other'] = 'Другое';
-$m['Icon']  = 'Иконка';
-$m['Path for your program'] = 'Путь к вашей программе';
-$m['Build Master'] = 'Мастер сборки';
-$m['Build program'] = 'Сборка программы';
-$m['UPX Exe pack']  = 'Упаковать Exe UPX-ом';
-$m['Attach PHP Engine to EXE File'] = 'Прикрепить PHP Движок к EXE Файлу';
-$m['Attach framework PHPSoul Engine to EXE File'] = 'Прикрепить фреймворк PHP Soul Engine к EXE Файлу';
-$m['Please, select correct path for your program!'] = 'Выберите корректный путь для вашей программы!';
-$m[': File %s exists!'] = ': Файл %s уже существует!';
-$m['Your Program "%s" is build complate!'] = 'Ваша программа "%s" успешно собрана!';
-$m['Project Options'] = 'Настройки Проекта';
-$m['General'] = 'Главное';
-$m['Application title'] = 'Заголовок приложения';
-$m['Program Name'] = 'Название программы';
-$m['Studio Options'] = 'Настройки Студии ';
-$m['Size and move']  = 'Изменение размеров и позиции';
-$m['Show grid'] = 'Отображать сетку';
-$m['Grid Size'] = 'Размер Сетки';
-$m['Components'] = 'Компоненты';
-$m['Object inspector'] = 'Инспектор объектов';
-$m['Fast replace'] = 'Быстрая замена';
+$m['Version']   = 'Р’РµСЂСЃРёСЏ';
+$m['Company Name'] = 'РќР°Р·РІР°РЅРёРµ РєРѕРјРїР°РЅРёРё';
+$m['Other'] = 'Р”СЂСѓРіРѕРµ';
+$m['Icon']  = 'РРєРѕРЅРєР°';
+$m['Path for your program'] = 'РџСѓС‚СЊ Рє РІР°С€РµР№ РїСЂРѕРіСЂР°РјРјРµ';
+$m['Build Master'] = 'РњР°СЃС‚РµСЂ СЃР±РѕСЂРєРё';
+$m['Build program'] = 'РЎР±РѕСЂРєР° РїСЂРѕРіСЂР°РјРјС‹';
+$m['UPX Exe pack']  = 'РЈРїР°РєРѕРІР°С‚СЊ Exe UPX-РѕРј';
+$m['Attach PHP Engine to EXE File'] = 'РџСЂРёРєСЂРµРїРёС‚СЊ PHP Р”РІРёР¶РѕРє Рє EXE Р¤Р°Р№Р»Сѓ';
+$m['Attach framework PHPSoul Engine to EXE File'] = 'РџСЂРёРєСЂРµРїРёС‚СЊ С„СЂРµР№РјРІРѕСЂРє PHP Soul Engine Рє EXE Р¤Р°Р№Р»Сѓ';
+$m['Please, select correct path for your program!'] = 'Р’С‹Р±РµСЂРёС‚Рµ РєРѕСЂСЂРµРєС‚РЅС‹Р№ РїСѓС‚СЊ РґР»СЏ РІР°С€РµР№ РїСЂРѕРіСЂР°РјРјС‹!';
+$m[': File %s exists!'] = ': Р¤Р°Р№Р» %s СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚!';
+$m['Your Program "%s" is build complate!'] = 'Р’Р°С€Р° РїСЂРѕРіСЂР°РјРјР° "%s" СѓСЃРїРµС€РЅРѕ СЃРѕР±СЂР°РЅР°!';
+$m['Project Options'] = 'РќР°СЃС‚СЂРѕР№РєРё РџСЂРѕРµРєС‚Р°';
+$m['General'] = 'Р“Р»Р°РІРЅРѕРµ';
+$m['Application title'] = 'Р—Р°РіРѕР»РѕРІРѕРє РїСЂРёР»РѕР¶РµРЅРёСЏ';
+$m['Program Name'] = 'РќР°Р·РІР°РЅРёРµ РїСЂРѕРіСЂР°РјРјС‹';
+$m['Studio Options'] = 'РќР°СЃС‚СЂРѕР№РєРё РЎС‚СѓРґРёРё ';
+$m['Size and move']  = 'РР·РјРµРЅРµРЅРёРµ СЂР°Р·РјРµСЂРѕРІ Рё РїРѕР·РёС†РёРё';
+$m['Show grid'] = 'РћС‚РѕР±СЂР°Р¶Р°С‚СЊ СЃРµС‚РєСѓ';
+$m['Grid Size'] = 'Р Р°Р·РјРµСЂ РЎРµС‚РєРё';
+$m['Components'] = 'РљРѕРјРїРѕРЅРµРЅС‚С‹';
+$m['Object inspector'] = 'РРЅСЃРїРµРєС‚РѕСЂ РѕР±СЉРµРєС‚РѕРІ';
+$m['Fast replace'] = 'Р‘С‹СЃС‚СЂР°СЏ Р·Р°РјРµРЅР°';
 
-$m['Action Masters'] = 'Действия';
-$m['main'] = 'Главное';
+$m['Action Masters'] = 'Р”РµР№СЃС‚РІРёСЏ';
+$m['main'] = 'Р“Р»Р°РІРЅРѕРµ';
 
-$m['to Left side'] = 'К левой стороне';
-$m['to Top'] = 'К верху';
-$m['to Right side'] = 'К правой стороне';
-$m['to Bottom'] = 'К низу';
+$m['to Left side'] = 'Рљ Р»РµРІРѕР№ СЃС‚РѕСЂРѕРЅРµ';
+$m['to Top'] = 'Рљ РІРµСЂС…Сѓ';
+$m['to Right side'] = 'Рљ РїСЂР°РІРѕР№ СЃС‚РѕСЂРѕРЅРµ';
+$m['to Bottom'] = 'Рљ РЅРёР·Сѓ';
 
-$m['Variables'] = 'Переменные';
-$m['Global Variables'] = 'Глобальные переменные';
-$m['Local Variables']  = 'Локальные переменные';
-$m['Forms'] = 'Формы';
-$m['Object Properties'] = 'Свойства объектов';
-$m['Properties list'] = 'Список свойств';
-$m['Functions'] = 'Функции';
-$m['Categories'] = 'Категории';
-$m['Search'] = 'Поиск';
-$m['Files && Directories'] = 'Файлы и Директории';
-$m['Browse directories'] = 'Обзор директорий';
-$m['Browse files'] = 'Обзор файлов';
-$m['Easy Select Dialog'] = 'Диалог Простого Выбора';
-$m['Global'] = 'Глобально';
-$m['Local']  = 'Локально';
-$m['Font color'] = 'Цвет шрифта';
-$m['Font size']  = 'Размер шрифта';
-$m['Font style'] = 'Стиль шрифта';
-$m['Search description function in web'] = 'Поиск описания функции в интернете';
+$m['Variables'] = 'РџРµСЂРµРјРµРЅРЅС‹Рµ';
+$m['Global Variables'] = 'Р“Р»РѕР±Р°Р»СЊРЅС‹Рµ РїРµСЂРµРјРµРЅРЅС‹Рµ';
+$m['Local Variables']  = 'Р›РѕРєР°Р»СЊРЅС‹Рµ РїРµСЂРµРјРµРЅРЅС‹Рµ';
+$m['Forms'] = 'Р¤РѕСЂРјС‹';
+$m['Object Properties'] = 'РЎРІРѕР№СЃС‚РІР° РѕР±СЉРµРєС‚РѕРІ';
+$m['Properties list'] = 'РЎРїРёСЃРѕРє СЃРІРѕР№СЃС‚РІ';
+$m['Functions'] = 'Р¤СѓРЅРєС†РёРё';
+$m['Categories'] = 'РљР°С‚РµРіРѕСЂРёРё';
+$m['Search'] = 'РџРѕРёСЃРє';
+$m['Files && Directories'] = 'Р¤Р°Р№Р»С‹ Рё Р”РёСЂРµРєС‚РѕСЂРёРё';
+$m['Browse directories'] = 'РћР±Р·РѕСЂ РґРёСЂРµРєС‚РѕСЂРёР№';
+$m['Browse files'] = 'РћР±Р·РѕСЂ С„Р°Р№Р»РѕРІ';
+$m['Easy Select Dialog'] = 'Р”РёР°Р»РѕРі РџСЂРѕСЃС‚РѕРіРѕ Р’С‹Р±РѕСЂР°';
+$m['Global'] = 'Р“Р»РѕР±Р°Р»СЊРЅРѕ';
+$m['Local']  = 'Р›РѕРєР°Р»СЊРЅРѕ';
+$m['Font color'] = 'Р¦РІРµС‚ С€СЂРёС„С‚Р°';
+$m['Font size']  = 'Р Р°Р·РјРµСЂ С€СЂРёС„С‚Р°';
+$m['Font style'] = 'РЎС‚РёР»СЊ С€СЂРёС„С‚Р°';
+$m['Search description function in web'] = 'РџРѕРёСЃРє РѕРїРёСЃР°РЅРёСЏ С„СѓРЅРєС†РёРё РІ РёРЅС‚РµСЂРЅРµС‚Рµ';
 
-$m['gr_objects'] = 'Объекты';
-$m['Parameter']  = 'Параметр';
-$m['Object']     = 'Объект';
-$m['Constants']  = 'Константы';
-$m['Boolean']    = 'Логика';
-$m['Constant list'] = 'Список констант';
-$m['Title'] = 'Заголовок';
+$m['gr_objects'] = 'РћР±СЉРµРєС‚С‹';
+$m['Parameter']  = 'РџР°СЂР°РјРµС‚СЂ';
+$m['Object']     = 'РћР±СЉРµРєС‚';
+$m['Constants']  = 'РљРѕРЅСЃС‚Р°РЅС‚С‹';
+$m['Boolean']    = 'Р›РѕРіРёРєР°';
+$m['Constant list'] = 'РЎРїРёСЃРѕРє РєРѕРЅСЃС‚Р°РЅС‚';
+$m['Title'] = 'Р—Р°РіРѕР»РѕРІРѕРє';
 
-$m['Mosaic'] = 'Мозайка';
+$m['Mosaic'] = 'РњРѕР·Р°Р№РєР°';
 
-$m['Enabled Debug Mode']  = 'Установить режим отладки';
-$m['Ignore all notices'] = 'Игнорировать все подсказки';
-$m['Ignore all warnings']= 'Игнорировать все предупреждения';
-$m['Ignore all errors']  = 'Игнорировать все ошибки';
-$m['Debug_mode_handle']  = 'Режим отладки отлавливает и явно отображает места ошибок после компиляции';
+$m['Enabled Debug Mode']  = 'РЈСЃС‚Р°РЅРѕРІРёС‚СЊ СЂРµР¶РёРј РѕС‚Р»Р°РґРєРё';
+$m['Ignore all notices'] = 'РРіРЅРѕСЂРёСЂРѕРІР°С‚СЊ РІСЃРµ РїРѕРґСЃРєР°Р·РєРё';
+$m['Ignore all warnings']= 'РРіРЅРѕСЂРёСЂРѕРІР°С‚СЊ РІСЃРµ РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёСЏ';
+$m['Ignore all errors']  = 'РРіРЅРѕСЂРёСЂРѕРІР°С‚СЊ РІСЃРµ РѕС€РёР±РєРё';
+$m['Debug_mode_handle']  = 'Р РµР¶РёРј РѕС‚Р»Р°РґРєРё РѕС‚Р»Р°РІР»РёРІР°РµС‚ Рё СЏРІРЅРѕ РѕС‚РѕР±СЂР°Р¶Р°РµС‚ РјРµСЃС‚Р° РѕС€РёР±РѕРє РїРѕСЃР»Рµ РєРѕРјРїРёР»СЏС†РёРё';
 
-$m['Error'] = 'Ошибка';
-$m['Find Errors'] = 'Поиск Ошибок';
-$m['Abort'] = 'Прервать';
-$m['Show in Editor'] = 'Показать в Редакторе';
-$m['Object:'] = 'Объект:';
-$m['Event - "%s"'] = 'Событие - "%s"';
-$m['Line %s'] = 'Строка %s';
-$m['Division by zero'] = 'Деление на ноль невозможно!';
-$m['view'] = 'Вид';
-$m['Stop program'] = 'Остановить программу';
-$m['Compile && Run'] = 'Скомпилировать и Запустить';
-$m['Compile'] = 'Скомпилировать';
-$m['Make program'] = 'Создать программу';
+$m['Error'] = 'РћС€РёР±РєР°';
+$m['Find Errors'] = 'РџРѕРёСЃРє РћС€РёР±РѕРє';
+$m['Abort'] = 'РџСЂРµСЂРІР°С‚СЊ';
+$m['Show in Editor'] = 'РџРѕРєР°Р·Р°С‚СЊ РІ Р РµРґР°РєС‚РѕСЂРµ';
+$m['Object:'] = 'РћР±СЉРµРєС‚:';
+$m['Event - "%s"'] = 'РЎРѕР±С‹С‚РёРµ - "%s"';
+$m['Line %s'] = 'РЎС‚СЂРѕРєР° %s';
+$m['Division by zero'] = 'Р”РµР»РµРЅРёРµ РЅР° РЅРѕР»СЊ РЅРµРІРѕР·РјРѕР¶РЅРѕ!';
+$m['view'] = 'Р’РёРґ';
+$m['Stop program'] = 'РћСЃС‚Р°РЅРѕРІРёС‚СЊ РїСЂРѕРіСЂР°РјРјСѓ';
+$m['Compile && Run'] = 'РЎРєРѕРјРїРёР»РёСЂРѕРІР°С‚СЊ Рё Р—Р°РїСѓСЃС‚РёС‚СЊ';
+$m['Compile'] = 'РЎРєРѕРјРїРёР»РёСЂРѕРІР°С‚СЊ';
+$m['Make program'] = 'РЎРѕР·РґР°С‚СЊ РїСЂРѕРіСЂР°РјРјСѓ';
 
-$m['about_program'] = 'О программе';
-$m['site_program'] = 'Сайт программы';
+$m['about_program'] = 'Рћ РїСЂРѕРіСЂР°РјРјРµ';
+$m['site_program'] = 'РЎР°Р№С‚ РїСЂРѕРіСЂР°РјРјС‹';
 
-$m['About program'] = 'О программе';
-$m['gr_files'] = 'Файлы';
-$m['Compile and Run project'] = 'Скомпилировать и запустить проект';
-$m['Stop project'] = 'Остановить проект';
-$m['Save as...'] = 'Сохранить как...';
-$m['Open file'] = 'Открыть файл';
-$m['New project'] = 'Новый проект';
-$m['Add new form'] = 'Добавить новую форму';
-$m['Remove selected form'] = 'Удалить выделенную форму';
-$m['Search files'] = 'Поиск файлов';
-$m['Closing Devel Studio XL'] = 'Закрытие DevelStudio XL';
-$m['Closing Devel Studio X'] = 'Закрытие DevelStudio X';
+$m['About program'] = 'Рћ РїСЂРѕРіСЂР°РјРјРµ';
+$m['gr_files'] = 'Р¤Р°Р№Р»С‹';
+$m['Compile and Run project'] = 'РЎРєРѕРјРїРёР»РёСЂРѕРІР°С‚СЊ Рё Р·Р°РїСѓСЃС‚РёС‚СЊ РїСЂРѕРµРєС‚';
+$m['Stop project'] = 'РћСЃС‚Р°РЅРѕРІРёС‚СЊ РїСЂРѕРµРєС‚';
+$m['Save as...'] = 'РЎРѕС…СЂР°РЅРёС‚СЊ РєР°Рє...';
+$m['Open file'] = 'РћС‚РєСЂС‹С‚СЊ С„Р°Р№Р»';
+$m['New project'] = 'РќРѕРІС‹Р№ РїСЂРѕРµРєС‚';
+$m['Add new form'] = 'Р”РѕР±Р°РІРёС‚СЊ РЅРѕРІСѓСЋ С„РѕСЂРјСѓ';
+$m['Remove selected form'] = 'РЈРґР°Р»РёС‚СЊ РІС‹РґРµР»РµРЅРЅСѓСЋ С„РѕСЂРјСѓ';
+$m['Search files'] = 'РџРѕРёСЃРє С„Р°Р№Р»РѕРІ';
+$m['Closing Devel Studio XL'] = 'Р—Р°РєСЂС‹С‚РёРµ DevelStudio XL';
+$m['Closing Devel Studio X'] = 'Р—Р°РєСЂС‹С‚РёРµ DevelStudio X';
 
-$m['clear_list'] = 'Очистить список';
-$m['Are you sure to open "%s" ?'] = 'Вы точно уверены что хотите открыть "%s" ?';
-$m['Are you shure to open "%s" ?'] = 'Вы точно уверены что хотите открыть "%s" ?';
+$m['clear_list'] = 'РћС‡РёСЃС‚РёС‚СЊ СЃРїРёСЃРѕРє';
+$m['Are you sure to open "%s" ?'] = 'Р’С‹ С‚РѕС‡РЅРѕ СѓРІРµСЂРµРЅС‹ С‡С‚Рѕ С…РѕС‚РёС‚Рµ РѕС‚РєСЂС‹С‚СЊ "%s" ?';
+$m['Are you shure to open "%s" ?'] = 'Р’С‹ С‚РѕС‡РЅРѕ СѓРІРµСЂРµРЅС‹ С‡С‚Рѕ С…РѕС‚РёС‚Рµ РѕС‚РєСЂС‹С‚СЊ "%s" ?';
 
-$m['Last projects'] = 'Последние проекты';
-$m['Open Last project:'] = 'Открыть последний проект:';
-$m['Demo Projects'] = 'Демонстрационные Проекты';
-$m['.. demonstration'] = 'Демонстрация';
-$m['Open'] = 'Открыть';
-$m['Delete'] = 'Удалить';
-$m['Call on start'] = 'Вызвать при старте';
-$m['Cursor'] = 'Курсор';
-$m['Quotes'] = 'Кавычки';
+$m['Last projects'] = 'РџРѕСЃР»РµРґРЅРёРµ РїСЂРѕРµРєС‚С‹';
+$m['Open Last project:'] = 'РћС‚РєСЂС‹С‚СЊ РїРѕСЃР»РµРґРЅРёР№ РїСЂРѕРµРєС‚:';
+$m['Demo Projects'] = 'Р”РµРјРѕРЅСЃС‚СЂР°С†РёРѕРЅРЅС‹Рµ РџСЂРѕРµРєС‚С‹';
+$m['.. demonstration'] = 'Р”РµРјРѕРЅСЃС‚СЂР°С†РёСЏ';
+$m['Open'] = 'РћС‚РєСЂС‹С‚СЊ';
+$m['Delete'] = 'РЈРґР°Р»РёС‚СЊ';
+$m['Call on start'] = 'Р’С‹Р·РІР°С‚СЊ РїСЂРё СЃС‚Р°СЂС‚Рµ';
+$m['Cursor'] = 'РљСѓСЂСЃРѕСЂ';
+$m['Quotes'] = 'РљР°РІС‹С‡РєРё';
 
-$m['2x click - to change object name'] = '2х клик - Изменить название объекта';
+$m['2x click - to change object name'] = '2С… РєР»РёРє - РР·РјРµРЅРёС‚СЊ РЅР°Р·РІР°РЅРёРµ РѕР±СЉРµРєС‚Р°';
 
-// $m['Warning'] = 'Осторожно';
-$m['line'] = 'Строка';
-$m['Unclosed quotes'] = 'Незакрытые кавычки';
-$m['Unclosed "{" brackets'] = 'Незакрытые "{" скобки';
-$m['Unclosed "(" brackets'] = 'Незакрытые "(" скобки';
-$m['Unclosed "[" brackets'] = 'Незакрытые "[" скобки';
-$m['Incorrect variable name'] = 'Некорректное имя переменной';
-$m['Object does not exist'] = 'Объект не существует';
-$m['Errors and Warnings:'] = 'Ошибки и предупреждения:';
-$m['Division by zero is impossible'] = 'Деление на ноль невозможно';
-$m['hide'] = 'скрыть';
-$m['Operation assignment in condition'] = 'Операция присваивания в условии';
-$m['Group Index'] = 'Индекс группы';
-$m['Down Status'] = 'Статус нажатия';
+// $m['Warning'] = 'РћСЃС‚РѕСЂРѕР¶РЅРѕ';
+$m['line'] = 'РЎС‚СЂРѕРєР°';
+$m['Unclosed quotes'] = 'РќРµР·Р°РєСЂС‹С‚С‹Рµ РєР°РІС‹С‡РєРё';
+$m['Unclosed "{" brackets'] = 'РќРµР·Р°РєСЂС‹С‚С‹Рµ "{" СЃРєРѕР±РєРё';
+$m['Unclosed "(" brackets'] = 'РќРµР·Р°РєСЂС‹С‚С‹Рµ "(" СЃРєРѕР±РєРё';
+$m['Unclosed "[" brackets'] = 'РќРµР·Р°РєСЂС‹С‚С‹Рµ "[" СЃРєРѕР±РєРё';
+$m['Incorrect variable name'] = 'РќРµРєРѕСЂСЂРµРєС‚РЅРѕРµ РёРјСЏ РїРµСЂРµРјРµРЅРЅРѕР№';
+$m['Object does not exist'] = 'РћР±СЉРµРєС‚ РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚';
+$m['Errors and Warnings:'] = 'РћС€РёР±РєРё Рё РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёСЏ:';
+$m['Division by zero is impossible'] = 'Р”РµР»РµРЅРёРµ РЅР° РЅРѕР»СЊ РЅРµРІРѕР·РјРѕР¶РЅРѕ';
+$m['hide'] = 'СЃРєСЂС‹С‚СЊ';
+$m['Operation assignment in condition'] = 'РћРїРµСЂР°С†РёСЏ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ РІ СѓСЃР»РѕРІРёРё';
+$m['Group Index'] = 'РРЅРґРµРєСЃ РіСЂСѓРїРїС‹';
+$m['Down Status'] = 'РЎС‚Р°С‚СѓСЃ РЅР°Р¶Р°С‚РёСЏ';
 
-$m['Language'] = 'Язык';
-$m['Lang dir'] = 'Языковая директория';
-$m['Locale all forms'] = 'Перевод для всех форм';
-$m['Forms (names) for locale'] = 'Формы (имена) для перевода';
-$m['Save lang in register'] = 'Сохранять язык в реестре';
+$m['Language'] = 'РЇР·С‹Рє';
+$m['Lang dir'] = 'РЇР·С‹РєРѕРІР°СЏ РґРёСЂРµРєС‚РѕСЂРёСЏ';
+$m['Locale all forms'] = 'РџРµСЂРµРІРѕРґ РґР»СЏ РІСЃРµС… С„РѕСЂРј';
+$m['Forms (names) for locale'] = 'Р¤РѕСЂРјС‹ (РёРјРµРЅР°) РґР»СЏ РїРµСЂРµРІРѕРґР°';
+$m['Save lang in register'] = 'РЎРѕС…СЂР°РЅСЏС‚СЊ СЏР·С‹Рє РІ СЂРµРµСЃС‚СЂРµ';
 
-$m['Scripts Master'] = 'Мастер скриптов';
+$m['Scripts Master'] = 'РњР°СЃС‚РµСЂ СЃРєСЂРёРїС‚РѕРІ';
 
-$m['gr_internet'] = 'Интернет';
-$m['Loading...'] = 'Загрузка...';
-$m['Load icon file'] = 'Загрузить иконку';
-$m['Description'] = 'Описание';
-$m['Show hint'] = 'Показывать подсказку';
-$m['Attach resource data files'] = 'Прикреплять ресурсные файлы';
-$m['Build completed'] = 'Сборка завершена';
-$m['Your program is successfully created'] = 'Ваша программа успешно создана';
-$m['Path to programm'] = 'Путь к программе';
-$m['To archive'] = 'Упаковать';
-$m['Run'] = 'Запустить';
-$m['Open dir'] = 'Открыть папку';
+$m['gr_internet'] = 'РРЅС‚РµСЂРЅРµС‚';
+$m['Loading...'] = 'Р—Р°РіСЂСѓР·РєР°...';
+$m['Load icon file'] = 'Р—Р°РіСЂСѓР·РёС‚СЊ РёРєРѕРЅРєСѓ';
+$m['Description'] = 'РћРїРёСЃР°РЅРёРµ';
+$m['Show hint'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ РїРѕРґСЃРєР°Р·РєСѓ';
+$m['Attach resource data files'] = 'РџСЂРёРєСЂРµРїР»СЏС‚СЊ СЂРµСЃСѓСЂСЃРЅС‹Рµ С„Р°Р№Р»С‹';
+$m['Build completed'] = 'РЎР±РѕСЂРєР° Р·Р°РІРµСЂС€РµРЅР°';
+$m['Your program is successfully created'] = 'Р’Р°С€Р° РїСЂРѕРіСЂР°РјРјР° СѓСЃРїРµС€РЅРѕ СЃРѕР·РґР°РЅР°';
+$m['Path to programm'] = 'РџСѓС‚СЊ Рє РїСЂРѕРіСЂР°РјРјРµ';
+$m['To archive'] = 'РЈРїР°РєРѕРІР°С‚СЊ';
+$m['Run'] = 'Р—Р°РїСѓСЃС‚РёС‚СЊ';
+$m['Open dir'] = 'РћС‚РєСЂС‹С‚СЊ РїР°РїРєСѓ';
 
-$m['Menu items'] = 'Пункты меню';
-$m['Menu item']  = 'Пункт меню';
-$m['Click function'] = 'Функция клика';
-$m['Path to icon'] = 'Путь к иконке';
-$m['Shortcut'] = 'Горячая клавиша';
-$m['Item Name'] = 'Имя пункта';
-$m['Level'] = 'Уровень';
-$m['Cancel'] = 'Отмена';
-$m['Menu editor'] = 'Редактор меню';
-$m['Insert'] = 'Вставить';
-$m['Up'] = 'Вверх';
-$m['Down'] = 'Вниз';
-$m['Menu item %s'] = 'Пункт меню %s';
-$m['Add'] = 'Добавить';
-$m['Data'] = 'Данные';
-$m['To select function for click event'] = 'Выберите функцию для события клика';
-$m['File for download'] = 'Файл для скачивания';
-$m['Path for save'] = 'Путь для сохранения';
-$m['Value'] = 'Значение';
-$m['File name for save'] = 'Имя файла для хранения';
-$m['Update file on change value'] = 'Обновлять файл при изменении';
-$m['Serialize value'] = 'Сериализация значения';
-$m['Name of global var'] = 'Имя глобальной переменной';
-$m['Buffer size (bytes)'] = 'Размер буффера (байты)';
+$m['Menu items'] = 'РџСѓРЅРєС‚С‹ РјРµРЅСЋ';
+$m['Menu item']  = 'РџСѓРЅРєС‚ РјРµРЅСЋ';
+$m['Click function'] = 'Р¤СѓРЅРєС†РёСЏ РєР»РёРєР°';
+$m['Path to icon'] = 'РџСѓС‚СЊ Рє РёРєРѕРЅРєРµ';
+$m['Shortcut'] = 'Р“РѕСЂСЏС‡Р°СЏ РєР»Р°РІРёС€Р°';
+$m['Item Name'] = 'РРјСЏ РїСѓРЅРєС‚Р°';
+$m['Level'] = 'РЈСЂРѕРІРµРЅСЊ';
+$m['Cancel'] = 'РћС‚РјРµРЅР°';
+$m['Menu editor'] = 'Р РµРґР°РєС‚РѕСЂ РјРµРЅСЋ';
+$m['Insert'] = 'Р’СЃС‚Р°РІРёС‚СЊ';
+$m['Up'] = 'Р’РІРµСЂС…';
+$m['Down'] = 'Р’РЅРёР·';
+$m['Menu item %s'] = 'РџСѓРЅРєС‚ РјРµРЅСЋ %s';
+$m['Add'] = 'Р”РѕР±Р°РІРёС‚СЊ';
+$m['Data'] = 'Р”Р°РЅРЅС‹Рµ';
+$m['To select function for click event'] = 'Р’С‹Р±РµСЂРёС‚Рµ С„СѓРЅРєС†РёСЋ РґР»СЏ СЃРѕР±С‹С‚РёСЏ РєР»РёРєР°';
+$m['File for download'] = 'Р¤Р°Р№Р» РґР»СЏ СЃРєР°С‡РёРІР°РЅРёСЏ';
+$m['Path for save'] = 'РџСѓС‚СЊ РґР»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ';
+$m['Value'] = 'Р—РЅР°С‡РµРЅРёРµ';
+$m['File name for save'] = 'РРјСЏ С„Р°Р№Р»Р° РґР»СЏ С…СЂР°РЅРµРЅРёСЏ';
+$m['Update file on change value'] = 'РћР±РЅРѕРІР»СЏС‚СЊ С„Р°Р№Р» РїСЂРё РёР·РјРµРЅРµРЅРёРё';
+$m['Serialize value'] = 'РЎРµСЂРёР°Р»РёР·Р°С†РёСЏ Р·РЅР°С‡РµРЅРёСЏ';
+$m['Name of global var'] = 'РРјСЏ РіР»РѕР±Р°Р»СЊРЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№';
+$m['Buffer size (bytes)'] = 'Р Р°Р·РјРµСЂ Р±СѓС„С„РµСЂР° (Р±Р°Р№С‚С‹)';
 
-$m['Http url'] = 'Http адрес';
-$m['Send method'] = 'Метод отправки (post или get)';
-$m['Encoding'] = 'Закодирование';
-$m['Redirect'] = 'Перенаправление';
-$m['Time out (sec)'] = 'Время ожидания (сек)';
-$m['Proxy'] = 'Прокси';
-$m['Lock component'] = 'Блокировка компонента';
-
-
-
-/* Поиск и Замена */
-$m['Next'] = 'Следущий';
-$m['Previous'] = 'Предыдущий';
-$m['Sensitive'] = 'Учитывать регистр';
-$m['Find:'] = 'Найти:';
-$m['Pattern:'] = 'Шаблон:';
-$m['Find text'] = 'Поиск текста';
-$m['Search is over. Found %s matches.'] = 'Поиск окончен. Найдено %s совпадений';
-$m['Replacement is over. Replaced %s matches.'] = 'Замена окончена. Заменено %s совпадений.';
-$m['Nothing found.'] = 'Ничего не найдено.';
-$m['Select all'] = 'Выделить все';
-$m['Find text']  = 'Поиск текста';
+$m['Http url'] = 'Http Р°РґСЂРµСЃ';
+$m['Send method'] = 'РњРµС‚РѕРґ РѕС‚РїСЂР°РІРєРё (post РёР»Рё get)';
+$m['Encoding'] = 'Р—Р°РєРѕРґРёСЂРѕРІР°РЅРёРµ';
+$m['Redirect'] = 'РџРµСЂРµРЅР°РїСЂР°РІР»РµРЅРёРµ';
+$m['Time out (sec)'] = 'Р’СЂРµРјСЏ РѕР¶РёРґР°РЅРёСЏ (СЃРµРє)';
+$m['Proxy'] = 'РџСЂРѕРєСЃРё';
+$m['Lock component'] = 'Р‘Р»РѕРєРёСЂРѕРІРєР° РєРѕРјРїРѕРЅРµРЅС‚Р°';
 
 
-$m['New'] = 'Новый';
-$m['Open demos project directory'] = 'Открыть папку с примерами';
-$m['Demos projects'] = 'Демо проекты';
-$m['master_update'] = 'Обновить программу';
 
-$m['php_help'] = 'Обучение PHP';
+/* РџРѕРёСЃРє Рё Р—Р°РјРµРЅР° */
+$m['Next'] = 'РЎР»РµРґСѓС‰РёР№';
+$m['Previous'] = 'РџСЂРµРґС‹РґСѓС‰РёР№';
+$m['Sensitive'] = 'РЈС‡РёС‚С‹РІР°С‚СЊ СЂРµРіРёСЃС‚СЂ';
+$m['Find:'] = 'РќР°Р№С‚Рё:';
+$m['Pattern:'] = 'РЁР°Р±Р»РѕРЅ:';
+$m['Find text'] = 'РџРѕРёСЃРє С‚РµРєСЃС‚Р°';
+$m['Search is over. Found %s matches.'] = 'РџРѕРёСЃРє РѕРєРѕРЅС‡РµРЅ. РќР°Р№РґРµРЅРѕ %s СЃРѕРІРїР°РґРµРЅРёР№';
+$m['Replacement is over. Replaced %s matches.'] = 'Р—Р°РјРµРЅР° РѕРєРѕРЅС‡РµРЅР°. Р—Р°РјРµРЅРµРЅРѕ %s СЃРѕРІРїР°РґРµРЅРёР№.';
+$m['Nothing found.'] = 'РќРёС‡РµРіРѕ РЅРµ РЅР°Р№РґРµРЅРѕ.';
+$m['Select all'] = 'Р’С‹РґРµР»РёС‚СЊ РІСЃРµ';
+$m['Find text']  = 'РџРѕРёСЃРє С‚РµРєСЃС‚Р°';
 
-$m['Show Buttons'] = 'Показывать кнопки';
-$m['Show Lines'] = 'Показывать линии';
-$m['Show Root']  = 'Показывать оглавление';
-$m['Hot Track']  = 'Подсвечивать';
-$m['Auto Expand'] = 'Авто раскрытие';
 
-$m['Change type of selected event'] = 'Поменять тип выделенного события';
-$m['Change event type'] = 'Поменять тип события';
-$m['Delete event'] =  'Удалить событие';
+$m['New'] = 'РќРѕРІС‹Р№';
+$m['Open demos project directory'] = 'РћС‚РєСЂС‹С‚СЊ РїР°РїРєСѓ СЃ РїСЂРёРјРµСЂР°РјРё';
+$m['Demos projects'] = 'Р”РµРјРѕ РїСЂРѕРµРєС‚С‹';
+$m['master_update'] = 'РћР±РЅРѕРІРёС‚СЊ РїСЂРѕРіСЂР°РјРјСѓ';
 
-$m['gr_science'] = 'Наука';
-$m['Science'] = 'Наука';
-$m['Result'] = 'Результат';
+$m['php_help'] = 'РћР±СѓС‡РµРЅРёРµ PHP';
 
-$m['Set value of object'] = 'Задавать значение объекта';
-$m['Get value from object'] = 'Брать значение объекта';
-$m['Font color'] = 'Цвет шрифта';
+$m['Show Buttons'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ РєРЅРѕРїРєРё';
+$m['Show Lines'] = 'РџРѕРєР°Р·С‹РІР°С‚СЊ Р»РёРЅРёРё';
+$m['Show Root']  = 'РџРѕРєР°Р·С‹РІР°С‚СЊ РѕРіР»Р°РІР»РµРЅРёРµ';
+$m['Hot Track']  = 'РџРѕРґСЃРІРµС‡РёРІР°С‚СЊ';
+$m['Auto Expand'] = 'РђРІС‚Рѕ СЂР°СЃРєСЂС‹С‚РёРµ';
 
-$m['Program type'] = 'Тип программы';
-$m['Desktop widget'] = 'Виджет для рабочего стола';
-$m['Standart'] = 'Стандарт';
-$m['Fast'] = 'Быстро';
-$m['Normal'] = 'Нормально';
-$m['Super Max'] = 'Сверх максимум';
-$m['upx_None'] = 'Не сжимать';
-$m['service'] = 'Сервис';
-$m['Scripts of project'] = 'Скрипты проекта';
+$m['Change type of selected event'] = 'РџРѕРјРµРЅСЏС‚СЊ С‚РёРї РІС‹РґРµР»РµРЅРЅРѕРіРѕ СЃРѕР±С‹С‚РёСЏ';
+$m['Change event type'] = 'РџРѕРјРµРЅСЏС‚СЊ С‚РёРї СЃРѕР±С‹С‚РёСЏ';
+$m['Delete event'] =  'РЈРґР°Р»РёС‚СЊ СЃРѕР±С‹С‚РёРµ';
 
-$m['Small Icons'] = 'Маленькие иконки';
-$m['Icons + text'] = 'Иконки + текст';
-$m['Props and Events'] = 'Свойства и События';
-$m['Properties and Events'] = 'Свойства и События';
-$m['Inspector'] = 'Инспектор';
-$m['Debug Info'] = 'Отладочная информация';
+$m['gr_science'] = 'РќР°СѓРєР°';
+$m['Science'] = 'РќР°СѓРєР°';
+$m['Result'] = 'Р РµР·СѓР»СЊС‚Р°С‚';
 
-$m['Compile with BCompiler'] = 'Компилировать с BCompiler\'ом';
-$m['Build'] = 'Собрать';
-$m['Save settings'] = 'Сохранить настройки';
-$m['Form %s already exists in project'] = 'Форма %s уже существует в проекте';
-$m['Bold'] = 'Жирный';
-$m['Italic'] = 'Наклонный';
-$m['Underline'] = 'Подчеркнутый';
-$m['Attribute'] = 'Атрибуты';
-$m['Editor settings'] = 'Настройки редактора';
-$m['Background:'] = 'Задний фон:';
-$m['Font color:'] = 'Цвет шрифта:';
-$m['Symbol'] = 'Символ';
-$m['Identifier'] = 'Индетификатор';
-$m['Comment'] = 'Комментарий';
-$m['Variable'] = 'Переменная';
-$m['String'] = 'Строка';
-$m['Number'] = 'Число';
-$m['Space'] = 'Пробел';
-$m['Category'] = 'Категория';
-$m['To delete "%s" highlight?'] = 'Удалить "%s" подсветку?';
-$m['Progress bar'] = 'Прогресс бар';
-$m['Title of Ballontip'] = 'Заголовок подсказки';
-$m['Text of Ballontip'] = 'Текст подсказки';
-$m['Type of Ballontip'] = 'Тип подсказки';
-$m['Timeout of Ballontip'] = 'Время задержки подсказки';
-$m['Information'] = 'Информация';
-$m['Last Icon']   = 'Последняя иконка';
-$m['Tray Icon']   = 'Трэй иконка';
-$m['Variables:']  = 'Переменные:';
-$m['Value of selected var:'] = 'Значение выделенной переменной:';
-$m['Var dump style'] = 'Var dump стиль';
-$m['Compile in debug mode'] = 'Компилировать в режиме отладки';
-$m['No Select'] = 'Без выделения';
-$m['Server Root'] = 'Корневой каталог';
+$m['Set value of object'] = 'Р—Р°РґР°РІР°С‚СЊ Р·РЅР°С‡РµРЅРёРµ РѕР±СЉРµРєС‚Р°';
+$m['Get value from object'] = 'Р‘СЂР°С‚СЊ Р·РЅР°С‡РµРЅРёРµ РѕР±СЉРµРєС‚Р°';
+$m['Font color'] = 'Р¦РІРµС‚ С€СЂРёС„С‚Р°';
 
-$m['Add event'] = 'Добавить событие';
-$m['Refresh'] = 'Обновлять';
+$m['Program type'] = 'РўРёРї РїСЂРѕРіСЂР°РјРјС‹';
+$m['Desktop widget'] = 'Р’РёРґР¶РµС‚ РґР»СЏ СЂР°Р±РѕС‡РµРіРѕ СЃС‚РѕР»Р°';
+$m['Standart'] = 'РЎС‚Р°РЅРґР°СЂС‚';
+$m['Fast'] = 'Р‘С‹СЃС‚СЂРѕ';
+$m['Normal'] = 'РќРѕСЂРјР°Р»СЊРЅРѕ';
+$m['Super Max'] = 'РЎРІРµСЂС… РјР°РєСЃРёРјСѓРј';
+$m['upx_None'] = 'РќРµ СЃР¶РёРјР°С‚СЊ';
+$m['service'] = 'РЎРµСЂРІРёСЃ';
+$m['Scripts of project'] = 'РЎРєСЂРёРїС‚С‹ РїСЂРѕРµРєС‚Р°';
+
+$m['Small Icons'] = 'РњР°Р»РµРЅСЊРєРёРµ РёРєРѕРЅРєРё';
+$m['Icons + text'] = 'РРєРѕРЅРєРё + С‚РµРєСЃС‚';
+$m['Props and Events'] = 'РЎРІРѕР№СЃС‚РІР° Рё РЎРѕР±С‹С‚РёСЏ';
+$m['Properties and Events'] = 'РЎРІРѕР№СЃС‚РІР° Рё РЎРѕР±С‹С‚РёСЏ';
+$m['Inspector'] = 'РРЅСЃРїРµРєС‚РѕСЂ';
+$m['Debug Info'] = 'РћС‚Р»Р°РґРѕС‡РЅР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ';
+
+$m['Compile with BCompiler'] = 'РљРѕРјРїРёР»РёСЂРѕРІР°С‚СЊ СЃ BCompiler\'РѕРј';
+$m['Build'] = 'РЎРѕР±СЂР°С‚СЊ';
+$m['Save settings'] = 'РЎРѕС…СЂР°РЅРёС‚СЊ РЅР°СЃС‚СЂРѕР№РєРё';
+$m['Form %s already exists in project'] = 'Р¤РѕСЂРјР° %s СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚ РІ РїСЂРѕРµРєС‚Рµ';
+$m['Bold'] = 'Р–РёСЂРЅС‹Р№';
+$m['Italic'] = 'РќР°РєР»РѕРЅРЅС‹Р№';
+$m['Underline'] = 'РџРѕРґС‡РµСЂРєРЅСѓС‚С‹Р№';
+$m['Attribute'] = 'РђС‚СЂРёР±СѓС‚С‹';
+$m['Editor settings'] = 'РќР°СЃС‚СЂРѕР№РєРё СЂРµРґР°РєС‚РѕСЂР°';
+$m['Background:'] = 'Р—Р°РґРЅРёР№ С„РѕРЅ:';
+$m['Font color:'] = 'Р¦РІРµС‚ С€СЂРёС„С‚Р°:';
+$m['Symbol'] = 'РЎРёРјРІРѕР»';
+$m['Identifier'] = 'РРЅРґРµС‚РёС„РёРєР°С‚РѕСЂ';
+$m['Comment'] = 'РљРѕРјРјРµРЅС‚Р°СЂРёР№';
+$m['Variable'] = 'РџРµСЂРµРјРµРЅРЅР°СЏ';
+$m['String'] = 'РЎС‚СЂРѕРєР°';
+$m['Number'] = 'Р§РёСЃР»Рѕ';
+$m['Space'] = 'РџСЂРѕР±РµР»';
+$m['Category'] = 'РљР°С‚РµРіРѕСЂРёСЏ';
+$m['To delete "%s" highlight?'] = 'РЈРґР°Р»РёС‚СЊ "%s" РїРѕРґСЃРІРµС‚РєСѓ?';
+$m['Progress bar'] = 'РџСЂРѕРіСЂРµСЃСЃ Р±Р°СЂ';
+$m['Title of Ballontip'] = 'Р—Р°РіРѕР»РѕРІРѕРє РїРѕРґСЃРєР°Р·РєРё';
+$m['Text of Ballontip'] = 'РўРµРєСЃС‚ РїРѕРґСЃРєР°Р·РєРё';
+$m['Type of Ballontip'] = 'РўРёРї РїРѕРґСЃРєР°Р·РєРё';
+$m['Timeout of Ballontip'] = 'Р’СЂРµРјСЏ Р·Р°РґРµСЂР¶РєРё РїРѕРґСЃРєР°Р·РєРё';
+$m['Information'] = 'РРЅС„РѕСЂРјР°С†РёСЏ';
+$m['Last Icon']   = 'РџРѕСЃР»РµРґРЅСЏСЏ РёРєРѕРЅРєР°';
+$m['Tray Icon']   = 'РўСЂСЌР№ РёРєРѕРЅРєР°';
+$m['Variables:']  = 'РџРµСЂРµРјРµРЅРЅС‹Рµ:';
+$m['Value of selected var:'] = 'Р—РЅР°С‡РµРЅРёРµ РІС‹РґРµР»РµРЅРЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№:';
+$m['Var dump style'] = 'Var dump СЃС‚РёР»СЊ';
+$m['Compile in debug mode'] = 'РљРѕРјРїРёР»РёСЂРѕРІР°С‚СЊ РІ СЂРµР¶РёРјРµ РѕС‚Р»Р°РґРєРё';
+$m['No Select'] = 'Р‘РµР· РІС‹РґРµР»РµРЅРёСЏ';
+$m['Server Root'] = 'РљРѕСЂРЅРµРІРѕР№ РєР°С‚Р°Р»РѕРі';
+
+$m['Add event'] = 'Р”РѕР±Р°РІРёС‚СЊ СЃРѕР±С‹С‚РёРµ';
+$m['Refresh'] = 'РћР±РЅРѕРІР»СЏС‚СЊ';
 
 /* Backup Messages (%message%) */
-$m['Backup'] = 'Резервное сохранение';
-$m['Backup Interval'] = 'Интервал резервирования';
-$m['Backup Dir Name'] = 'Имя папки для резервных копий';
-$m['min'] = 'мин.';
+$m['Backup'] = 'Р РµР·РµСЂРІРЅРѕРµ СЃРѕС…СЂР°РЅРµРЅРёРµ';
+$m['Backup Interval'] = 'РРЅС‚РµСЂРІР°Р» СЂРµР·РµСЂРІРёСЂРѕРІР°РЅРёСЏ';
+$m['Backup Dir Name'] = 'РРјСЏ РїР°РїРєРё РґР»СЏ СЂРµР·РµСЂРІРЅС‹С… РєРѕРїРёР№';
+$m['min'] = 'РјРёРЅ.';
 
-$m['demo_projects'] = 'Демо проекты';
-$m['projects'] = 'Проекты';
+$m['demo_projects'] = 'Р”РµРјРѕ РїСЂРѕРµРєС‚С‹';
+$m['projects'] = 'РџСЂРѕРµРєС‚С‹';
 
-$m['Synchronization'] = 'Синхронизация';
-$m['Inspect'] = 'Инспектировать';
+$m['Synchronization'] = 'РЎРёРЅС…СЂРѕРЅРёР·Р°С†РёСЏ';
+$m['Inspect'] = 'РРЅСЃРїРµРєС‚РёСЂРѕРІР°С‚СЊ';
 
 $GLOBALS['__M'] =& $m;

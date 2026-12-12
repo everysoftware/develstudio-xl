@@ -85,16 +85,16 @@ class TStringGridMod extends TStringGrid
 		{
 			case 'HOME':
 				$n = $this->fixedRows;
-				break; // в начало
+				break; // РІ РЅР°С‡Р°Р»Рѕ
 			case 'PREV':
 				$n = $this->row;
-				break; // выше
+				break; // РІС‹С€Рµ
 			case 'NEXT':
 				$n = $this->row + 1;
-				break; // ниже
+				break; // РЅРёР¶Рµ
 			case 'END':
 				$n = $this->rowCount;
-				break; // в конец
+				break; // РІ РєРѕРЅРµС†
 			default:
 				$n = is_numeric($index) ? $index : $this->rowCount;
 		}
@@ -115,16 +115,16 @@ class TStringGridMod extends TStringGrid
 		{
 			case 'HOME':
 				$n = $this->fixedCols;
-				break; // в начало
+				break; // РІ РЅР°С‡Р°Р»Рѕ
 			case 'PREV':
 				$n = $this->col;
-				break; // выше
+				break; // РІС‹С€Рµ
 			case 'NEXT':
 				$n = $this->col + 1;
-				break; // ниже
+				break; // РЅРёР¶Рµ
 			case 'END':
 				$n = $this->colCount;
-				break; // в конец
+				break; // РІ РєРѕРЅРµС†
 			default:
 				$n = is_numeric($index) ? $index : $this->colCount;
 		}

@@ -1,5 +1,5 @@
 <?
 
-$m['Object property'] = 'Ñâîéñòâî îáúåêòà';
-$m['Set object property'] = 'Çàäàòü ñâîéñòâî îáúåêòà';
+$m['Object property'] = 'Ð¡Ð²Ð¾Ð¹ÑÑ‚Ð²Ð¾ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°';
+$m['Set object property'] = 'Ð—Ð°Ð´Ð°Ñ‚ÑŒ ÑÐ²Ð¾Ð¹ÑÑ‚Ð²Ð¾ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°';
 $GLOBALS['__M'] =& $m;

@@ -4,7 +4,7 @@
 	/* eval 2.4 */
 	/************/
 	
-	// Ôîðìà äèàëîãà ñîõðàíåíèÿ ñêðèïòà
+	// Ð¤Ð¾Ñ€Ð¼Ð° Ð´Ð¸Ð°Ð»Ð¾Ð³Ð° ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ñ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
 	$str = "object dlgEval_saveScript: TForm
 			  BorderIcons = []
 			  BorderStyle = bsDialog
@@ -63,7 +63,7 @@
 	$dlgEval = new TForm;
 	gui_stringToComponent($dlgEval->self, $str);
 	
-	// Eval ðåäàêòîð
+	// Eval Ñ€ÐµÐ´Ð°ÐºÑ‚Ð¾Ñ€
 	$str = "
 	object TTabSheet
 		Name = ''
@@ -457,7 +457,7 @@
 	if(is_file($file = __DIR__.'/eval.tmp'))
 		$memo->text = file_get_contents($file);
 	
-	// Êíîïêà RUN, èñïîëíåíèå êîäà èç memo
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° RUN, Ð¸ÑÐ¿Ð¾Ð»Ð½ÐµÐ½Ð¸Ðµ ÐºÐ¾Ð´Ð° Ð¸Ð· memo
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alLeft;
@@ -480,7 +480,7 @@
 	else
 		$bt->caption = $bt->hint;
 	
-	// Íàâîðî÷åííûé ðàçäåëèòåëü ãðóïïû êíîïîê :)
+	// ÐÐ°Ð²Ð¾Ñ€Ð¾Ñ‡ÐµÐ½Ð½Ñ‹Ð¹ Ñ€Ð°Ð·Ð´ÐµÐ»Ð¸Ñ‚ÐµÐ»ÑŒ Ð³Ñ€ÑƒÐ¿Ð¿Ñ‹ ÐºÐ½Ð¾Ð¿Ð¾Ðº :)
 	$l = new TLabel($page);
 	$l->parent = $panel;
 	$l->align = alLeft;
@@ -491,7 +491,7 @@
 	$l->layout = tlTop;
 	$l->w = 7;
 	
-	// Êíîïêà UNDO, îòìåíèòü
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° UNDO, Ð¾Ñ‚Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alLeft;
@@ -506,7 +506,7 @@
 	else
 		$bt->caption = $bt->hint;
 	
-	// Êíîïêà REDO, ïîâòîðèòü
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° REDO, Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚ÑŒ
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alLeft;
@@ -521,7 +521,7 @@
 	else
 		$bt->caption = $bt->hint;
 	
-	// Ðàçäåëèòåëü
+	// Ð Ð°Ð·Ð´ÐµÐ»Ð¸Ñ‚ÐµÐ»ÑŒ
 	$l = new TLabel($page);
 	$l->parent = $panel;
 	$l->align = alLeft;
@@ -532,7 +532,7 @@
 	$l->layout = tlTop;
 	$l->w = 7;
 	
-	// Êíîïêà NEW, íîûé ñêðèïò
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° NEW, Ð½Ð¾Ñ‹Ð¹ ÑÐºÑ€Ð¸Ð¿Ñ‚
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alLeft;
@@ -554,7 +554,7 @@
 	else
 		$bt->caption = $bt->hint;
 	
-	// Êíîïêà SAVE, ñîõðàíåíèå ñêðèïòà
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° SAVE, ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alLeft;
@@ -584,7 +584,7 @@
 	else
 		$bt->caption = $bt->hint;
 	
-	// Êíîïêà SAVE_AS, ñîõðàíåíèå ñêðèïòà êàê ...
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° SAVE_AS, ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð° ÐºÐ°Ðº ...
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alLeft;
@@ -617,7 +617,7 @@
 			$combo->text = array_map('basenameNoExt', $list);
 	};
 	
-	// Êíîïêà LOAD, çàãðóçêà âûáðàííîãî ñêðèïòà â ìåìî
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° LOAD, Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð° Ð² Ð¼ÐµÐ¼Ð¾
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alLeft;
@@ -647,7 +647,7 @@
 	else
 		$bt->caption = $bt->hint;
 	
-	// Êíîïêà DELETE, óäàëåíèå âûáðàííîãî ñêðèïòà
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° DELETE, ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alLeft;
@@ -686,7 +686,7 @@
 	else
 		$bt->caption = $bt->hint;
 	
-	// Êíîïêà DO, âûïîëíåíèå âûáðàííîãî ñêðèïòà èç ôàéëà
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° DO, Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¸Ðµ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð° Ð¸Ð· Ñ„Ð°Ð¹Ð»Ð°
 	$bt = new TSpeedButton($page);
 	$bt->parent = $panel;
 	$bt->align = alRight;
@@ -716,7 +716,7 @@
 	else
 		$bt->caption = $bt->hint;
 	
-	// Êíîïêà ÎÊ, ñîõðàíåíèå ñêðèïòà
+	// ÐšÐ½Ð¾Ð¿ÐºÐ° ÐžÐš, ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
 	$dlgEval->findComponent('button_save_ok')->onClick = function($self) use ($dlgEval, $memo, $combo)
 	{
 		$fname = $dlgEval->findComponent('edit_script_name')->text;
@@ -741,7 +741,7 @@
 		}
 	};
 	
-	// Îòîáðàæåíèå äèàëîãà ñîõðàíåíèÿ ñêðèïòà
+	// ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ Ð´Ð¸Ð°Ð»Ð¾Ð³Ð° ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ñ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
 	$dlgEval->onShow = function($self)use($dlgEval){
 		
 		$dlgEval->findComponent('edit_script_name')->text = '';

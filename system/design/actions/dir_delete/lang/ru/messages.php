@@ -1,6 +1,6 @@
 <?
 
-  $m['Delete directory'] = 'Óäàëåíèå ïàïêè';
-  $m['To delete %pr1% directory'] = 'Óäàëèòü %pr1% ïàïêó';
-  $m['Directory name'] = 'Íàçâàíèå ïàïêè';
+  $m['Delete directory'] = 'Ð£Ð´Ð°Ð»ÐµÐ½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
+  $m['To delete %pr1% directory'] = 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ %pr1% Ð¿Ð°Ð¿ÐºÑƒ';
+  $m['Directory name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
   $GLOBALS['__M'] =& $m;

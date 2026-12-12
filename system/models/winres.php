@@ -10,11 +10,11 @@ class winRes {
         $fileIco = replaceSr($fileIco);
         
         //winres_change_ico($fileExe, $fileIco);
-        $hExe = winres_begin_update_resource($fileExe, false); // начинаю обновление иконки
+        $hExe = winres_begin_update_resource($fileExe, false); // РЅР°С‡РёРЅР°СЋ РѕР±РЅРѕРІР»РµРЅРёРµ РёРєРѕРЅРєРё
         
 		// fix - 0/1049
-        winres_load_icon_group_resource($hExe, 'MAINICON', 1049, $fileIco); // устанавливаю иконку
-        winres_end_update_resource($hExe, false); // обновление закончено
+        winres_load_icon_group_resource($hExe, 'MAINICON', 1049, $fileIco); // СѓСЃС‚Р°РЅР°РІР»РёРІР°СЋ РёРєРѕРЅРєСѓ
+        winres_end_update_resource($hExe, false); // РѕР±РЅРѕРІР»РµРЅРёРµ Р·Р°РєРѕРЅС‡РµРЅРѕ
     }
     
     static function changeInfo($fileExe, $name, $value){

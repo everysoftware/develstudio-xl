@@ -62,11 +62,11 @@ function resList ()
 	return $result;
 }
 
-$m['To abort application?'] = 'Завершить приложение?';
-$m['EVENT']                 = 'Событие';
-$m['Object']                = 'Объект';
-$m['Type']                  = 'Тип';
-$m['On Line']               = 'В строке';
+$m['To abort application?'] = 'Р—Р°РІРµСЂС€РёС‚СЊ РїСЂРёР»РѕР¶РµРЅРёРµ?';
+$m['EVENT']                 = 'РЎРѕР±С‹С‚РёРµ';
+$m['Object']                = 'РћР±СЉРµРєС‚';
+$m['Type']                  = 'РўРёРї';
+$m['On Line']               = 'Р’ СЃС‚СЂРѕРєРµ';
 
 Localization::setMsgArr ($m);
 

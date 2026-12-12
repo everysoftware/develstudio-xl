@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Îáúåêò ïî íàçâàíèþ',
+             'DESC'=>'ÐžÐ±ÑŠÐµÐºÑ‚ Ð¿Ð¾ Ð½Ð°Ð·Ð²Ð°Ð½Ð¸ÑŽ',
              'INLINE'=>'object c (string name)',
              'SEEALSO'=>array('_c'),
-             'CATEGORY'=>'GUI è êîìïîíåíòû',
+             'CATEGORY'=>'GUI Ð¸ ÐºÐ¾Ð¼Ð¿Ð¾Ð½ÐµÐ½Ñ‚Ñ‹',
              );

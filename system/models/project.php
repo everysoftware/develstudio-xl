@@ -423,7 +423,7 @@ class myProject
 		{
         //if (true){  
             $GLOBALS['IS_OLD_PROJECT'] = true;
-            // конвертируем старый формат событий...
+            // РєРѕРЅРІРµСЂС‚РёСЂСѓРµРј СЃС‚Р°СЂС‹Р№ С„РѕСЂРјР°С‚ СЃРѕР±С‹С‚РёР№...
             if( !confirm(t("You are trying to load an old format project, so it can work with errors. Do you want to continue?")) )
 				return true;
             
@@ -543,7 +543,7 @@ class myProject
 	{
         global $projectFile, $_FORMS, $myProject;
         
-        // в событии сохранения передавался $self элемента меню, из-за чего в файл подставлялся $self - индетификатор
+        // РІ СЃРѕР±С‹С‚РёРё СЃРѕС…СЂР°РЅРµРЅРёСЏ РїРµСЂРµРґР°РІР°Р»СЃСЏ $self СЌР»РµРјРµРЅС‚Р° РјРµРЅСЋ, РёР·-Р·Р° С‡РµРіРѕ РІ С„Р°Р№Р» РїРѕРґСЃС‚Р°РІР»СЏР»СЃСЏ $self - РёРЅРґРµС‚РёС„РёРєР°С‚РѕСЂ
         if (is_numeric($file)) 
 			$file = false; // fix bug _empty() when compile
 		
@@ -580,7 +580,7 @@ class myProject
 			file_put_contents ($projectFile, join(_BR_, $_FORMS));
     }
     
-    // сохранить проект в формате .DVS - Devel Studio Format
+    // СЃРѕС…СЂР°РЅРёС‚СЊ РїСЂРѕРµРєС‚ РІ С„РѕСЂРјР°С‚Рµ .DVS - Devel Studio Format
     static function saveAsDVS ($file)
 	{
         $file = replaceSl($file);
@@ -593,21 +593,21 @@ class myProject
         global $projectFile, $_FORMS, $myProject;
         
         $dir  = dirname ($projectFile);
-        $data = array(); // здесь храним структуру файла...
+        $data = array(); // Р·РґРµСЃСЊ С…СЂР°РЅРёРј СЃС‚СЂСѓРєС‚СѓСЂСѓ С„Р°Р№Р»Р°...
 		
         $data['CONFIG']    = $myProject->config;
         $data['formsInfo'] = $myProject->formsInfo;
         $data['add_info']  = $myProject->add_info;
         $data['eventDATA'] = eventEngine::$DATA;
         
-        /* запись скриптов */
+        /* Р·Р°РїРёСЃСЊ СЃРєСЂРёРїС‚РѕРІ */
         $scripts = findFiles($dir . '/scripts/', 'php');
         foreach($scripts as $x_file)
             $data['scripts'][$x_file] = file_get_contents($dir . '/scripts/' . $x_file);
         /****************/
         
         
-        /* запись ресурсов */
+        /* Р·Р°РїРёСЃСЊ СЂРµСЃСѓСЂСЃРѕРІ */
         if (trim($myProject->config['data_dir']))
 		{
             $data_dir = $dir . '/' . $myProject->config['data_dir'] . '/';
@@ -671,7 +671,7 @@ class myProject
         myUtils::$forms = array();
     }
     
-    // открыть файл проекта формата DVS...
+    // РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» РїСЂРѕРµРєС‚Р° С„РѕСЂРјР°С‚Р° DVS...
     static function openFromDVS($file, $dir = false)
 	{
         $file = replaceSl($file);

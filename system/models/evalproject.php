@@ -1,6 +1,6 @@
 <?
 
-/* ýìóëÿöèÿ çàãðóçêè ïðîåêòà â ïðîãðàììó, êàê ðàáîòàþùóþ...*/
+/* ÑÐ¼ÑƒÐ»ÑÑ†Ð¸Ñ Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ Ð¿Ñ€Ð¾ÐµÐºÑ‚Ð° Ð² Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ñƒ, ÐºÐ°Ðº Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‰ÑƒÑŽ...*/
     
 enc_setValue('__incCode', 'global $APPLICATION, $SCREEN, $_c, $progDir, $_PARAMS, $argv;');
 $GLOBALS['__evalProject_md5scripts'] = array();
@@ -148,7 +148,7 @@ class evalProject
         $this->forms[$name] = _c(dfm_read('', false, $str, $name, true));
         $this->forms[$name]->hide();
 		
-        // çàãðóæàåì îïöèè ôîðìû
+        // Ð·Ð°Ð³Ñ€ÑƒÐ¶Ð°ÐµÐ¼ Ð¾Ð¿Ñ†Ð¸Ð¸ Ñ„Ð¾Ñ€Ð¼Ñ‹
         $this->initFormCfg($this->forms[$name], $name);
         
         DSApi::initEvent($this->forms[$name], false, true);
@@ -170,7 +170,7 @@ class evalProject
         $this->forms[$name] = _c(dfm_read('', false, $str, $name, true));
         $this->forms[$name]->hide();
         
-        // çàãðóæàåì îïöèè ôîðìû
+        // Ð·Ð°Ð³Ñ€ÑƒÐ¶Ð°ÐµÐ¼ Ð¾Ð¿Ñ†Ð¸Ð¸ Ñ„Ð¾Ñ€Ð¼Ñ‹
         $this->initFormCfg($this->forms[$name], $name);
         
         DSApi::initEvent($this->forms[$name]);

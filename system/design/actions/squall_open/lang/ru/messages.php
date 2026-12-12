@@ -1,6 +1,6 @@
 <?
 
-$m['SQUALL Player'] = 'SQUALL Ïðîèãðûâàòåëü';
-$m['To open %pr2% file for %pr1%'] = 'Îòêðûòü %pr2% ôàéë äëÿ %pr1%';
-$m['Play'] = 'Èãðàòü';
+$m['SQUALL Player'] = 'SQUALL ÐŸÑ€Ð¾Ð¸Ð³Ñ€Ñ‹Ð²Ð°Ñ‚ÐµÐ»ÑŒ';
+$m['To open %pr2% file for %pr1%'] = 'ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ %pr2% Ñ„Ð°Ð¹Ð» Ð´Ð»Ñ %pr1%';
+$m['Play'] = 'Ð˜Ð³Ñ€Ð°Ñ‚ÑŒ';
 $GLOBALS['__M'] =& $m;

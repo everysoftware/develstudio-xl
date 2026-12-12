@@ -52,7 +52,7 @@ class mySyntaxCheck {
             $info = explode('|', $line);
 			
             if (trim($info[1]))
-			{ // если есть ошибка
+			{ // РµСЃР»Рё РµСЃС‚СЊ РѕС€РёР±РєР°
                 $tmp = explode('.', basenameNoExt($info[0]));
 				
 				// fix bug

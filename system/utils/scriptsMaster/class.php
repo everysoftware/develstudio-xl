@@ -137,7 +137,7 @@ class master_scriptsMaster
     }
 }
 
-// добавляем пункт меню
+// РґРѕР±Р°РІР»СЏРµРј РїСѓРЅРєС‚ РјРµРЅСЋ
 c('fmMain->itProject')->insertAfter (c('fmMain->it_buildproject'),
             menuItem(t('Scripts of project'), true, 'itScriptsMaster', 'master_scriptsMaster::open',
                      false, dirname(__FILE__).'/icon.bmp')

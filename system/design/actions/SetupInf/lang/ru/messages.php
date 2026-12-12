@@ -1,5 +1,5 @@
-<?$m['Patch to the driver'] = 'Ïóòü ê äðàéâåðó';
-  $m['Setup Inf'] = 'Óñòàíîâèòü äðàéâåð';
-  $m['To establish the driver of the device'] = 'Óñòàíîâèòü äðàéâåð óñòðîéñòâà';
-  $m['gr_inf'] = 'Äðàéâåðà';
+<?$m['Patch to the driver'] = 'ÐŸÑƒÑ‚ÑŒ Ðº Ð´Ñ€Ð°Ð¹Ð²ÐµÑ€Ñƒ';
+  $m['Setup Inf'] = 'Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð´Ñ€Ð°Ð¹Ð²ÐµÑ€';
+  $m['To establish the driver of the device'] = 'Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð´Ñ€Ð°Ð¹Ð²ÐµÑ€ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð°';
+  $m['gr_inf'] = 'Ð”Ñ€Ð°Ð¹Ð²ÐµÑ€Ð°';
   $GLOBALS['__M'] =& $m;

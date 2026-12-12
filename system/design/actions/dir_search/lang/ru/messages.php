@@ -1,10 +1,10 @@
 <?
 
-  $m['Directiry'] = 'Äèðåêòîðèÿ';
-  $m['To move %pr1% directory to %pr2%'] = 'Ïåðåìåñòèòü %pr1% ïàïêó â %pr2%';
-  $m['Extensions'] = 'Ðàñøèðåíèÿ';
-  $m['Recursive'] = 'Ðåêóðñèâíî';
-  $m['File names with dir name'] = 'Íàçâàíèÿ ôàéëîâ ñ íàçâàíèåì äèðåêòîðèè';
-  $m['Buffer - variable'] = 'Áóôåð - ïåðåìåííàÿ';
-  $m['To search files in %pr1% and write result to %pr2% variable'] = 'Èñêàòü ôàéëû â %pr1% è çàïèñàòü ðåçóëüòàò â %pr2% ïåðåìåííóþ';
+  $m['Directiry'] = 'Ð”Ð¸Ñ€ÐµÐºÑ‚Ð¾Ñ€Ð¸Ñ';
+  $m['To move %pr1% directory to %pr2%'] = 'ÐŸÐµÑ€ÐµÐ¼ÐµÑÑ‚Ð¸Ñ‚ÑŒ %pr1% Ð¿Ð°Ð¿ÐºÑƒ Ð² %pr2%';
+  $m['Extensions'] = 'Ð Ð°ÑÑˆÐ¸Ñ€ÐµÐ½Ð¸Ñ';
+  $m['Recursive'] = 'Ð ÐµÐºÑƒÑ€ÑÐ¸Ð²Ð½Ð¾';
+  $m['File names with dir name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ñ Ñ„Ð°Ð¹Ð»Ð¾Ð² Ñ Ð½Ð°Ð·Ð²Ð°Ð½Ð¸ÐµÐ¼ Ð´Ð¸Ñ€ÐµÐºÑ‚Ð¾Ñ€Ð¸Ð¸';
+  $m['Buffer - variable'] = 'Ð‘ÑƒÑ„ÐµÑ€ - Ð¿ÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ð°Ñ';
+  $m['To search files in %pr1% and write result to %pr2% variable'] = 'Ð˜ÑÐºÐ°Ñ‚ÑŒ Ñ„Ð°Ð¹Ð»Ñ‹ Ð² %pr1% Ð¸ Ð·Ð°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð² %pr2% Ð¿ÐµÑ€ÐµÐ¼ÐµÐ½Ð½ÑƒÑŽ';
   $GLOBALS['__M'] =& $m;

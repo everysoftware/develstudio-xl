@@ -1,6 +1,6 @@
 <?
 
-$m['Sleep mode'] = 'Ñïÿùèé ðåæèì';
-$m['To sleep mode of operation system'] = 'Ïåðåéòè â ñïÿùèé ðåæèì';
-$m['gr_systems'] = 'Ñèñòåìà';
+$m['Sleep mode'] = 'Ð¡Ð¿ÑÑ‰Ð¸Ð¹ Ñ€ÐµÐ¶Ð¸Ð¼';
+$m['To sleep mode of operation system'] = 'ÐŸÐµÑ€ÐµÐ¹Ñ‚Ð¸ Ð² ÑÐ¿ÑÑ‰Ð¸Ð¹ Ñ€ÐµÐ¶Ð¸Ð¼';
+$m['gr_systems'] = 'Ð¡Ð¸ÑÑ‚ÐµÐ¼Ð°';
 $GLOBALS['__M'] =& $m;

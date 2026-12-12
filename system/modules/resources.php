@@ -1,7 +1,7 @@
 <?php
 
     
-// ÔÛÚ¸ Í Ù‡ÈÎÛ ËÁ ÂÒÛÒÓ‚
+// –ø—É—Ç—å –∫ —Ñ–∞–π–ª—É –∏–∑ —Ä–µ—Å—É—Ä—Å–æ–≤
 function res($resName, $to_del = false)
 {
     global $__config;
@@ -54,7 +54,7 @@ function resFile($resName)
     return getFileName ($resName, false);
 }
 
-// ‚ÓÁ‡˘‡ÂÚ ÒÚÓÍÛ ÂÒÛÒ‡
+// –≤–æ–∑—Ä–∞—â–∞–µ—Ç —Å—Ç—Ä–æ–∫—É —Ä–µ—Å—É—Ä—Å–∞
 function getRes($resName)
 {
     global $__config;
@@ -69,7 +69,7 @@ function getRes($resName)
     }
 }
 
-// ‚ÓÁ‚‡˘‡ÂÚ Ï‡ÒÒË‚ ‚ÒÂı ÔËÍÂÔÎÂÌÌ˚ı Ù‡ÈÎÓ‚
+// –≤–æ–∑–≤—Ä–∞—â–∞–µ—Ç –º–∞—Å—Å–∏–≤ –≤—Å–µ—Ö –ø—Ä–∏–∫—Ä–µ–ø–ª–µ–Ω–Ω—ã—Ö —Ñ–∞–π–ª–æ–≤
 function resList()
 {
 
@@ -86,19 +86,19 @@ function resList()
 }
 
 
-$m['To abort application?'] = '«‡‚Â¯ËÚ¸ ÔËÎÓÊÂÌËÂ?';
-$m['EVENT'] = '—Œ¡€“»≈';
-$m['Object'] = 'Œ·˙ÂÍÚ';
-$m['Type']  = '“ËÔ';
-$m['On Line'] = '¬ ÒÚÓÍÂ';
-$m['Message'] = '—ÓÓ·˘ÂÌËÂ';
+$m['To abort application?'] = '–ó–∞–≤–µ—Ä—à–∏—Ç—å –ø—Ä–∏–ª–æ–∂–µ–Ω–∏–µ?';
+$m['EVENT'] = '–°–û–ë–´–¢–ò–ï';
+$m['Object'] = '–û–±—ä–µ–∫—Ç';
+$m['Type']  = '–¢–∏–ø';
+$m['On Line'] = '–í —Å—Ç—Ä–æ–∫–µ';
+$m['Message'] = '–°–æ–æ–±—â–µ–Ω–∏–µ';
 
-$m['Component "%s" not found for set "%s" property'] = ' ÓÏÔÓÌÂÌÚ "%s" ÌÂ Ì‡È‰ÂÌ ‰Îˇ ÛÒÚ‡ÌÓ‚ÍË Ò‚ÓÈÒÚ‚‡ "%s"';
-$m['Component "%s" not found for set "%s" property'] = ' ÓÏÔÓÌÂÌÚ "%s" ÌÂ Ì‡È‰ÂÌ ‰Îˇ ÔÓÎÛ˜ÂÌËˇ Ò‚ÓÈÒÚ‚‡ "%s"';
-$m['Component "%s" not found for call "%s" method'] = ' ÓÏÔÓÌÂÌÚ "%s" ÌÂ Ì‡È‰ÂÌ ‰Îˇ ‚˚ÁÓ‚‡ ÏÂÚÓ‰‡ "%s"';
-$m['Change the GUI in the thread forbidden - SET "%s"->"%s" = ...'] = '»ÁÏÂÌÂÌËÂ √œ» ‚ ÔÓÚÓÍÂ ÌÂ‰ÓÒÚÛÔÌÓ - ”—“¿ÕŒ¬ ¿ "%s"->"%s" = ...';
-$m['Component "%s" not found for call "%s" method'] = ' ÓÏÔÓÌÂÌÚ "%s" ÌÂ Ì‡È‰ÂÌ ‰Îˇ ‚˚ÁÓ‚‡ ÏÂÚÓ‰‡ "%s"';
-$m['Component "%s" not found for call "%s" method'] = ' ÓÏÔÓÌÂÌÚ "%s" ÌÂ Ì‡È‰ÂÌ ‰Îˇ ‚˚ÁÓ‚‡ ÏÂÚÓ‰‡ "%s"';
+$m['Component "%s" not found for set "%s" property'] = '–ö–æ–º–ø–æ–Ω–µ–Ω—Ç "%s" –Ω–µ –Ω–∞–π–¥–µ–Ω –¥–ª—è —É—Å—Ç–∞–Ω–æ–≤–∫–∏ —Å–≤–æ–π—Å—Ç–≤–∞ "%s"';
+$m['Component "%s" not found for set "%s" property'] = '–ö–æ–º–ø–æ–Ω–µ–Ω—Ç "%s" –Ω–µ –Ω–∞–π–¥–µ–Ω –¥–ª—è –ø–æ–ª—É—á–µ–Ω–∏—è —Å–≤–æ–π—Å—Ç–≤–∞ "%s"';
+$m['Component "%s" not found for call "%s" method'] = '–ö–æ–º–ø–æ–Ω–µ–Ω—Ç "%s" –Ω–µ –Ω–∞–π–¥–µ–Ω –¥–ª—è –≤—ã–∑–æ–≤–∞ –º–µ—Ç–æ–¥–∞ "%s"';
+$m['Change the GUI in the thread forbidden - SET "%s"->"%s" = ...'] = '–ò–∑–º–µ–Ω–µ–Ω–∏–µ –ì–ü–ò –≤ –ø–æ—Ç–æ–∫–µ –Ω–µ–¥–æ—Å—Ç—É–ø–Ω–æ - –£–°–¢–ê–ù–û–í–ö–ê "%s"->"%s" = ...';
+$m['Component "%s" not found for call "%s" method'] = '–ö–æ–º–ø–æ–Ω–µ–Ω—Ç "%s" –Ω–µ –Ω–∞–π–¥–µ–Ω –¥–ª—è –≤—ã–∑–æ–≤–∞ –º–µ—Ç–æ–¥–∞ "%s"';
+$m['Component "%s" not found for call "%s" method'] = '–ö–æ–º–ø–æ–Ω–µ–Ω—Ç "%s" –Ω–µ –Ω–∞–π–¥–µ–Ω –¥–ª—è –≤—ã–∑–æ–≤–∞ –º–µ—Ç–æ–¥–∞ "%s"';
 
 Localization::setMsgArr($m);
 

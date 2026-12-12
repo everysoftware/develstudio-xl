@@ -46,8 +46,8 @@ class myModules {
     }
     
 	/*
-		А что ты тут делаешь?
-		Пасхалку нашёл, да? 
+		Рђ С‡С‚Рѕ С‚С‹ С‚СѓС‚ РґРµР»Р°РµС€СЊ?
+		РџР°СЃС…Р°Р»РєСѓ РЅР°С€С‘Р», РґР°? 
 	*/
     static function skinExists()
 	{
@@ -65,7 +65,7 @@ class myModules {
         return false;
     }
     
-    // возвращает список необходимых для подключения модулей...
+    // РІРѕР·РІСЂР°С‰Р°РµС‚ СЃРїРёСЃРѕРє РЅРµРѕР±С…РѕРґРёРјС‹С… РґР»СЏ РїРѕРґРєР»СЋС‡РµРЅРёСЏ РјРѕРґСѓР»РµР№...
     static function getNeed(){
         
         global $myProject, $fmEdit, $_components;
@@ -100,7 +100,7 @@ class myModules {
             $myProject->config['modules'][] = $module;
     }
     
-    // attach_dll прикреплять к ехе расширения
+    // attach_dll РїСЂРёРєСЂРµРїР»СЏС‚СЊ Рє РµС…Рµ СЂР°СЃС€РёСЂРµРЅРёСЏ
     static function inc($file = false, $attach_dll = false)
 	{
         global $myProject, $projectFile;
@@ -116,7 +116,7 @@ class myModules {
         $real = array();
         foreach ((array)$myProject->config['modules'] as $mod)
 		{
-            // копируем сам модуль, если не скопирован
+            // РєРѕРїРёСЂСѓРµРј СЃР°Рј РјРѕРґСѓР»СЊ, РµСЃР»Рё РЅРµ СЃРєРѕРїРёСЂРѕРІР°РЅ
             //if (!file_exists(dirname($file).'/ext/'.$mod)){
 			if (!$attach_dll){
 				$md5_1 = $md5_2 = false;
@@ -135,7 +135,7 @@ class myModules {
 			}
             //}
             
-            // копируем зависимые dll-ки модуля...
+            // РєРѕРїРёСЂСѓРµРј Р·Р°РІРёСЃРёРјС‹Рµ dll-РєРё РјРѕРґСѓР»СЏ...
             foreach ((array)$GLOBALS['MODULES_INFO'][$mod] as $dll){
                     if (is_file($dir . $dll))
 						if (!file_exists(dirname($file).'/'.$dll))
@@ -182,7 +182,7 @@ class myModules {
     }
     
     
-    // очищаем от лишних модулей и dll
+    // РѕС‡РёС‰Р°РµРј РѕС‚ Р»РёС€РЅРёС… РјРѕРґСѓР»РµР№ Рё dll
     static function clear()
 	{
         global $myProject, $projectFile;
@@ -192,13 +192,13 @@ class myModules {
         $files   = findFiles(dirname($projectFile).'/ext/', 'dll');
         
         foreach ($files as $file){
-            // если файл отсутствует в модулях, удаляем
+            // РµСЃР»Рё С„Р°Р№Р» РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РІ РјРѕРґСѓР»СЏС…, СѓРґР°Р»СЏРµРј
             if (!in_array($file, $modules)){
 				myUtils::stop(); // fix bug with Permission denied
 				delay(200);
                 unlink(dirname($projectFile).'/ext/'.$file);
                 
-                // удаляем зависимые dll-ки
+                // СѓРґР°Р»СЏРµРј Р·Р°РІРёСЃРёРјС‹Рµ dll-РєРё
                 foreach ((array) $info[$file] as $dll)
                     if (file_exists(dirname($projectFile).'/'.$dll))
                         unlink(dirname($projectFile).'/'.$dll);

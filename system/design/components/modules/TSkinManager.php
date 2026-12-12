@@ -22,7 +22,7 @@ class TSkinManager extends __TNoVisual
 					LoadSkinFromFile ($this->skinPath);
 					ApplySkin();
 				} else {
-					MessageBox("‘‡ÈÎ " . basename ($this->skinPath) . " ÌÂ Ì‡È‰ÂÌ.\n—ÍËÌ ÌÂ ·˚Î Á‡„ÛÊÂÌ.", 'œÂ‰ÛÔÂÊ‰ÂÌËÂ', MB_OK + MB_ICONWARNING);
+					MessageBox("–§–∞–π–ª " . basename ($this->skinPath) . " –Ω–µ –Ω–∞–π–¥–µ–Ω.\n–°–∫–∏–Ω –Ω–µ –±—ã–ª –∑–∞–≥—Ä—É–∂–µ–Ω.", '–ü—Ä–µ–¥—É–ø—Ä–µ–∂–¥–µ–Ω–∏–µ', MB_OK + MB_ICONWARNING);
 				}
 			}
 		}		

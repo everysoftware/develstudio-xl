@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Множественное условие',
+             'DESC'=>'РњРЅРѕР¶РµСЃС‚РІРµРЅРЅРѕРµ СѓСЃР»РѕРІРёРµ',
              'INLINE'=>'switch ( < mixed value > )',
              'SEEALSO'=>array('if', 'case'),
-             'CATEGORY'=>'Синтаксис',
+             'CATEGORY'=>'РЎРёРЅС‚Р°РєСЃРёСЃ',
              );

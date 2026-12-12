@@ -1,6 +1,6 @@
 <?
 
-$m['Create copy of object'] = 'Ñîçäàíèå êîïèè îáúåêòà';
-$m['To create copy of %pr2% object and write to %pr1%'] = 'Ñîçäàòü êîïèþ îáúåêòà %pr2% è çàïèñàòü â %pr1%';
-$m['Buffer var'] = 'Ïåðåìåííàÿ áóôåð';
+$m['Create copy of object'] = 'Ð¡Ð¾Ð·Ð´Ð°Ð½Ð¸Ðµ ÐºÐ¾Ð¿Ð¸Ð¸ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°';
+$m['To create copy of %pr2% object and write to %pr1%'] = 'Ð¡Ð¾Ð·Ð´Ð°Ñ‚ÑŒ ÐºÐ¾Ð¿Ð¸ÑŽ Ð¾Ð±ÑŠÐµÐºÑ‚Ð° %pr2% Ð¸ Ð·Ð°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ Ð² %pr1%';
+$m['Buffer var'] = 'ÐŸÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ð°Ñ Ð±ÑƒÑ„ÐµÑ€';
 $GLOBALS['__M'] =& $m;

@@ -1,7 +1,7 @@
 <?
 
 return array(
-             'DESC'=>'Ïîäêëş÷èòü åäèíîæäû php-ñêğèïò',
+             'DESC'=>'ĞŸĞ¾Ğ´ĞºĞ»ÑÑ‡Ğ¸Ñ‚ÑŒ ĞµĞ´Ğ¸Ğ½Ğ¾Ğ¶Ğ´Ñ‹ php-ÑĞºÑ€Ğ¸Ğ¿Ñ‚',
              'INLINE'=>'void require_once ( string fileName )',
              'SEEALSO'=>array('require','include'),
              );

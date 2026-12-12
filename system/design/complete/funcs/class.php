@@ -71,7 +71,7 @@ class complete_Funcs {
         
         $files = findFiles(dirname($projectFile).'/scripts/', 'php', false, true);
 		
-		/* автоподключение .inc файлов */
+		/* Р°РІС‚РѕРїРѕРґРєР»СЋС‡РµРЅРёРµ .inc С„Р°Р№Р»РѕРІ */
 		if(!empty($myProject->config['modules'])) // fix bug
 			foreach ($myProject->config['modules'] as $mod)
 			{
@@ -265,7 +265,7 @@ class complete_Funcs {
         return $funcsArr;
     }
     
-    // возвращаем список для инлайна
+    // РІРѕР·РІСЂР°С‰Р°РµРј СЃРїРёСЃРѕРє РґР»СЏ РёРЅР»Р°Р№РЅР°
     function getList($lineText)
 	{
         global $_FORMS, $formSelected, $funcsArr;

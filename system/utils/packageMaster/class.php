@@ -118,7 +118,7 @@ class master_Packages
 
 $item = menuItem(t('Packages'), true, 'itPackages');
 
-// добавляем пункт меню
+// РґРѕР±Р°РІР»СЏРµРј РїСѓРЅРєС‚ РјРµРЅСЋ
 c('fmMain->MainMenu')->items->insertAfter( c('fmMain->itProject'),
             $item
             );

@@ -1,7 +1,7 @@
 <?
 
-  $m['Rename directory'] = 'Ïåðåèìåíîâàíèå ïàïêè';
-  $m['To rename %pr1% directory to %pr2%'] = 'Ïåðåèìåíîâàòü %pr1% ïàïêó â %pr2%';
-  $m['Directory name'] = 'Íàçâàíèå ïàïêè';
-  $m['New Directory name'] = 'Íàçâàíèå íîâîé ïàïêè';
+  $m['Rename directory'] = 'ÐŸÐµÑ€ÐµÐ¸Ð¼ÐµÐ½Ð¾Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
+  $m['To rename %pr1% directory to %pr2%'] = 'ÐŸÐµÑ€ÐµÐ¸Ð¼ÐµÐ½Ð¾Ð²Ð°Ñ‚ÑŒ %pr1% Ð¿Ð°Ð¿ÐºÑƒ Ð² %pr2%';
+  $m['Directory name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
+  $m['New Directory name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð½Ð¾Ð²Ð¾Ð¹ Ð¿Ð°Ð¿ÐºÐ¸';
   $GLOBALS['__M'] =& $m;

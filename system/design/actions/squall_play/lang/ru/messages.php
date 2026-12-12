@@ -1,6 +1,6 @@
 <?
 
-$m['SQUALL Player'] = 'SQUALL Ïðîèãðûâàòåëü';
-$m['To play sound from %pr1%'] = 'Âîñïðîèçâîäèòü çâóê èç %pr1%';
-$m['Play'] = 'Èãðàòü';
+$m['SQUALL Player'] = 'SQUALL ÐŸÑ€Ð¾Ð¸Ð³Ñ€Ñ‹Ð²Ð°Ñ‚ÐµÐ»ÑŒ';
+$m['To play sound from %pr1%'] = 'Ð’Ð¾ÑÐ¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð´Ð¸Ñ‚ÑŒ Ð·Ð²ÑƒÐº Ð¸Ð· %pr1%';
+$m['Play'] = 'Ð˜Ð³Ñ€Ð°Ñ‚ÑŒ';
 $GLOBALS['__M'] =& $m;

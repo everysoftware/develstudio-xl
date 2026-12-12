@@ -19,12 +19,12 @@
 		createForm, createFormWithEvents, saveFormAsDfm
 		object_resource2text, object_text2resource
 		
-  Áèáëèîòåêà äëÿ çàãðóçêè è ñîõðàíåíèÿ ôîðì èç dfm ôàéëîâ...
+  Ð‘Ð¸Ð±Ð»Ð¸Ð¾Ñ‚ÐµÐºÐ° Ð´Ð»Ñ Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ Ð¸ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ñ Ñ„Ð¾Ñ€Ð¼ Ð¸Ð· dfm Ñ„Ð°Ð¹Ð»Ð¾Ð²...
   
   
 */
 
-// ñîçäàíèå ôîðìû íà îñíîâå âíåøíåãî dfm ôàéëà
+// ÑÐ¾Ð·Ð´Ð°Ð½Ð¸Ðµ Ñ„Ð¾Ñ€Ð¼Ñ‹ Ð½Ð° Ð¾ÑÐ½Ð¾Ð²Ðµ Ð²Ð½ÐµÑˆÐ½ÐµÐ³Ð¾ dfm Ñ„Ð°Ð¹Ð»Ð°
 function dfm_read ($dfm_file_name, $aform = false, $str = false, $form_name = false, $is_runtime = false)
 {
 	if ($dfm_file_name)
@@ -72,7 +72,7 @@ function dfm_read ($dfm_file_name, $aform = false, $str = false, $form_name = fa
 	return $form->self;
 }
 
-// ñîõðàíåíèå ôîðìû â dfm ôàéë
+// ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ Ñ„Ð¾Ñ€Ð¼Ñ‹ Ð² dfm Ñ„Ð°Ð¹Ð»
 function dfm_write($dfm_file_name, TForm $form)
 {
 	
@@ -117,7 +117,7 @@ function createFormWithEvents($name, $init = false)
 	return $res;
 }
 
-// äèíàìè÷åñêàÿ çàãðóçêà ñîáûòèé äëÿ ôîðìû...
+// Ð´Ð¸Ð½Ð°Ð¼Ð¸Ñ‡ÐµÑÐºÐ°Ñ Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° ÑÐ¾Ð±Ñ‹Ñ‚Ð¸Ð¹ Ð´Ð»Ñ Ñ„Ð¾Ñ€Ð¼Ñ‹...
 function loadFormEvents(TForm &$form)
 {
 	$name = $form->name;

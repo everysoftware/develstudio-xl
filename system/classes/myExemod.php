@@ -8,7 +8,7 @@ class myExemod{
 	public function search_names()
 	{
 		$s_tag = 'SO!#';
-		$r_tag = '¶';
+		$r_tag = 'Â¶';
 		$e_tag = 'EO!#';
 		$point = 0;
 		while(($point=strpos($this->data, $s_tag, $point))!==false)

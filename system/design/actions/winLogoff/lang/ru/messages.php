@@ -1,6 +1,6 @@
 <?
 
-$m['Logoff from system'] = 'Âûõîä èç ñèñòåìû';
-$m['To logoff from operation system'] = 'Âûéòè èç ïîëüçîâàòåëÿ îïåðàöèîííîé ñèñòåìû';
-$m['gr_systems'] = 'Ñèñòåìà';
+$m['Logoff from system'] = 'Ð’Ñ‹Ñ…Ð¾Ð´ Ð¸Ð· ÑÐ¸ÑÑ‚ÐµÐ¼Ñ‹';
+$m['To logoff from operation system'] = 'Ð’Ñ‹Ð¹Ñ‚Ð¸ Ð¸Ð· Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»Ñ Ð¾Ð¿ÐµÑ€Ð°Ñ†Ð¸Ð¾Ð½Ð½Ð¾Ð¹ ÑÐ¸ÑÑ‚ÐµÐ¼Ñ‹';
+$m['gr_systems'] = 'Ð¡Ð¸ÑÑ‚ÐµÐ¼Ð°';
 $GLOBALS['__M'] =& $m;

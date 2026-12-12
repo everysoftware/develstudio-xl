@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Âûïîëíÿòü êîä êàæäûå N ìèëèñåêóíä',
+             'DESC'=>'Ð’Ñ‹Ð¿Ð¾Ð»Ð½ÑÑ‚ÑŒ ÐºÐ¾Ð´ ÐºÐ°Ð¶Ð´Ñ‹Ðµ N Ð¼Ð¸Ð»Ð¸ÑÐµÐºÑƒÐ½Ð´',
              'INLINE'=>'TTimerEx setTimer ( int msecond, string evalCode [, boolean background = false] )',
              'SEEALSO'=>array('setTimeout','setInterval'),
-             'CATEGORY'=>'GUI è êîìïîíåíòû',
+             'CATEGORY'=>'GUI Ð¸ ÐºÐ¾Ð¼Ð¿Ð¾Ð½ÐµÐ½Ñ‚Ñ‹',
              );

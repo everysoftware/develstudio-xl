@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Âûïîëíèòü ôóíêöèþ èëè êîä â ïîòîêå',
+             'DESC'=>'Ð’Ñ‹Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÑŒ Ñ„ÑƒÐ½ÐºÑ†Ð¸ÑŽ Ð¸Ð»Ð¸ ÐºÐ¾Ð´ Ð² Ð¿Ð¾Ñ‚Ð¾ÐºÐµ',
              'INLINE'=>'TBackWork setThread ( string evalCode )',
              'SEEALSO'=>array('TBackWork','v'),
-             'CATEGORY'=>'GUI è êîìïîíåíòû',
+             'CATEGORY'=>'GUI Ð¸ ÐºÐ¾Ð¼Ð¿Ð¾Ð½ÐµÐ½Ñ‚Ñ‹',
              );

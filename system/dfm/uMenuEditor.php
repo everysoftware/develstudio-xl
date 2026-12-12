@@ -179,7 +179,7 @@ class menuEditor
         $params2 = self::getParam($to);
         
         if ($from > $to)
-		{ // ââåðõ ïåðåìåùàåì
+		{ // Ð²Ð²ÐµÑ€Ñ… Ð¿ÐµÑ€ÐµÐ¼ÐµÑ‰Ð°ÐµÐ¼
             
             if ($params1['level']-$params2['level']>1){
                 $params1['level'] = $params2['level']+1;

@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Цикл "пока ... выполнять" ',
+             'DESC'=>'Р¦РёРєР» "РїРѕРєР° ... РІС‹РїРѕР»РЅСЏС‚СЊ" ',
              'INLINE'=>'while ( <condition> )',
              'SEEALSO'=>array('for'),
-             'CATEGORY'=>'Синтаксис',
+             'CATEGORY'=>'РЎРёРЅС‚Р°РєСЃРёСЃ',
              );

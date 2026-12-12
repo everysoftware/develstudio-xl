@@ -3,7 +3,7 @@
 
 class myProperties 
 {
-    public $panels; // панель свойств компонентов...
+    public $panels; // РїР°РЅРµР»СЊ СЃРІРѕР№СЃС‚РІ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ...
     
     public $params;
     public $elements;
@@ -13,7 +13,7 @@ class myProperties
     
     public $last_class;
 	
-	// Новая ф-ия, тип свойтсв: List
+	// РќРѕРІР°СЏ С„-РёСЏ, С‚РёРї СЃРІРѕР№С‚СЃРІ: List
    function createXList(&$param, $class){
         
         $edt = new TNxButtonItem;
@@ -198,7 +198,7 @@ class myProperties
 	{
 		global $myProperties;
 		
-		// костыль чтобы работало.
+		// РєРѕСЃС‚С‹Р»СЊ С‡С‚РѕР±С‹ СЂР°Р±РѕС‚Р°Р»Рѕ.
 		return eval('return $myProperties->selObj->'.$prop.';');
 	}
     

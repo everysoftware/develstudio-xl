@@ -2,9 +2,9 @@
 
 
 
-$m['Inclusions of files in a code of script PHP'] = 'Подключение файла в код сценария PHP';
+$m['Inclusions of files in a code of script PHP'] = 'РџРѕРґРєР»СЋС‡РµРЅРёРµ С„Р°Р№Р»Р° РІ РєРѕРґ СЃС†РµРЅР°СЂРёСЏ PHP';
 
-$m['Path to script PHP'] = 'Путь к скрипту PHP';
-$m['Include %pr1% php script'] = 'Подключить %pr1% php скрипт';
-$m['gr_script'] = 'Скрипт';
+$m['Path to script PHP'] = 'РџСѓС‚СЊ Рє СЃРєСЂРёРїС‚Сѓ PHP';
+$m['Include %pr1% php script'] = 'РџРѕРґРєР»СЋС‡РёС‚СЊ %pr1% php СЃРєСЂРёРїС‚';
+$m['gr_script'] = 'РЎРєСЂРёРїС‚';
 $GLOBALS['__M'] =& $m;

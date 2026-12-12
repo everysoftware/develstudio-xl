@@ -8,7 +8,7 @@ $r[] = array(
 
 $r[] = array(
              'TYPE'=>'INPUT_DLG',
-             'CAPTION'=>t('Ñopy File name'),
+             'CAPTION'=>t('Ğ¡opy File name'),
              'USE_QUOTE'=>true,
              );
 

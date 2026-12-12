@@ -1,7 +1,7 @@
 <?
 
-$m['Execute dialog'] = 'Çàïóñòèòü äèàëîã';
-$m['To show %pr2% dialog and write result to %pr1%'] = 'Ïîêàçàòü %pr2% äèàëîã è çàïèñàòü ðåçóëüòàò â %pr1%';
-$m['Buffer var'] = 'Ïåðåìåííàÿ áóôåð';
-$m['Dialog object'] = 'Îáúåêò äèàëîã';
+$m['Execute dialog'] = 'Ð—Ð°Ð¿ÑƒÑÑ‚Ð¸Ñ‚ÑŒ Ð´Ð¸Ð°Ð»Ð¾Ð³';
+$m['To show %pr2% dialog and write result to %pr1%'] = 'ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ %pr2% Ð´Ð¸Ð°Ð»Ð¾Ð³ Ð¸ Ð·Ð°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð² %pr1%';
+$m['Buffer var'] = 'ÐŸÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ð°Ñ Ð±ÑƒÑ„ÐµÑ€';
+$m['Dialog object'] = 'ÐžÐ±ÑŠÐµÐºÑ‚ Ð´Ð¸Ð°Ð»Ð¾Ð³';
 $GLOBALS['__M'] =& $m;

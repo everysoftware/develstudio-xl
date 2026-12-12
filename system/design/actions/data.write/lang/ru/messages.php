@@ -1,9 +1,9 @@
 <?
    
   
-  $m['File name'] = 'Èìÿ ôàéëà';
-  $m['Data - array or string or object'] = 'Äàííûå - ìàññèâ èëè ñòðîêà èëè îáúåêò';
-  $m['Write data'] = 'Çàïèñü äàííûõ';
-  $m['To write any data in file'] = 'Çàïèñàòü ëþáûå äàííûå â ôàéë';
-  $m['Write %pr1% data in %pr2% file'] = 'Çàïèñàòü %pr1% äàííûå â %pr2% ôàéë';
+  $m['File name'] = 'Ð˜Ð¼Ñ Ñ„Ð°Ð¹Ð»Ð°';
+  $m['Data - array or string or object'] = 'Ð”Ð°Ð½Ð½Ñ‹Ðµ - Ð¼Ð°ÑÑÐ¸Ð² Ð¸Ð»Ð¸ ÑÑ‚Ñ€Ð¾ÐºÐ° Ð¸Ð»Ð¸ Ð¾Ð±ÑŠÐµÐºÑ‚';
+  $m['Write data'] = 'Ð—Ð°Ð¿Ð¸ÑÑŒ Ð´Ð°Ð½Ð½Ñ‹Ñ…';
+  $m['To write any data in file'] = 'Ð—Ð°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ Ð»ÑŽÐ±Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ Ð² Ñ„Ð°Ð¹Ð»';
+  $m['Write %pr1% data in %pr2% file'] = 'Ð—Ð°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ %pr1% Ð´Ð°Ð½Ð½Ñ‹Ðµ Ð² %pr2% Ñ„Ð°Ð¹Ð»';
   $GLOBALS['__M'] =& $m;

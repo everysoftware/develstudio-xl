@@ -1,6 +1,6 @@
 <?
 
-  $m['Create directory'] = 'Ñîçäàíèå ïàïêè';
-  $m['To create %pr1% directory'] = 'Ñîçäàòü %pr1% ïàïêó';
-  $m['Directory name'] = 'Íàçâàíèå ïàïêè';
+  $m['Create directory'] = 'Ð¡Ð¾Ð·Ð´Ð°Ð½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
+  $m['To create %pr1% directory'] = 'Ð¡Ð¾Ð·Ð´Ð°Ñ‚ÑŒ %pr1% Ð¿Ð°Ð¿ÐºÑƒ';
+  $m['Directory name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
   $GLOBALS['__M'] =& $m;

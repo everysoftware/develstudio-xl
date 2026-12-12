@@ -1,7 +1,7 @@
 <?
 
-  $m['Move directory'] = 'Ïåðåìåùåíèå ïàïêè';
-  $m['To move %pr1% directory to %pr2%'] = 'Ïåðåìåñòèòü %pr1% ïàïêó â %pr2%';
-  $m['Directory name'] = 'Íàçâàíèå ïàïêè';
-  $m['New Directory name'] = 'Íàçâàíèå íîâîé ïàïêè';
+  $m['Move directory'] = 'ÐŸÐµÑ€ÐµÐ¼ÐµÑ‰ÐµÐ½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
+  $m['To move %pr1% directory to %pr2%'] = 'ÐŸÐµÑ€ÐµÐ¼ÐµÑÑ‚Ð¸Ñ‚ÑŒ %pr1% Ð¿Ð°Ð¿ÐºÑƒ Ð² %pr2%';
+  $m['Directory name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
+  $m['New Directory name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð½Ð¾Ð²Ð¾Ð¹ Ð¿Ð°Ð¿ÐºÐ¸';
   $GLOBALS['__M'] =& $m;

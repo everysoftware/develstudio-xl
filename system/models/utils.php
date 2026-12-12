@@ -161,7 +161,7 @@ class myUtils {
                 
             } elseif ($class == 'TEvents') {        
                
-                // это для формата старых объектов...
+                // СЌС‚Рѕ РґР»СЏ С„РѕСЂРјР°С‚Р° СЃС‚Р°СЂС‹С… РѕР±СЉРµРєС‚РѕРІ...
                 if ($real_class != 'TEvents')
                     $el = convertOldEvents($el);
 				
@@ -637,8 +637,8 @@ class myUtils {
 				/****** ---- *****/
 				
 				self::saveForm();
-				self::createForm($name); // создаем форму из бланка...
-				self::loadForm($name); // загружаем форму в проект...
+				self::createForm($name); // СЃРѕР·РґР°РµРј С„РѕСЂРјСѓ РёР· Р±Р»Р°РЅРєР°...
+				self::loadForm($name); // Р·Р°РіСЂСѓР¶Р°РµРј С„РѕСЂРјСѓ РІ РїСЂРѕРµРєС‚...
 				
 				/****** event *****/
 				if (!CApi::doEvent('onNewFormAfter',array('name'=>$name))) return;
@@ -716,7 +716,7 @@ class myUtils {
     }
     
     
-    // реальное число компонентов на форме...
+    // СЂРµР°Р»СЊРЅРѕРµ С‡РёСЃР»Рѕ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ РЅР° С„РѕСЂРјРµ...
     static function componentCount(){
         
         global $fmEdit;

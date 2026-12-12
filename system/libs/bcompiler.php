@@ -24,7 +24,7 @@ class DS_bCompiler {
         
     }
     
-    // добавляет классы и функции из файла
+    // РґРѕР±Р°РІР»СЏРµС‚ РєР»Р°СЃСЃС‹ Рё С„СѓРЅРєС†РёРё РёР· С„Р°Р№Р»Р°
     function addFromFile($file){
         
         $result = PHPSyntax::analiz($file);
@@ -75,9 +75,9 @@ class DS_bCompiler {
         return base64_encode(serialize($result));
     }
     
-    // компиляция файла
-    // $file - оригинальный пхп файл
-    // $cfile - файл для сохранения байт кода
+    // РєРѕРјРїРёР»СЏС†РёСЏ С„Р°Р№Р»Р°
+    // $file - РѕСЂРёРіРёРЅР°Р»СЊРЅС‹Р№ РїС…Рї С„Р°Р№Р»
+    // $cfile - С„Р°Р№Р» РґР»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ Р±Р°Р№С‚ РєРѕРґР°
     function compile($file, $cfile){
         
         $err_log = TEMP_DIR.'/dsbcompiler_errors.log';

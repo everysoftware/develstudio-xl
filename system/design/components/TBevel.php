@@ -7,7 +7,7 @@ $result['CLASS']   = basenameNoExt(__FILE__);
 $result['CAPTION'] = t('TBevel_Caption');
 $result['SORT']    = 252;
 $result['NAME']    = 'bevel';
-//$result['WINCONTROL'] = true; // можно размещать здесь компоненты?
+//$result['WINCONTROL'] = true; // РјРѕР¶РЅРѕ СЂР°Р·РјРµС‰Р°С‚СЊ Р·РґРµСЃСЊ РєРѕРјРїРѕРЅРµРЅС‚С‹?
 
 $result['W'] = 20;
 $result['H'] = 20;

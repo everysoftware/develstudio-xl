@@ -1,7 +1,7 @@
 <?
 
-  $m['File name'] = 'Èìÿ ôàéëà';
-  $m['Delete file'] = 'Óäàëåíèå ôàéëà';
-  $m['To delete %pr1% file'] = 'Óäàëèòü %pr1% ôàéë';
-  $m['To delete a file'] = 'Óäàëèòü ôàéë';
+  $m['File name'] = 'Ð˜Ð¼Ñ Ñ„Ð°Ð¹Ð»Ð°';
+  $m['Delete file'] = 'Ð£Ð´Ð°Ð»ÐµÐ½Ð¸Ðµ Ñ„Ð°Ð¹Ð»Ð°';
+  $m['To delete %pr1% file'] = 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ %pr1% Ñ„Ð°Ð¹Ð»';
+  $m['To delete a file'] = 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ñ„Ð°Ð¹Ð»';
   $GLOBALS['__M'] =& $m;

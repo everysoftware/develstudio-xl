@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Выполнить код через N милисекунд',
+             'DESC'=>'Р’С‹РїРѕР»РЅРёС‚СЊ РєРѕРґ С‡РµСЂРµР· N РјРёР»РёСЃРµРєСѓРЅРґ',
              'INLINE'=>'TTimerEx setTimeout ( int msecond, string evalCode [, boolean background = false] )',
              'SEEALSO'=>array('setTimer','setInterval'),
-             'CATEGORY'=>'GUI и компоненты',
+             'CATEGORY'=>'GUI Рё РєРѕРјРїРѕРЅРµРЅС‚С‹',
              );

@@ -9,7 +9,7 @@
     Main function:
         __error_hook(type, filename, line, msg)
         
-    // перехватчик ошибок...
+    // РїРµСЂРµС…РІР°С‚С‡РёРє РѕС€РёР±РѕРє...
     
 */
 
@@ -21,11 +21,11 @@ function errors_init ()
     set_fatal_handler("userFatalHandler");
 }
 
-// определяемая пользователем функция обработки ошибок
+// РѕРїСЂРµРґРµР»СЏРµРјР°СЏ РїРѕР»СЊР·РѕРІР°С‚РµР»РµРј С„СѓРЅРєС†РёСЏ РѕР±СЂР°Р±РѕС‚РєРё РѕС€РёР±РѕРє
 function userErrorHandler ($errno = false, $errmsg = '', $filename = '', $linenum = 0, $vars = false, $eventInfo = false)
 {
 
-	// фикс глушителя.
+	// С„РёРєСЃ РіР»СѓС€РёС‚РµР»СЏ.
 	if (0 === error_reporting()) { 
 		return false;
 	}

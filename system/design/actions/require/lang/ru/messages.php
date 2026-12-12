@@ -2,9 +2,9 @@
 
 
 
-$m['Require php script from file'] = 'Подключить php скрипт из файла';
+$m['Require php script from file'] = 'РџРѕРґРєР»СЋС‡РёС‚СЊ php СЃРєСЂРёРїС‚ РёР· С„Р°Р№Р»Р°';
 
-$m['Require php script'] = 'Подключить php скрипт';
-$m['Path to script PHP'] = 'Путь к скрипту PHP';
-$m['gr_script'] = 'Скрипт';
+$m['Require php script'] = 'РџРѕРґРєР»СЋС‡РёС‚СЊ php СЃРєСЂРёРїС‚';
+$m['Path to script PHP'] = 'РџСѓС‚СЊ Рє СЃРєСЂРёРїС‚Сѓ PHP';
+$m['gr_script'] = 'РЎРєСЂРёРїС‚';
 $GLOBALS['__M'] =& $m;

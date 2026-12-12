@@ -63,5 +63,5 @@ function initEditorHotKeys()
         clearEditorHotKeys();
 }
 
-// запускаем таймер для проверки позиции курсора...
+// Р·Р°РїСѓСЃРєР°РµРј С‚Р°Р№РјРµСЂ РґР»СЏ РїСЂРѕРІРµСЂРєРё РїРѕР·РёС†РёРё РєСѓСЂСЃРѕСЂР°...
 Timer::setInterval('initEditorHotKeys', 250);

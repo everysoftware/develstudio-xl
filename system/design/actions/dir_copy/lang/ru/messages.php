@@ -1,7 +1,7 @@
 <?
 
-  $m['Copy directory'] = 'Êîïèðîâàíèå ïàïêè';
-  $m['To copy %pr1% directory to %pr2%'] = 'Êîïèðîâàòü %pr1% ïàïêó â %pr2%';
-  $m['Directory name'] = 'Íàçâàíèå ïàïêè';
-  $m['Copy Directory name'] = 'Íàçâàíèå êîïèè ïàïêè';
+  $m['Copy directory'] = 'ÐšÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
+  $m['To copy %pr1% directory to %pr2%'] = 'ÐšÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ %pr1% Ð¿Ð°Ð¿ÐºÑƒ Ð² %pr2%';
+  $m['Directory name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð°Ð¿ÐºÐ¸';
+  $m['Copy Directory name'] = 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ ÐºÐ¾Ð¿Ð¸Ð¸ Ð¿Ð°Ð¿ÐºÐ¸';
   $GLOBALS['__M'] =& $m;

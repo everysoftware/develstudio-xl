@@ -1,4 +1,4 @@
 <?
 
-$m['Set position and sizes of object'] = 'Çàäàòü ïîçèöèþ è ðàçìåðû îáúåêòà';
+$m['Set position and sizes of object'] = 'Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸ÑŽ Ð¸ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°';
 $GLOBALS['__M'] =& $m;

@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'÷ËÍÎ',
+             'DESC'=>'–¶–∏–∫–ª',
              'INLINE'=>'for ( <begin>; <condition>; <iter> )',
              'SEEALSO'=>array('while', 'do'),
-             'CATEGORY'=>'—ËÌÚ‡ÍÒËÒ',
+             'CATEGORY'=>'–°–∏–Ω—Ç–∞–∫—Å–∏—Å',
              );

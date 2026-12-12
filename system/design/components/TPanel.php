@@ -7,7 +7,7 @@ $result['CLASS']   = basenameNoExt(__FILE__);
 $result['CAPTION'] = t('TPanel_Caption');
 $result['SORT']    = 250;
 $result['NAME']    = 'panel';
-$result['WINCONTROL'] = true; // можно размещать здесь компоненты?
+$result['WINCONTROL'] = true; // РјРѕР¶РЅРѕ СЂР°Р·РјРµС‰Р°С‚СЊ Р·РґРµСЃСЊ РєРѕРјРїРѕРЅРµРЅС‚С‹?
 
 $result['W'] = 20;
 $result['H'] = 15;

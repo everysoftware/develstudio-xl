@@ -11,15 +11,15 @@ function shortName ($file)
     return $file;
 }
 
-// расширение файла без символа ".", все переводит в нижний регистр для удобства
-// сравнения
+// СЂР°СЃС€РёСЂРµРЅРёРµ С„Р°Р№Р»Р° Р±РµР· СЃРёРјРІРѕР»Р° ".", РІСЃРµ РїРµСЂРµРІРѕРґРёС‚ РІ РЅРёР¶РЅРёР№ СЂРµРіРёСЃС‚СЂ РґР»СЏ СѓРґРѕР±СЃС‚РІР°
+// СЃСЂР°РІРЅРµРЅРёСЏ
 function fileExt ($file)
 {
 	return strtolower (pathinfo ($file, PATHINFO_EXTENSION));
 }
 
-// возвращает true если файл $file расширения $ext, либо его расширение имеется
-// в массиве $ext. $ext - массив или строка
+// РІРѕР·РІСЂР°С‰Р°РµС‚ true РµСЃР»Рё С„Р°Р№Р» $file СЂР°СЃС€РёСЂРµРЅРёСЏ $ext, Р»РёР±Рѕ РµРіРѕ СЂР°СЃС€РёСЂРµРЅРёРµ РёРјРµРµС‚СЃСЏ
+// РІ РјР°СЃСЃРёРІРµ $ext. $ext - РјР°СЃСЃРёРІ РёР»Рё СЃС‚СЂРѕРєР°
 function checkExt ($file, $ext)
 {
     $file_ext = fileExt($file);
@@ -42,7 +42,7 @@ function checkExt ($file, $ext)
     return false;
 }
 
-// возвращает название файла без расширени¤
+// РІРѕР·РІСЂР°С‰Р°РµС‚ РЅР°Р·РІР°РЅРёРµ С„Р°Р№Р»Р° Р±РµР· СЂР°СЃС€РёСЂРµРЅРёВ¤
 function basenameNoExt ($file)
 {
 	return pathinfo ($file, PATHINFO_FILENAME);
@@ -66,8 +66,8 @@ function getFileName ($str, $check = true)
     return $str;
 }
 
-// поиск файлов в папке... в подпапках не ищет.
-// можно искать по расширению exts - список расширений
+// РїРѕРёСЃРє С„Р°Р№Р»РѕРІ РІ РїР°РїРєРµ... РІ РїРѕРґРїР°РїРєР°С… РЅРµ РёС‰РµС‚.
+// РјРѕР¶РЅРѕ РёСЃРєР°С‚СЊ РїРѕ СЂР°СЃС€РёСЂРµРЅРёСЋ exts - СЃРїРёСЃРѕРє СЂР°СЃС€РёСЂРµРЅРёР№
 function findFiles ($dir, $exts = null, $recursive = false, $with_dir = false, $noExts = false)
 {
     $dir = replaceSl($dir);
@@ -114,8 +114,8 @@ function findDirs ($dir, $with_dir = false)
     
     $files = array_slice (scandir($dir), 2);
 	/*
-		array_shift($files); // remove С.Т from array
-		array_shift($files); // remove С..Т from array
+		array_shift($files); // remove РЎ.Рў from array
+		array_shift($files); // remove РЎ..Рў from array
     */
 	
     $result = array();
@@ -138,8 +138,8 @@ function rmdir_recursive ($dir)
     
     $files = array_slice (scandir($dir), 2);
 	/*
-		array_shift($files); // remove С.Т from array
-		array_shift($files); // remove С..Т from array
+		array_shift($files); // remove РЎ.Рў from array
+		array_shift($files); // remove РЎ..Рў from array
     */
 	
     foreach ($files as $file) 

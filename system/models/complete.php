@@ -45,7 +45,7 @@ class myComplete
             $completeList[] = $info;
         }
         
-        // сортируем весь массив по полю СОРТ
+        // СЃРѕСЂС‚РёСЂСѓРµРј РІРµСЃСЊ РјР°СЃСЃРёРІ РїРѕ РїРѕР»СЋ РЎРћР Рў
         BlockData::sortList($completeList, 'SORT');
 
         Timer::setInterval('myComplete::checkInline', 200);

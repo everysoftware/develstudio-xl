@@ -1,7 +1,7 @@
 <?
-$m['Delete ini file section'] = 'Óäàëåíèå èíè ñåêöèè';
-$m['Section'] = 'Ñåêöèÿ';
-$m['To delete section from ini file'] = 'Óäàëèòü ñåêöèþ èç èíè ôàéëà';
-$m['To delete %pr1% from ini file'] = 'Óäëàèòü %pr1% ñåêöèþ â èíè ôàéëå';
-$m['gr_ini'] = 'Èíè ôàéëû';
+$m['Delete ini file section'] = 'Ð£Ð´Ð°Ð»ÐµÐ½Ð¸Ðµ Ð¸Ð½Ð¸ ÑÐµÐºÑ†Ð¸Ð¸';
+$m['Section'] = 'Ð¡ÐµÐºÑ†Ð¸Ñ';
+$m['To delete section from ini file'] = 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ ÑÐµÐºÑ†Ð¸ÑŽ Ð¸Ð· Ð¸Ð½Ð¸ Ñ„Ð°Ð¹Ð»Ð°';
+$m['To delete %pr1% from ini file'] = 'Ð£Ð´Ð»Ð°Ð¸Ñ‚ÑŒ %pr1% ÑÐµÐºÑ†Ð¸ÑŽ Ð² Ð¸Ð½Ð¸ Ñ„Ð°Ð¹Ð»Ðµ';
+$m['gr_ini'] = 'Ð˜Ð½Ð¸ Ñ„Ð°Ð¹Ð»Ñ‹';
 $GLOBALS['__M'] =& $m;

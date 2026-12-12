@@ -1,8 +1,8 @@
-<?$m['Section'] = 'Ðàçäåë';
-  $m['Path'] = 'Ïóòü';
-  $m['Value'] = 'Çíà÷åíèå';
-  $m['Type'] = 'Òèï';
-  $m['Write Reg Key'] = 'Çàïèñü â ðååñòð';
-  $m['To write down in the register a key'] = 'Çàïèñü êëþ÷à â ðååñòð';
-   $m['gr_reg'] = 'Ðååñòð';
+<?$m['Section'] = 'Ð Ð°Ð·Ð´ÐµÐ»';
+  $m['Path'] = 'ÐŸÑƒÑ‚ÑŒ';
+  $m['Value'] = 'Ð—Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ';
+  $m['Type'] = 'Ð¢Ð¸Ð¿';
+  $m['Write Reg Key'] = 'Ð—Ð°Ð¿Ð¸ÑÑŒ Ð² Ñ€ÐµÐµÑÑ‚Ñ€';
+  $m['To write down in the register a key'] = 'Ð—Ð°Ð¿Ð¸ÑÑŒ ÐºÐ»ÑŽÑ‡Ð° Ð² Ñ€ÐµÐµÑÑ‚Ñ€';
+   $m['gr_reg'] = 'Ð ÐµÐµÑÑ‚Ñ€';
   $GLOBALS['__M'] =& $m;

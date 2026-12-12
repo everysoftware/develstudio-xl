@@ -7,7 +7,7 @@
 	vk.com/evsoft
 */
 
-err_status (false); // ��������� ����� ������
+err_status (false); // Disable error output.
 
 define('DS_USERDIR', winLocalPath (CSIDL_PERSONAL) . '/DevelStudio XL/');
 $ini = new TIniFileEx (DS_USERDIR . 'allconfig.ini');

@@ -1,32 +1,32 @@
 <?
 
-$m['Packages'] = 'Äîïîëíåíèÿ';
+$m['Packages'] = 'Ð”Ð¾Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¸Ñ';
 
-$m['Install Package'] = 'Óñòàíîâèòü ïàêåò';
+$m['Install Package'] = 'Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð¿Ð°ÐºÐµÑ‚';
 
-$m['Packages List'] = 'Óñòàíîâëåííûå ïàêåòû';
+$m['Packages List'] = 'Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½Ð½Ñ‹Ðµ Ð¿Ð°ÐºÐµÑ‚Ñ‹';
 
-$m['Uninstall'] = 'Äåèíñòàëèðîâàòü';
+$m['Uninstall'] = 'Ð”ÐµÐ¸Ð½ÑÑ‚Ð°Ð»Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ';
 
-$m['Info'] = 'Èíôîðìàöèÿ';
+$m['Info'] = 'Ð˜Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ';
 
-$m['Version:'] = 'Âåðñèÿ:';
-$m['Author:']  = 'Àâòîð:';
-$m['Site:']  = 'Ñàéò:';
-$m['Desc:']    = 'Îïèñàíèå:';
-$m['Desc']    = 'Îïèñàíèå';
-$m['Package files'] = 'Ôàéëû ïàêåòû';
+$m['Version:'] = 'Ð’ÐµÑ€ÑÐ¸Ñ:';
+$m['Author:']  = 'ÐÐ²Ñ‚Ð¾Ñ€:';
+$m['Site:']  = 'Ð¡Ð°Ð¹Ñ‚:';
+$m['Desc:']    = 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ:';
+$m['Desc']    = 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ';
+$m['Package files'] = 'Ð¤Ð°Ð¹Ð»Ñ‹ Ð¿Ð°ÐºÐµÑ‚Ñ‹';
 
-$m['Cancel'] = 'Îòìåíèòü';
-$m['OK'] = 'Óñòàíîâèòü';
-$m['Component'] = 'Êîìïîíåíò';
-$m['Delete'] = 'Óäàëèòü';
+$m['Cancel'] = 'ÐžÑ‚Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ';
+$m['OK'] = 'Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ';
+$m['Component'] = 'ÐšÐ¾Ð¼Ð¿Ð¾Ð½ÐµÐ½Ñ‚';
+$m['Delete'] = 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ';
 
-$m['Install'] = 'Óñòàíîâêà';
-$m['Pakage Info'] = 'Èíôîðìàöèÿ î ïàêåòå';
+$m['Install'] = 'Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ°';
+$m['Pakage Info'] = 'Ð˜Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ Ð¾ Ð¿Ð°ÐºÐµÑ‚Ðµ';
 
-$m["The module %s has been successfully removed!\nRestart the DevelStudio for the changes to apply changes."] = "Ìîäóëü %s áûë óñïåøíî óäàëåí!\nÏåðåçàãðóçèòå ñðåäó äëÿ òîãî, ÷òîáû èçìåíåíèÿ âñòóïèëè â ñèëó.";
-$m["The module %s has been successfully installed!\nRestart the DevelStudio for the changes to apply changes."] = "Ìîäóëü %s áûë óñïåøíî óñòàíîâëåí!\nÏåðåçàãðóçèòå ñðåäó äëÿ òîãî, ÷òîáû èçìåíåíèÿ âñòóïèëè â ñèëó.";
-$m['Are you sure you want to remove the %s package?'] = 'Âû òî÷íî õîòèòå óäàëèòü ïàêåò %s?';
+$m["The module %s has been successfully removed!\nRestart the DevelStudio for the changes to apply changes."] = "ÐœÐ¾Ð´ÑƒÐ»ÑŒ %s Ð±Ñ‹Ð» ÑƒÑÐ¿ÐµÑˆÐ½Ð¾ ÑƒÐ´Ð°Ð»ÐµÐ½!\nÐŸÐµÑ€ÐµÐ·Ð°Ð³Ñ€ÑƒÐ·Ð¸Ñ‚Ðµ ÑÑ€ÐµÐ´Ñƒ Ð´Ð»Ñ Ñ‚Ð¾Ð³Ð¾, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ñ Ð²ÑÑ‚ÑƒÐ¿Ð¸Ð»Ð¸ Ð² ÑÐ¸Ð»Ñƒ.";
+$m["The module %s has been successfully installed!\nRestart the DevelStudio for the changes to apply changes."] = "ÐœÐ¾Ð´ÑƒÐ»ÑŒ %s Ð±Ñ‹Ð» ÑƒÑÐ¿ÐµÑˆÐ½Ð¾ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½!\nÐŸÐµÑ€ÐµÐ·Ð°Ð³Ñ€ÑƒÐ·Ð¸Ñ‚Ðµ ÑÑ€ÐµÐ´Ñƒ Ð´Ð»Ñ Ñ‚Ð¾Ð³Ð¾, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ñ Ð²ÑÑ‚ÑƒÐ¿Ð¸Ð»Ð¸ Ð² ÑÐ¸Ð»Ñƒ.";
+$m['Are you sure you want to remove the %s package?'] = 'Ð’Ñ‹ Ñ‚Ð¾Ñ‡Ð½Ð¾ Ñ…Ð¾Ñ‚Ð¸Ñ‚Ðµ ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ Ð¿Ð°ÐºÐµÑ‚ %s?';
 
 $GLOBALS['__M'] =& $m;

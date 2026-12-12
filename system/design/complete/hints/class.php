@@ -10,7 +10,7 @@ class complete_Hints {
     }*/
     
     
-    // возвращаем список для инлайна
+    // РІРѕР·РІСЂР°С‰Р°РµРј СЃРїРёСЃРѕРє РґР»СЏ РёРЅР»Р°Р№РЅР°
     function getList($lineText){
         
         global $_FORMS, $formSelected, $funcInfos, $addFuncs;
@@ -50,7 +50,7 @@ class complete_Hints {
             
             if ($func['SEEALSO']){
                 if (trim($func['SEEALSO'][0]))
-                    $arr['item'] .= _BR_ .'-         см. также: ' . implode('; ', $func['SEEALSO']);
+                    $arr['item'] .= _BR_ .'-         СЃРј. С‚Р°РєР¶Рµ: ' . implode('; ', $func['SEEALSO']);
             }
             
             return $arr;

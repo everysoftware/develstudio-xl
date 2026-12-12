@@ -16,7 +16,7 @@ class TWebCamera extends TPanel
 	
 	public function getDevices()
 	{
-		return function_exists('GetDeviceName') ? explode("\n", GetDeviceName()) : MessageBox('Îøèáêà! Ïîäêş÷èòå ìîäóëü php_MWeb_Cam.dll', '', MB_ICONERROR + MB_OK);
+		return function_exists('GetDeviceName') ? explode("\n", GetDeviceName()) : MessageBox('ĞÑˆĞ¸Ğ±ĞºĞ°! ĞŸĞ¾Ğ´ĞºÑÑ‡Ğ¸Ñ‚Ğµ Ğ¼Ğ¾Ğ´ÑƒĞ»ÑŒ php_MWeb_Cam.dll', '', MB_ICONERROR + MB_OK);
 	}
 	
 	public function start ($device) 
@@ -26,14 +26,14 @@ class TWebCamera extends TPanel
 			InitializeCam($this->handle, (array_search($device, $this->getDevices()) + 1));
 		} else
 		{
-			MessageBox('Îøèáêà! Ïîäêş÷èòå ìîäóëü php_MWeb_Cam.dll', '', MB_ICONERROR + MB_OK);
+			MessageBox('ĞÑˆĞ¸Ğ±ĞºĞ°! ĞŸĞ¾Ğ´ĞºÑÑ‡Ğ¸Ñ‚Ğµ Ğ¼Ğ¾Ğ´ÑƒĞ»ÑŒ php_MWeb_Cam.dll', '', MB_ICONERROR + MB_OK);
 		}
 	}
 	
 	public function capture ($savePath, $x = 0, $y = 0, $w = 0, $h = 0, $taskBar = false, $bitSize = 32, $handle = 0) 
 	{
 		if (!function_exists('ScrWindows'))
-			return MessageBox('Îøèáêà! Ïîäêëş÷èòå ìîäóëü "php_Scren.dll" â íàñòğîéêå ïğîåêòà!', '', MB_ICONERROR);
+			return MessageBox('ĞÑˆĞ¸Ğ±ĞºĞ°! ĞŸĞ¾Ğ´ĞºĞ»ÑÑ‡Ğ¸Ñ‚Ğµ Ğ¼Ğ¾Ğ´ÑƒĞ»ÑŒ "php_Scren.dll" Ğ² Ğ½Ğ°ÑÑ‚Ñ€Ğ¾Ğ¹ĞºĞµ Ğ¿Ñ€Ğ¾ĞµĞºÑ‚Ğ°!', '', MB_ICONERROR);
 		
 		if (!$handle)
 			$handle = $this->handle;

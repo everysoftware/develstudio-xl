@@ -207,9 +207,9 @@ Class TWinTaskBar {
 			return $this->OnWMCommandUnregister();
 		elseif((!is_callable($CallBackName, true)) or (!function_exists($CallBackName))) {
 			if(preg_match('/^[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*$/', $CallBackName) !== 1)
-				throw new TWinTaskBarException('Имя функции "'. $CallBackName .'" для "OnWMCommand" задано неверно');
+				throw new TWinTaskBarException('РРјСЏ С„СѓРЅРєС†РёРё "'. $CallBackName .'" РґР»СЏ "OnWMCommand" Р·Р°РґР°РЅРѕ РЅРµРІРµСЂРЅРѕ');
 			else 
-				throw new TWinTaskBarException('Колбэк "'. $CallBackName .'" для "OnWMCommand" задано неверно');
+				throw new TWinTaskBarException('РљРѕР»Р±СЌРє "'. $CallBackName .'" РґР»СЏ "OnWMCommand" Р·Р°РґР°РЅРѕ РЅРµРІРµСЂРЅРѕ');
 			
 			return false;
 		}

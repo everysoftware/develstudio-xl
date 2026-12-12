@@ -5,19 +5,19 @@ $result = array();
 $result[] = array(
                   'CAPTION'=>'openSkin',
                   'PROP'=>'openSkin',
-                  'INLINE'=>'openSkin ( string fileName ) - загрузить скин',
+                  'INLINE'=>'openSkin ( string fileName ) - Р·Р°РіСЂСѓР·РёС‚СЊ СЃРєРёРЅ',
                   );
 				  
 $result[] = array(
                   'CAPTION'=>'enableSkin',
                   'PROP'=>'enableSkin()',
-                  'INLINE'=>'enableSkin ( void ) - включить скинизацию формы',
+                  'INLINE'=>'enableSkin ( void ) - РІРєР»СЋС‡РёС‚СЊ СЃРєРёРЅРёР·Р°С†РёСЋ С„РѕСЂРјС‹',
                   );
 				  
 $result[] = array(
                   'CAPTION'=>'disableSkin',
                   'PROP'=>'disableSkin()',
-                  'INLINE'=>'disableSkin ( void ) - отключить скинизацию формы',
+                  'INLINE'=>'disableSkin ( void ) - РѕС‚РєР»СЋС‡РёС‚СЊ СЃРєРёРЅРёР·Р°С†РёСЋ С„РѕСЂРјС‹',
                   );
 				  
 return $result;

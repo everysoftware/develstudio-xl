@@ -1,6 +1,6 @@
 <?
 
-$m['Computer shutdown'] = 'Îòêëþ÷åíèå êîìïüþòåðà';
-$m['To shutdown operation system'] = 'Îòêëþ÷åíèå îïåðàöèîííîé ñèñòåìû';
-$m['gr_systems'] = 'Ñèñòåìà';
+$m['Computer shutdown'] = 'ÐžÑ‚ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ ÐºÐ¾Ð¼Ð¿ÑŒÑŽÑ‚ÐµÑ€Ð°';
+$m['To shutdown operation system'] = 'ÐžÑ‚ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ Ð¾Ð¿ÐµÑ€Ð°Ñ†Ð¸Ð¾Ð½Ð½Ð¾Ð¹ ÑÐ¸ÑÑ‚ÐµÐ¼Ñ‹';
+$m['gr_systems'] = 'Ð¡Ð¸ÑÑ‚ÐµÐ¼Ð°';
 $GLOBALS['__M'] =& $m;

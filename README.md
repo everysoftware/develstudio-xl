@@ -110,6 +110,12 @@ The original DevelStudio and SoulEngine were created by **Dmitry Gennadyevich Za
 
 Beta 4 (internal version `3.4.0.0`) was released on **August 19, 2021**. It was originally distributed under the name **21 Release**.
 
+## Source file encodings
+
+The Windows runtime uses Windows-1251 (CP1251) for legacy scripts and localization. Keep those working files in their original encoding. `.gitattributes` uses Git's `working-tree-encoding` to store them as UTF-8 in the repository and restore CP1251 on checkout, preserving their original line endings. UTF-8 files and binary assets are excluded from this conversion.
+
+Use a current Git client that supports `working-tree-encoding` when cloning or editing this repository. For a ready-to-run distribution, use the release archives linked above: GitHub's automatic source ZIP/TAR downloads contain the repository representation and do not restore runtime encodings. In PyCharm and other JetBrains IDEs, configure Windows-1251 for legacy files listed in `.gitattributes`; keep UTF-8 for Markdown and other UTF-8 files. Reload files in the selected encoding rather than converting their contents. IDE settings remain local and are excluded from Git.
+
 ## Licensing
 
 Earlier distribution licensing notes describe the following terms:

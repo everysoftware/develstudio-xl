@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Ïîêàçàòü ñîîáùåíèå ñ ïàðàìåòðàìè è âîçâðàòèòü ðåçóëüòàò äèàëîãà',
+             'DESC'=>'ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ðµ Ñ Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ð°Ð¼Ð¸ Ð¸ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‚Ð¸Ñ‚ÑŒ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð´Ð¸Ð°Ð»Ð¾Ð³Ð°',
              'INLINE'=>'int MessageBox (string message, string caption[, int mode = MB_OK])',
              'SEEALSO'=>array('alert', 'msg', 'message', 'MessageDlg'),
-             'CATEGORY'=>'GUI è êîìïîíåíòû',
+             'CATEGORY'=>'GUI Ð¸ ÐºÐ¾Ð¼Ð¿Ð¾Ð½ÐµÐ½Ñ‚Ñ‹',
              );

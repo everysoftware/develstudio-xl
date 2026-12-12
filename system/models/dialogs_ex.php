@@ -1,6 +1,6 @@
 <?
 
-// диалог для опций...
+// РґРёР°Р»РѕРі РґР»СЏ РѕРїС†РёР№...
 class TListDialog extends TPanel 
 {
     public $class_name_ex = __CLASS__;
@@ -47,7 +47,7 @@ class TListDialog extends TPanel
     }
 }
 
-// модуль нестандартных диалогов...
+// РјРѕРґСѓР»СЊ РЅРµСЃС‚Р°РЅРґР°СЂС‚РЅС‹С… РґРёР°Р»РѕРіРѕРІ...
 
 function __inputTextKeyDownEvent($self, $key, $shift)
 {
@@ -88,7 +88,7 @@ function inputText($caption, $text, $value = '', $xy = true)
 	return $res ? c('edt_inputText->text')->text : false;
 }
 
-// диалог для текста...
+// РґРёР°Р»РѕРі РґР»СЏ С‚РµРєСЃС‚Р°...
 class TTextDialog extends TPanel 
 {
     public $class_name_ex = __CLASS__;
@@ -138,7 +138,7 @@ class TTextDialog extends TPanel
     }
 }
 
-// диалог для картинки...
+// РґРёР°Р»РѕРі РґР»СЏ РєР°СЂС‚РёРЅРєРё...
 class TSizesDialog extends TPanel 
 {
     public $class_name_ex = __CLASS__;
@@ -235,7 +235,7 @@ class TSizesDialog extends TPanel
 
 }
 
-// диалог для картинки...
+// РґРёР°Р»РѕРі РґР»СЏ РєР°СЂС‚РёРЅРєРё...
 class TImageDialog extends TPanel 
 {
     public $class_name_ex = __CLASS__;

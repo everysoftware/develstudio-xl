@@ -71,8 +71,8 @@ class evfmMain {
 				break;
 			case 'zipdspak':
 			case 'dspak':
-				if (class_exists('master_Paсkages'))
-                    master_Paсkages::installPak($fileName);
+				if (class_exists('master_PaСЃkages'))
+                    master_PaСЃkages::installPak($fileName);
 				
 				break;
 			case 'exe':
@@ -86,7 +86,7 @@ class evfmMain {
 
     }
 	
-    // сохранение настроек программы...
+    // СЃРѕС…СЂР°РЅРµРЅРёРµ РЅР°СЃС‚СЂРѕРµРє РїСЂРѕРіСЂР°РјРјС‹...
     static function saveMainConfig() 
 	{
         global $_sc;

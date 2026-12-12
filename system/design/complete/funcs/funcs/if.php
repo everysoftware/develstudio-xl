@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Условие',
+             'DESC'=>'РЈСЃР»РѕРІРёРµ',
              'INLINE'=>'if ( <condition> )',
              'SEEALSO'=>array('switch'),
-             'CATEGORY'=>'Синтаксис',
+             'CATEGORY'=>'РЎРёРЅС‚Р°РєСЃРёСЃ',
              );

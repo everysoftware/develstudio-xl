@@ -95,7 +95,7 @@ class myDesign
         return $_FORMS[$formSelected];
     }
     
-    // âîçâðàòèòü ñïèñîê êîìïîíåíòîâ (èìåí) â ãðóïïå
+    // Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‚Ð¸Ñ‚ÑŒ ÑÐ¿Ð¸ÑÐ¾Ðº ÐºÐ¾Ð¼Ð¿Ð¾Ð½ÐµÐ½Ñ‚Ð¾Ð² (Ð¸Ð¼ÐµÐ½) Ð² Ð³Ñ€ÑƒÐ¿Ð¿Ðµ
     static function getGroup($obj){
         
         $arr  = (array)myProject::cfg('_grouping');
@@ -113,7 +113,7 @@ class myDesign
         return array();
     }
 	
-    // äîáàâëÿåò âûäåëåííûå ýëåìåíòû â ãðóïïó...
+    // Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÑ‚ Ð²Ñ‹Ð´ÐµÐ»ÐµÐ½Ð½Ñ‹Ðµ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ñ‹ Ð² Ð³Ñ€ÑƒÐ¿Ð¿Ñƒ...
     static function addGroup()
 	{
         $group   = array();
@@ -198,7 +198,7 @@ class myDesign
         myProject::cfg('_grouping',$arr);   
     }
     
-    // óäàëÿåò îáúåêò èç âñåõ ãðóïï
+    // ÑƒÐ´Ð°Ð»ÑÐµÑ‚ Ð¾Ð±ÑŠÐµÐºÑ‚ Ð¸Ð· Ð²ÑÐµÑ… Ð³Ñ€ÑƒÐ¿Ð¿
     static function delObjFromGroups($obj)
 	{ 
         $arr  = (array)myProject::cfg('_grouping');
@@ -322,7 +322,7 @@ class myDesign
         if ($class instanceof TObject) 
 			$class = $class->className;
 		
-        $classInfo = self::getClassInfo($class); // èíôîðìàöèÿ î êëàññà...
+        $classInfo = self::getClassInfo($class); // Ð¸Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ Ð¾ ÐºÐ»Ð°ÑÑÐ°...
         
         $name = $classInfo['NAME'];
         $i = 1;
@@ -340,7 +340,7 @@ class myDesign
     static function getNoExistsName($class)
 	{
         $i = self::getNoExistsNameIndex($class);
-        $classInfo = self::getClassInfo($class); // èíôîðìàöèÿ î êëàññà...
+        $classInfo = self::getClassInfo($class); // Ð¸Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ Ð¾ ÐºÐ»Ð°ÑÑÐ°...
 		
         return vsprintf($classInfo['NAME'].'%s', $i);
     }
@@ -895,7 +895,7 @@ class myDesign
         $selObj = $myProperties->selObj;
         
         c('fmMain->itemLock')->checked  = ($selObj->tag == 2012);
-        ñ('fmMain->itemGroup')->caption = count(self::getGroup($selObj)) > 0 ?
+        Ñ('fmMain->itemGroup')->caption = count(self::getGroup($selObj)) > 0 ?
                                             t('Ungroup') : t('Group');
     }
     

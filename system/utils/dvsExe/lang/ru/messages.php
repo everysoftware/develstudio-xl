@@ -1,6 +1,6 @@
 <?
 
-$m['To test DVS as Exe'] = 'Òåñòèðîâàòü DVS êàê Exe';
+$m['To test DVS as Exe'] = 'Ð¢ÐµÑÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ DVS ÐºÐ°Ðº Exe';
 
 
 $GLOBALS['__M'] =& $m;

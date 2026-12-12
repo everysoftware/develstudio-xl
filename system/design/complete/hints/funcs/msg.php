@@ -1,8 +1,8 @@
 <?
 
 return array(
-             'DESC'=>'Показать сообщение',
+             'DESC'=>'РџРѕРєР°Р·Р°С‚СЊ СЃРѕРѕР±С‰РµРЅРёРµ',
              'INLINE'=>'void msg (string message)',
              'SEEALSO'=>array('alert','message','messageBox','messageDlg'),
-             'CATEGORY'=>'GUI и компоненты',
+             'CATEGORY'=>'GUI Рё РєРѕРјРїРѕРЅРµРЅС‚С‹',
              );

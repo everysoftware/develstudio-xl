@@ -157,7 +157,7 @@ $m['send_to_front'] = 'Bring To Front';
 $m['modal_result'] = 'Dialog Result';
 
 $m['onclick'] = 'Click';
-$m['ondblclick'] = '2õ Click';
+$m['ondblclick'] = '2Ñ… Click';
 $m['onmousedown'] = 'Mouse Down';
 $m['onmouseup'] = 'Mouse Up';
 $m['onmousemove'] = 'Mouse Move';

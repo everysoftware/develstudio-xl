@@ -1,0 +1,1026 @@
+system/design/components/events/TNextInspector.php
+  h_529fe6ff27bd38 1-24
+system/classes/SynTactics.php
+  h_529fe6ff27bd38 1-244
+system/design/components/modules/TFlatButton.php
+  h_529fe6ff27bd38 1-138
+system/design/complete/funcs/class.php
+  h_529fe6ff27bd38 12-16,21,32-33,38,41-42,45-46,48-49,54-55,66-69,72-88,90-108,114-115,118-119,123,125-144,151,155-156,161,163,174-175,181,183,196-206,208-215,217-220,222-224,227-231,247,250,257-258,269-270,274,293,295-302,307-310,313-314,326,343-344
+system/dfm/uPHPEditor.dfm
+  h_529fe6ff27bd38 4,8,12,16,19-33,37,43,49,78,84,87,94-97,100,105,107,113,115,119-121,123-124,127,129-131,133-137,140-142,151,165-198,211-244,258-290,309-342,354-387,391-392,396,399-424,428-429,433,436-469,482-515,550,556,587,593,595,598-602,604,606-607,611,613,618-619,624,628-635,637-646,661,683,688,721,724
+system/design/components/TStringGridMod.php
+  h_529fe6ff27bd38 1-13
+core/main/catbuttons.php
+  h_529fe6ff27bd38 3-19,25-26,33-34,39-40,44-45,48,57-58,66-67,72,78-79,89-90,94,103-104,108,114-117,120-122,125-126,132-133,137-138,143-144,149-150,154-155,160-161
+system/models/ext/system/Inc.php
+  h_529fe6ff27bd38 1,3-6,8,10-17,19-23,25-28,30-33,35-36,40
+system/design/components/methods/TMainMenu.php
+  h_529fe6ff27bd38 8
+system/design/complete/consts.php
+  h_529fe6ff27bd38 1-882
+system/classes/obf.php
+  h_529fe6ff27bd38 1-1896
+system/design/components/properties/TPanel.php
+  h_529fe6ff27bd38 5-9,16,39-44,74-99,106-108,110,112-114,117,119-139,142,144,146-149
+system/utils/langSwitcher/class.php
+  h_529fe6ff27bd38 2-17,19,21-25,28,30-42,45-46
+system/design/components/properties/TSynEdit.php
+  h_529fe6ff27bd38 1-339
+system/design/components/properties/TMImage.php
+  h_529fe6ff27bd38 5,50,52,54,56,58
+system/design/components/properties/TColorBox.php
+  h_529fe6ff27bd38 1-81
+system/design/components/properties/TTreeView.php
+  h_529fe6ff27bd38 5-11,17,19-21,23-24,43-68,74-83,94-98,109-121
+system/classes/TObfuscator.php
+  h_529fe6ff27bd38 1,3-24,26-28,30,33-36,39-45,47-48,51-54,56-59,61-63,67-70,72-74,76-79,81-86,88-91,93-95,97-117,119-120,122-133,135-139
+system/design/components/properties/TFlatButton.php
+  h_529fe6ff27bd38 1-36
+system/design/components/properties/TControlCanvas.php
+  h_529fe6ff27bd38 11
+system/models/ext/php_obfuscator.php
+  h_529fe6ff27bd38 1,3-6,8,10-12,14-17,19-22,25-27,29-30,32-35,37-38,40-43,45-50,53-56,58-101,103-106,108-111,113-115,117-121,123-138,140-143,145-150,152-153,156-176,178,180,182,184-202,204-205,207,209-210,212-218,220-230,232-233,235-244,246-247,249-250,252-259,261-269,271,275-284,286,288-290,292-294,296-298,300-302,304-309,311-317,319-324,326-341,343-355,357-358,360-362,364-371,374-375,378-383,385-387,390-395,397-444,446-538,541-542,544-573,575-577,580,583
+system/dfm/uSynSettings.dfm
+  h_529fe6ff27bd38 7,12,30,44,48-54,65,165,179
+system/design/components/methods/TWebCamera.php
+  h_529fe6ff27bd38 1-95
+system/design/components/events/TMonthCalendar.php
+  h_529fe6ff27bd38 1-57
+ext/php_passcript.inc
+  h_529fe6ff27bd38 1-41
+system/models/dsapi.php
+  h_529fe6ff27bd38 6-7,10-18,20,24,27,36-39,41-42,44-45,53,60-72,74-77,79-80,82,85,91-92,101-102,104-105,107-108,110-111,113-114,116-117,119-123,125-129,131-145,148-150,153-155,158-159,162,166-167,171-172,175,182-183,186-188,194-195,197-199,204,207-208,216-218,220-222,228-230,234
+system/modules/animation.php
+  h_529fe6ff27bd38 218,222-224
+system/design/components/modules/TPopupMenuEx.php
+  h_529fe6ff27bd38 3-4,7-14,16-50,52-97,99-102
+system/design/components/methods/TFontDialogEx.php
+  h_529fe6ff27bd38 10-14
+system/myprofile/highlight/Twilight.ini
+  h_529fe6ff27bd38 7,12,22,27,32,37
+system/scripts/actPanel.php
+  h_529fe6ff27bd38 32
+system/design/components/properties/TImageList.php
+  h_529fe6ff27bd38 7-8,12-13,21-32,38-47,50-51
+system/myprofile/highlight/DevelNext.ini
+  h_529fe6ff27bd38 1-43
+system/start.php
+  h_529fe6ff27bd38 2-7,9-10,13,16-19,33-34,45,52,54,66,68,72,78,81
+  s_c2357eac294ffa::t_fac8eb7c17bf8e 11,20-21,25,27-28,30-32,43-44
+system/design/components/methods/TStringGridMod.php
+  h_529fe6ff27bd38 1-230
+system/classes/php_obfuscator.php
+  h_529fe6ff27bd38 1-312
+system/design/components/properties/TPopupMenuEx.php
+  h_529fe6ff27bd38 5-6,12
+system/design/components/properties/TMonthCalendar.php
+  h_529fe6ff27bd38 1-85
+system/utils/evalScript/class.php
+  h_529fe6ff27bd38 1-1049
+system/design/components/properties/TWiFiModule.php
+  h_529fe6ff27bd38 1-7
+system/design/components/TSynEdit.php
+  h_529fe6ff27bd38 3-5,8,11,15
+system/classes/GetIP.php
+  h_529fe6ff27bd38 1,3-5
+system/design/components/methods/TFontDialog.php
+  h_529fe6ff27bd38 10-14
+system/models/masters.php
+  h_529fe6ff27bd38 4-5,8-9,18-19,25-27,41-43,48-49,51-52,54-60,64
+system/design/components/TButton.php
+  h_529fe6ff27bd38 2-4,7-8,13-14
+system/design/components/lang/TWebCamera/ru.xml
+  h_529fe6ff27bd38 1-7
+system/classes/Encryption.php
+  h_529fe6ff27bd38 1-56
+system/design/components/TListView.php
+  h_529fe6ff27bd38 1-14
+system/models/options.php
+  h_529fe6ff27bd38 3-4,6-7,14-17,19,25-30,33-36,45-48,52-53,60-61,70,73-74,80-81,83,85-87,89-90,107-108,116,126-127,129-131,133-134,136,144,155,161-163,166-168,170-180,182,188-189,193-201,205-206,210-211,213,220-224,226-227,235-236,244-255,261,264-265,268-270,281-282,290-297,299-304,307-309,311,327-328,330-333,335-336,338-340,342-343,345,351-354,356-363,365-372,376,378-381,393-394,396-397,399-400,402-404,406-428,432-434,437-438,441-444,447-452,454,458-461
+system/design/components/properties/TScrollBar.php
+  h_529fe6ff27bd38 5,30-34
+system/dfm/uNewProject.dfm
+  h_529fe6ff27bd38 12,48,88,99,130
+system/classes/Slider3dItem.php
+  h_529fe6ff27bd38 1-277
+"system/utils/evalScript/scripts/DevelStudio - Включить DragAndDrop картинок.script"
+  h_529fe6ff27bd38 1-39
+system/design/components/TFlatButton.php
+  h_529fe6ff27bd38 5,7-11
+system/design/components/lang/TLongPoll/ru.xml
+  h_529fe6ff27bd38 1-17,19-22,24-27,29-34
+system/design/components/methods/TSwitcher.php
+  h_529fe6ff27bd38 1-78
+system/utils/packageMaster/class.php
+  h_529fe6ff27bd38 5-63,66-67,72-79,84-85,87-97,102-103,105,107-116,119,126-127,130,132-133
+core/files/ini_ex.php
+  h_529fe6ff27bd38 10-11,16-17,22-23,27-28,32,42-43,52-53,60-61,66-67,72-73,78-81,85-88,98-100,102-105,111-112,115-116
+system/design/components/methods/TIB.php
+  h_529fe6ff27bd38 3-4,6,8-27,49-55
+system/models/history.php
+  h_529fe6ff27bd38 7-10,14-15,24-25,27-29,47-48,53-54,59-60,83-84,89-90,95,100-101,107-108,111,115-117,119-120,122,127-128,132-133,135
+core/main/timing.php
+  h_529fe6ff27bd38 2,6-7,9,12,15,22-23,27-28,51,57-70,77,159-160,167,172-173,180,184-185,188,192-193,197-198,202-203
+system/design/components/methods/TSkinManager.php
+  h_529fe6ff27bd38 1-23
+system/design/components/methods/TOpenDialog.php
+  h_529fe6ff27bd38 8
+"system/utils/evalScript/scripts/PHPEditor - получить код события.script"
+  h_529fe6ff27bd38 1-7
+system/design/components/modules/TVideoBox.php
+  h_529fe6ff27bd38 1-83
+system/design/components/events/TFlatButton.php
+  h_529fe6ff27bd38 1-36
+system/design/components/properties/TIB.php
+  h_529fe6ff27bd38 1-64
+"system/utils/evalScript/scripts/SizeCtrl - Смена шрифта всех выделенных компонентов.script"
+  h_529fe6ff27bd38 1-8
+system/utils/fastReplace/main.php
+  h_529fe6ff27bd38 3-6
+system/design/components/properties/TColorDialogEx.php
+  h_529fe6ff27bd38 16-21
+system/design/actions/message/lang/ru/messages.php
+  h_529fe6ff27bd38 2-9
+system/dfm/uSizesPosition.dfm
+  h_529fe6ff27bd38 30-31,40-41,50-51,60-61
+system/design/components/methods/TMImage.php
+  h_529fe6ff27bd38 5-9
+ext/help/ru/php_qb.rtf
+  h_529fe6ff27bd38 1-57
+system/design/components/properties/TRadioButton.php
+  h_529fe6ff27bd38 5,8-10,12,14-17,20,22,25,27,29,31,33,35,37-39,42-44
+system/classes/SpeechKit.php
+  h_529fe6ff27bd38 1-100
+system/design/components/properties/TCheckListBox.php
+  h_529fe6ff27bd38 4-9,25-26,33-37,63-75
+system/myprofile/highlight/Java.ini
+  h_529fe6ff27bd38 1-24,26-42
+"system/utils/evalScript/scripts/Print - массив с именами всех констант и их значений.script"
+  h_529fe6ff27bd38 1
+system/design/components/modules/TRunningline.php
+  h_529fe6ff27bd38 1-105
+system/design/components/methods/TServer.php
+  h_529fe6ff27bd38 1-28
+system/blanks/clearInc.php
+  h_529fe6ff27bd38 1-24
+readme.txt
+  h_529fe6ff27bd38 1,14-19,21
+system/classes/img2ico.php
+  h_529fe6ff27bd38 1-264
+system/classes/TreeStructure.php
+  h_529fe6ff27bd38 1-237
+system/design/components/properties/TGroupBox.php
+  h_529fe6ff27bd38 5,12-14,16-17,20-22,25-27,30-33,36-39,43,45,49-51,54-56,59-61,64-66
+system/scripts/debug.php
+  h_529fe6ff27bd38 3-4
+system/design/components/properties/TStringGrid.php
+  h_529fe6ff27bd38 12
+"system/utils/evalScript/scripts/SizeCtrl - Смена цвета активных точек редактирования.script"
+  h_529fe6ff27bd38 1-7
+system/dfm/uPHPEditor.php
+  h_529fe6ff27bd38 3-5,7-15,17-18,21-22,26-27,30-34,36-38,43-44,48-49,53-54,59-69,73-78,83-86,88-90,94-95,97,106-107,109-110,114,116-118,124,130,136,142,148-151,153-154,159-160,164-206,208,211-217,220-311
+system/design/components/TUpDown.php
+  h_529fe6ff27bd38 1-16
+system/classes/MyCalc.php
+  h_529fe6ff27bd38 1-189
+system/blanks/form.dfm
+  h_529fe6ff27bd38 23,28,30
+system/classes/Nyashik_exemod.php
+  h_529fe6ff27bd38 1-5,7-8,11-16,18-22,24-28,30-35,37-46,49-50,52-59,61-67,69-71,73-75,78-84,86
+system/design/dialogs.php
+  h_529fe6ff27bd38 5
+system/design/components/events/TSizeCtrl.php
+  h_529fe6ff27bd38 9,13,19,29-34
+core/main/grids.php
+  h_529fe6ff27bd38 6,8-9,270-274
+system/design/components/properties/TTimerEx.php
+  h_529fe6ff27bd38 6-8,10,12,14,17,19,22,24-29,37-41,43-44
+system/design/components/properties/TFuncTimer.php
+  h_529fe6ff27bd38 12
+system/dfm/uOptionBuild.php
+  h_529fe6ff27bd38 9-22,24-33
+system/classes/unusedChar.php
+  h_529fe6ff27bd38 1-21
+system/design/components/properties/TTabSheet.php
+  h_529fe6ff27bd38 6-8,10-11,13,15,18-26,29,31,34-38,40,42-45,49-53,57-60,64-67
+system/design/components/properties/TClicker.php
+  h_529fe6ff27bd38 1-5
+system/design/components/methods/TEdit.php
+  h_529fe6ff27bd38 5-42
+system/utils/packageMaster/pclzip.lib.php
+  h_529fe6ff27bd38 3,5,25,29-31,43-45,52-54,65-79,86,149-154,160-162,305-308,335-337,388-390,490-493,523-525,571-573,630,750-753,800-802,906-909,975-977,1459-1484,1488-1512,1526,1563-1565,1809-1850,1852-1856,1931-1953,1988-1993,2008,2013,2016-2040,2042,2073-2080,2085-2086,2485-2487,2492-2497,2499-2500,2542,2549,2565-2566,2571-2611,2622-2623,2651-2665,2672-2673,2675-2676,2678-2682,2687-2688,2690-2691,2694,2698-2712,2714-2723,2725-2729,2731-2735,2743,2747,2776-2777,2788-2897,2935,2938-2939,2946,2994-2997,3080,3232,3241-3244,3252,3391-3392,3400,3512-3513,3515,3699-3700,3745,3765,3774-3775,3789,3805-3813,3826,3864-3865,3868-3877,3880-3881,3883-3914,3931-3934,3946-3947,3956-4031,4067-4068,4135-4136,4154,4172-4173,4175-4194,4197-4213,4215-4226,4228-4231,4233-4263,4351,4420,4439-4441,4454,4492-4512,4591-4594,4654,4656,4772-4773,4781,5651-5656
+system/models/winres.php
+  h_529fe6ff27bd38 15-17
+system/design/components/events/TCategoryButtons.php
+  h_529fe6ff27bd38 1-29
+core/main/utils.php
+  h_529fe6ff27bd38 12-13,22-25,33-34,50-51,67-68,72,88-89,114-115,118-119,128-132,136-137,141,149-150,153-154,156,158-160,162-167,169,174-176,178-179,181-182,189-190,192,195-202,206-208,213-214,218-219,222,226-228,234-239,245-248,253-254
+system/models/syntaxCheck.php
+  h_529fe6ff27bd38 8-9,13,19-37,42-46,49-55,57-58,61-69,73-76,81-82,87-92,95-98,101-103,107-109,112-113,121-124,128,130-137,141-146,149-152,154,156,158,161-165,168-169,172,178-183,188-199,202-203,206-208,211-213,217-223,228-229,231-243
+system/design/init.php
+  h_529fe6ff27bd38 3-41,48-49,51,60,63,74-75,77-82,85,91
+system/classes/exemod.php
+  h_529fe6ff27bd38 1-58
+system/classes/ModExemod.php
+  h_529fe6ff27bd38 1,3-32,34-58,60-124,126-160,162-179,181
+system/classes/LongMath.php
+  h_529fe6ff27bd38 1-151
+system/classes/bass.lib.php
+  h_529fe6ff27bd38 1-958
+system/design/components/properties/TCheckBox.php
+  h_529fe6ff27bd38 5,12-13,36-40,53,65
+"system/utils/evalScript/scripts/PHPEditor - записать код в событие (Only Do).script"
+  h_529fe6ff27bd38 1-7
+core/main/classes.php
+  h_529fe6ff27bd38 4,31-32,36-37,44,48,56-57,61-62,65-66,70-73,76-77,80,84,88,90,94,96,100,106,115,120,124,131,138,141,149,154,163,168,174-175
+system/design/components/methods/TVideoBox.php
+  h_529fe6ff27bd38 1-179
+system/dfm/uImageView.dfm
+  h_529fe6ff27bd38 1-360
+system/design/components/lang/TIB/ru.xml
+  h_529fe6ff27bd38 1-19
+system/design/components/modules/TSaveDialogEx.php
+  h_529fe6ff27bd38 12,27
+system/design/components/TImage.php
+  h_529fe6ff27bd38 1-15
+system/design/components/properties/TOpenDialogEx.php
+  h_529fe6ff27bd38 46-51
+system/design/components/properties/TMemo.php
+  h_529fe6ff27bd38 5-10,23-24,32,34-45,75,88-89
+system/design/components/TAnButton.php
+  h_529fe6ff27bd38 1
+system/design/components/properties/TChromiumEx.php
+  h_529fe6ff27bd38 5
+system/dfm/uEasySelectDialog.php
+  h_529fe6ff27bd38 6-7,22-23
+system/design/components/events/TForm.php
+  h_529fe6ff27bd38 25-30,77-82
+system/models/project.php
+  h_529fe6ff27bd38 3-4,9-10,12-18,22-23,26-27,30,32-35,38-39,41-42,44-45,47-55,57,60-62,65-66,68,71,78-79,81-93,97,99-100,104-105,110-113,121-122,130-134,164-165,176-180,187-208,212-213,219-222,229-232,236-237,243-244,249-250,253-254,257,259-261,263,281,288-290,293-294,297,299-301,305-306,313-323,325-326,328-331,333-345,348-349,353-354,356-357,363,366-367,369,382,388-389,391-393,395,397-398,402-403,408-412,417-418,427-429,431-432,441-442,451,459-460,463-464,470-471,475-486,490,495-497,499-500,504,506,508,512-513,517-522,524,526-527,529-530,532-534,544-546,549-550,554-555,558,560,565,567,574,576,581-587,591-607,610-620,622,627-628,631-632,637,642-643,645-646,648,650-651,657,666,668-676,679,685-687,689-691,695,697,701-704,706,713,715,723,728-731,733-735,741-742,746-749,754-756,761,763-764,766-767,770-772,774,781-783,786,789,791-792,794-795,808,813,821,847,863,880,917,925,953,956
+system/modules/events.php
+  h_529fe6ff27bd38 37-51,53,55,60,114,123-125,172-175,178-184,202,267-269,272,281,290-292,299,365-457,579,590-595,602-616,618-620,622,658-659,702,835-836,843-848,851-852,855-859,863-877,879,893-900,902,904-905
+system/classes/multiCases_dynamic.php
+  h_529fe6ff27bd38 1-25
+system/models/actions.php
+  h_529fe6ff27bd38 11,14,21-22,26-30,34-35,85,126-141,149,157-158,169-170,177-178,184-185,187,191-192,194-197,205-206,210-211,217-218,234-235,238-239,245-255,259-261,263,265,268-269,284,288,294,298,307,311,315,318-319,348-351,353-354,362-363,369-370,377-379,382-383,392-394,397-398,410-414,433,435-436,441-442,444-446,456-457,466,478-479,481-483,488,492-497,510-513,515,526-530,538-541,556,562-563,571-572,587-588,590-591,593-594,604-610,619-620,629-630,635-637,641-642
+ext/help/en/php_qb.rtf
+  h_529fe6ff27bd38 1-32
+system/design/components/events/TOpenDialog.php
+  h_529fe6ff27bd38 1-12
+system/models/ext/system/stub.evb
+  h_529fe6ff27bd38 1-76
+system/design/components/modules/TSkinManager.php
+  h_529fe6ff27bd38 1-59
+system/design/components/TNextInspector.php
+  h_529fe6ff27bd38 1-14
+system/design/components/methods/TMainMenuEx.php
+  h_529fe6ff27bd38 8-13
+system/classes/SkinCrafter.php
+  h_529fe6ff27bd38 1-188
+system/modules/ini.php
+  h_529fe6ff27bd38 3-6,13-14,23-24,28-29,31,36-37,39,44-45,47,52-53,57-58,62-63,67
+system/design/components/methods/TOpenDialogEx.php
+  h_529fe6ff27bd38 8
+system/classes/t_class.php
+  h_529fe6ff27bd38 1-110
+system/models/ext/system/Res.php
+  h_529fe6ff27bd38 1-73
+system/classes/php_TWinTaskbar.php
+  h_529fe6ff27bd38 1-286
+system/models/dialogs_ex.php
+  h_529fe6ff27bd38 3-49,52-55,57-58,66-69,74-77,80,85,87-88,92-93,96-98,105-108,114-115,117,123,127-128,134-135,142-143,146-147,151-154,157-158,160-161,163-164,166-167,169-172,174-177,179-180,182-183,186,189,192,197,202-203,206-208,216-217,221-222,226-227,231-232,239-240,243-244,254-255,266-267,271-272,277-279,288-289,293-296,298-299,305-306,311-312,317-318,322-323,330-331,334-338,341-342,344,347-348,350,354-355,358-359,373,390-391,395-396
+history.txt
+  h_529fe6ff27bd38 1-463
+system/design/components/events/TLongPoll.php
+  h_529fe6ff27bd38 6-9,13,15
+system/design/components/properties/TNextInspector.php
+  h_529fe6ff27bd38 1-98
+system/classes/Flurex.php
+  h_529fe6ff27bd38 1-386
+"system/classes/GitLab updater/updater.gitlab.php"
+  h_529fe6ff27bd38 1-146
+system/design/actions/MessageDlg/info.php
+  h_529fe6ff27bd38 13-14
+system/design/components/methods/TCheckListBox.php
+  h_529fe6ff27bd38 5-67
+"system/utils/evalScript/scripts/Print - массив с именами всех определённых функций.script"
+  h_529fe6ff27bd38 1
+system/design/components/events/TUpDown.php
+  h_529fe6ff27bd38 1-67
+"system/utils/evalScript/scripts/SizeCtrl - Выравнивание выделенных компонентов по правому краю.script"
+  h_529fe6ff27bd38 1-11
+core/main/imagelist.php
+  h_529fe6ff27bd38 2,7,9,12,20
+system/design/components/modules/TServer.php
+  h_529fe6ff27bd38 1-61
+system/design/components/methods/TStrings.php
+  h_529fe6ff27bd38 1-62
+system/design/editor_types/OBJECTS.php
+  h_529fe6ff27bd38 4-5,13-14,22,33-34,44-45,73-74,78-80,85,87,90-92,96-97
+system/design/components/methods/TClicker.php
+  h_529fe6ff27bd38 1-126
+system/classes/parser_classes.php
+  h_529fe6ff27bd38 1-48
+system/scripts/hotkeys.php
+  h_529fe6ff27bd38 5-13,17-24,27-28,37,40-41,43-45,52-54,59
+"system/utils/evalScript/scripts/SizeCtrl - Смена картинки всех выделенных компонентов.script"
+  h_529fe6ff27bd38 1-11
+core/main/vseditor.php
+  h_529fe6ff27bd38 5,7-8,11-12,16-17,21-22,28-30,33-35,38-40,43-44,48-49,53-55,59-60,64-65,69-70,74,78-79,82-83,89-90
+system/dfm/uSynSettings.php
+  h_529fe6ff27bd38 4-9,11-12,23-24,29-30,33-57,62-63,65,70-73,75,77,80,83-105,108-109,119-120,122,125-126,129-130,132-160,162-163,165,167,170-213,217-224,234-237,245-248,255-258,265-268,270-272,275-277,282-287,292-295,297-299,301,303-304,307-309,313-316,318-319,321-322,324-325,327
+system/design/components/methods/TCategoryButtons.php
+  h_529fe6ff27bd38 1-34
+system/design/components/modules/TFontDialogEx.php
+  h_529fe6ff27bd38 2-4,7-8,10-11,15,22,27,32,36
+system/design/components/properties/TTrackBar.php
+  h_529fe6ff27bd38 4-5,45-47,49,51-53,55,57-60,62
+system/design/components/methods/TSpinEdit.php
+  h_529fe6ff27bd38 6-8,11-14,16-19,21-24,26-28,31-33,35-36,38-40,42,44-46,50-52,56-58
+system/dfm/uMenuEditor.dfm
+  h_529fe6ff27bd38 42-76,222-223,267-273,280-285,290,293-314,319,321-335,340,346-353,357,361-366,369,400-405,415-436,440,491,495,538,542,576
+system/design/components/events/TControlBar.php
+  h_529fe6ff27bd38 1-29
+system/design/components/methods/TControlBar.php
+  h_529fe6ff27bd38 1-99
+system/design/components/TVideoBox.php
+  h_529fe6ff27bd38 1-16
+system/design/components/events/TFontDialog.php
+  h_529fe6ff27bd38 1-12
+system/classes/API-ECN-V1.0.php
+  h_529fe6ff27bd38 1-62
+system/classes/Speaker.php
+  h_529fe6ff27bd38 1,3,5,7,9-12,14-17,19,21-32
+system/utils/packageMaster/lang/ru/messages.php
+  h_529fe6ff27bd38 3,5,7,15,17-23,28-31
+system/design/components/properties/TMaskEdit.php
+  h_529fe6ff27bd38 5,17-18,41-45,58-61,64-70,72,75-78,81,83-84,87-89,91-103,106-108,111-116,118
+system/design/components/methods/TStringGrid.php
+  h_529fe6ff27bd38 5-10,24-25,72-76
+system/design/components/properties/TUpDown.php
+  h_529fe6ff27bd38 1-109
+system/dfm/uMain.dfm
+  h_529fe6ff27bd38 4-6,10,14-15,19,21-23,29-31,40-41,43-44,46-51,54,57,60-66,68-83,85-86,88-91,93-107,109-115,117-142,144-213,216-223,226-227,229,233,246,268,279,292-319,348,354-378,391,416,428,492,499-532,545-578,588-592,595-628,641,659-692,704,713,723,730,742,759,763,784-786,788-789,792,804-866,872-934,940-1002,1007-1070,1089-1091,1095,1138-1164,1170-1196,1205-1231,1242-1244,1250,1256-1330,1335-1371,1389-1425,1427,1432-1465,1472-1504,1510-1543,1549-1582,1591-1624,1629-1662,1670-1703,1709-1743,1748-1781,1788,1790-1833,1849-1901,1906-1958,1963-2015,2019-2071,2079-2142,2147-2210
+system/design/components/events/TStatusBar.php
+  h_529fe6ff27bd38 1-73
+README.md
+  s_c2357eac294ffa::t_6eedf2a627f673 10
+  s_c2357eac294ffa::t_708c8c1c8b0b32 2-6,8,12-14,16,18-23,25,27,29,31-35,37,39,41-44,46,48,50,52,54,56-58,60,62,64-70,72-81,83,85,87,89,91,93,95,97,99-103,105,107
+system/design/components/events/TCheckListBox.php
+  h_529fe6ff27bd38 5-10
+system/design/components/methods/TStatusBar.php
+  h_529fe6ff27bd38 5-10
+system/design/components/properties/TStaticText.php
+  h_529fe6ff27bd38 1-67
+system/modules/other.inc
+  h_529fe6ff27bd38 3-163,167-193,213-216
+"system/utils/evalScript/scripts/Print - массив с именами всех загруженных и скомпилированных модулей.script"
+  h_529fe6ff27bd38 1
+system/design/components/lang/TAnButton/en.xml
+  h_529fe6ff27bd38 1-19
+system/design/components/methods/TTabControl.php
+  h_529fe6ff27bd38 5-10,16-20
+system/design/components/properties/TRadioGroup.php
+  h_529fe6ff27bd38 4-6,19-23,26-44,56-60
+system/classes/memory.php
+  h_529fe6ff27bd38 1,3-84,86-88,90-92,94-96,98-99,102-103,106-107,110-111,114-115,118-119,122-123,126-127,130-131,134-135,138-139,142-143,146-147,150-151,154-155,158-159,162-163,166-167,170-174,177-181,184-217,219-263,266-267,270-272,274-275,278-279,282-299,302-307,310-331,334-335,338-339,342-343,346-347,350-351,354-356,358-360,362-363,366-367,369-372,375-378,381-384,387-388,391-394,397-398,401-416,419-428,432-450,453-454,458-469
+system/design/components/events/TListView.php
+  h_529fe6ff27bd38 1-67
+system/classes/xConf.php
+  h_529fe6ff27bd38 1-68
+system/design/components/properties/TWebCamera.php
+  h_529fe6ff27bd38 1-13
+system/dfm/uListEditor.dfm
+  h_529fe6ff27bd38 1-7,9-11,13-14,17-19,22-29,31-65
+system/design/components/modules/TDataVar.php
+  h_529fe6ff27bd38 5-6,8-10,12-13,17-19,22-29,32-38,42,46,50,54,58,61-71,74-82,85-91,94-115,118
+system/models/ext/system/IncStart.php
+  h_529fe6ff27bd38 1-12
+system/design/components/TSwitcher.php
+  h_529fe6ff27bd38 1-14
+system/design/components/modules/TFunction.php
+  h_529fe6ff27bd38 3-4,7-9,11-13,16-17,23,26-34,37-40,42-52,56,62-69,71-144,146-163,165,168-186,191-192,194,196-197,203,209-211,220-222
+system/design/components/properties/TDateTimePicker.php
+  h_529fe6ff27bd38 5-6
+system/design/components/properties/TForm.php
+  h_529fe6ff27bd38 5-14,18-25,37,49-55,100-156
+system/design/components/properties/TSplitter.php
+  h_529fe6ff27bd38 4-5,10,38,40-41
+system/design/components/methods/TListView.php
+  h_529fe6ff27bd38 5,7-9,12-14,17-19,22-24,27-29,32-34,37-39,42-44,47-49,52-59,63-65
+system/modules/utils.php
+  h_529fe6ff27bd38 1-174
+system/blanks/inc.php
+  h_529fe6ff27bd38 21
+system/models/ext/Joiner.php
+  h_529fe6ff27bd38 1-101
+system/design/components/events/TChromium.php
+  h_529fe6ff27bd38 5-10,19-102
+system/design/components/properties/TVideoBox.php
+  h_529fe6ff27bd38 1-44
+system/design/components/events/TSwitcher.php
+  h_529fe6ff27bd38 6-7,9
+system/design/components/methods/TStaticText.php
+  h_529fe6ff27bd38 1-84
+core/main/dfmreader.php
+  h_529fe6ff27bd38 2,6,8,12,14,20,26,34,37-38,44-45,48-51,56-57,64,75-81,86-88,91-92,94,97-98,102,104-108,113-115,118-123,125,129-132,137-142,144-161
+system/design/components/TLoader.php
+  h_529fe6ff27bd38 1-15
+core/main/objects.php
+  h_529fe6ff27bd38 3-18,28-29,33-34,36,38,40,43,45,47,50-51,53-55,57,59,66,74-76,79-94,97-99,102-103,106,112-113,116,118,121-122,128-129,133-134,137-139,143-144,148-149,153-154,156,159,162-164,167-169,172-175,177-181,183,205-206,212-217,219,227-228,231,239-240,242-244,247-248,253-254,259-261,263-264,270-271,276-277,279,288-290,293-295,297-298,303-305,308-309,313-316,318-319,321-322,324-325,327-328,333-334,336-339,343-345,348-349,352,355,362-363,367-371,373-374,376-377,379-380,382-383,388-389,399-400,404-405,409-410,414-415,419-420,424-425,430-431,434,453-455,466-468,513-515,521-524,541-543,569-570,579,581,633-649,675,715,723-731,788,805-806,875,921-922,927-928,931-934,936-946,954,959,974,1079-1080,1089-1090
+system/design/components/TServer.php
+  h_529fe6ff27bd38 5,7-9
+system/design/components/properties/TBitBtn.php
+  h_529fe6ff27bd38 6-10,16,18-20,22-49,51-55,69-73,93-95,98-100,103,105,108-110,113-115,118,120-125,128,130
+system/models/utils.php
+  h_529fe6ff27bd38 5,7-9,19-23,25,27,31-33,41-42,46,49-50,55,65-66,70-71,74,79,88,95,97-106,110,121-122,139-140,145-146,162,165,167,171-173,179-181,187-188,190,198-199,201,203,211,213-228,230-238,243-245,249,251,253-257,260,265-268,271-272,275-276,278-279,281-284,288,295-301,311-313,320-322,325,336,354-359,361,367-369,375-376,381-382,385-386,389,401-403,419-420,424-425,444-445,462-463,468,474-476,481-482,484-491,493-524,528,533,539,552,561,567-568,576,585,598-613,616-638,645-646,648-650,666-667,682,686-688,699
+system/design/components/methods/TMusic.php
+  h_529fe6ff27bd38 1-43
+system/design/components/modules/TDirDialogEx.php
+  h_529fe6ff27bd38 2-4,7-8,10-13,15-17,20,23,25,27-35,37
+system/classes/number.php
+  h_529fe6ff27bd38 1-103
+system/design/components/TColorBox.php
+  h_529fe6ff27bd38 1-13
+system/design/components/methods/TNextInspector.php
+  h_529fe6ff27bd38 1-22
+core/main/web.php
+  h_529fe6ff27bd38 45-46,51-56,58,60-63,67-68,72-73,77-78,82-83,87-88,92-93,97-98,102-103,107-108,112-113,117-118,122-124,127-129,132-133,137-138,142-143,147-148,152-153,157-158,162-163,167-168,172-173,177-178,182-183,187-188,192-193,197-199,201-205,208-209,216-217,221-222,226-227,233-234,238-239,243-244,249-250,254-255,260-261,265-266,270-271,275-276,280-282,285-286,290-291,298-303,305,310-311
+desktop.ini
+  h_529fe6ff27bd38 1-6
+system/design/components/events/TAnButton.php
+  h_529fe6ff27bd38 1-22
+core/main/localization.php
+  h_529fe6ff27bd38 96-152,155-156,158-163,165-174
+system/design/components/modules/TSwitcher.php
+  h_529fe6ff27bd38 1-228
+system/dfm/uAbout.php
+  h_529fe6ff27bd38 3-25,27-31,33-48
+system/design/components/methods/TMenuItem.php
+  h_529fe6ff27bd38 6-8,11-13,16,21-23,26-28,31-33,35
+ext/php_Win10Ext.inc
+  h_529fe6ff27bd38 1-21
+system/design/complete/var_props/class.php
+  h_529fe6ff27bd38 12-24,29-31,36-37,42,45,48-49,66,88-89,95-96,98
+system/design/components/events/TRadioButton.php
+  h_529fe6ff27bd38 1-72
+core/main/forms.php
+  h_529fe6ff27bd38 2-12,36-58,85-107,146,177,179,299
+system/design/components/modules/TFuncTimer.php
+  h_529fe6ff27bd38 3-4,6,9-15,18-38,41-52,54
+system/design/components/methods/TMaskEdit.php
+  h_529fe6ff27bd38 5-10
+core/include.php
+  h_529fe6ff27bd38 4-5,7-10,12-14,16-17,20-23,29,33-38,42,47-55,59,61,66,72,91-92
+system/design/components/events/TStaticText.php
+  h_529fe6ff27bd38 1-49
+core/files/file.php
+  h_529fe6ff27bd38 4-5,7,10-11,16-18,21,23-24,26-30,34,37-39,45-48,52-55,60,63-65,70-72,77-79,82-90,93-94,96,98-101,108-109,112-113,115-120,122-123,125,128,132-133,136-137,139-146,148,153,158,162-163,167-168,177-178,183-184,188,192-193,200-201,203,208-209,211,217-218,228-229,240-241,243-244,247,252-253,255,258
+system/classes/sockets.php
+  h_529fe6ff27bd38 1-43
+system/classes/MITP.php
+  h_529fe6ff27bd38 1-604
+system/design/components/events/TVideoBox.php
+  h_529fe6ff27bd38 1-64
+system/design/components/properties/TBevel.php
+  h_529fe6ff27bd38 5-7,9,11-12,23-26,28-30,32,34,36,38,40-42
+system/design/components/properties/TListBox.php
+  h_529fe6ff27bd38 5-6,18-21,32-36
+system/design/components/events/TIB.php
+  h_529fe6ff27bd38 1-54
+system/design/components/properties/TControlBar.php
+  h_529fe6ff27bd38 1-62
+system/design/components/properties/TSpeedButton.php
+  h_529fe6ff27bd38 5,12-13,27,29-39,51-55,67-69,71,73-75,78,80,83-85
+system/design/components/methods/TDirDialog.php
+  h_529fe6ff27bd38 10
+system/design/components/TControlBar.php
+  h_529fe6ff27bd38 1-14
+system/design/complete/objects/info.php
+  h_529fe6ff27bd38 5-9
+system/classes/EStructure.php
+  h_529fe6ff27bd38 1-330
+system/dfm/uMenuEditor.php
+  h_529fe6ff27bd38 3-4,6-7,11-13,16-19,33-34,36,40-43,48-51,55,65-76,78-81,84-85,87-91,93,96-97,101-104,109-111,117-118,121,129,133-134,138-140,147-153,157-159,161-164,166-172,175-176,181-182,189-190,207-209,216-219,226-227,233-234,237,246,249-265,268-274,278-279,281-282,285-286,295-298,300-302,312-315,317,325-327,332,337-338,340-341,345-346,351-355,358,361,364-365,369-370,372-374,378-379,381-382,384-385,392-393,395-396,398-399,406-407,409-412,414-415,418-419,423-424,426-427,438-441,443-444,451-452,460,464,468,472-510
+system/design/components/modules/TOpenDialogEx.php
+  h_529fe6ff27bd38 12,28
+system/design/components/modules/TLoader.php
+  h_529fe6ff27bd38 1-47
+system/design/components/methods/TPageControl.php
+  h_529fe6ff27bd38 5-11
+system/design/components/properties/TScrollBox.php
+  h_529fe6ff27bd38 5-6,18-24
+system/design/components/TColor.php
+  h_529fe6ff27bd38 1-14
+"system/utils/evalScript/scripts/SizeCtrl - Смена цвета неактивных точек редактирования.script"
+  h_529fe6ff27bd38 1-7
+system/design/components/TMonthCalendar.php
+  h_529fe6ff27bd38 1-16
+system/design/components/methods/TColor.php
+  h_529fe6ff27bd38 6-8,10,12-14,16,18-20
+system/design/components/TStaticText.php
+  h_529fe6ff27bd38 1-15
+system/dfm/uReplaceDialog.php
+  h_529fe6ff27bd38 1-172
+system/design/components/properties/TSpinEdit.php
+  h_529fe6ff27bd38 1-97
+system/design/components/methods/TLinkLabel.php
+  h_529fe6ff27bd38 5-10
+system/design/components/lang/TColorBox/ru.xml
+  h_529fe6ff27bd38 1-13
+system/models/ext/system/Loader.php
+  h_529fe6ff27bd38 1,3-9,11-13,15-19,21,23-28,30-31,33-35,37-40,42-43,45-46,48,50-51,53-58,60-84,86-125,128-130,132-133,136-144,146-151,153-154,157
+system/design/components/methods/TGroupBox.php
+  h_529fe6ff27bd38 5-11
+system/classes/requester.php
+  h_529fe6ff27bd38 1-64
+core/debug/errors.php
+  h_529fe6ff27bd38 6-7,17-18,24-25,28-57,59-60,64-66,70-71,75-76,85-87,92,99-101,117-118,120,123-133,156,169,184-391,393-397,399-401,405-406,410-412,416-418,421-422,426-428,431,436-437,444-446,457-458,463-464,468-469
+system/design/complete/static_props/class.php
+  h_529fe6ff27bd38 13-14,85-99,102-112,122-123,127
+system/classes/base32.php
+  h_529fe6ff27bd38 1-100
+system/myprofile/highlight/DarkStudio.ini
+  h_529fe6ff27bd38 1-42
+system/design/complete/funcs/func_infos.db
+  h_529fe6ff27bd38 1
+system/classes/FainexFramework.php
+  h_529fe6ff27bd38 1-1613
+system/models/inspector.php
+  h_529fe6ff27bd38 7-9,13-14,16,20-25,27,30,32-34,38-39,41,44-45,48-49,57-58,63-64,72-73,76-77,81-82,88-89,94-96,99,103-104,106-108,116-117,119,123-124,134-135,142,147-148,150,156,164-165,178-179,181,185-188,194,196,200-201,205-219
+system/myprofile/highlight/Grey.ini
+  h_529fe6ff27bd38 1-42
+system/design/components/modules/TClicker.php
+  h_529fe6ff27bd38 1,3-5,7-11,14-18,21-25,28-32,35-41,44-50,53-60,62-68,71-74,76-79,83-86,88-91,93,95-98,100-103,107-110,112-115,119-129,133-143,147-157,160-170,173-177,180-197,201-210,213-320,322,324-329,332-335,337-341,343-359,361-523,525-564
+system/design/components/TRadioButton.php
+  h_529fe6ff27bd38 5,7-9,13
+system/scripts/consts.php
+  h_529fe6ff27bd38 5,13,15-19,24,41
+"system/utils/evalScript/scripts/Print - массив с именами объявленных классов.script"
+  h_529fe6ff27bd38 1
+system/design/components/properties/TPageControl.php
+  h_529fe6ff27bd38 6-15,17-21,28,30-33,35,58-60,63-65,68,70,73-75,78-81,84-86,89,91
+ext/help/en/php_sockets.rtf
+  h_529fe6ff27bd38 1-23
+system/design/components/modules/TLinkLabel.php
+  h_529fe6ff27bd38 1,4-6,8-40,42-65,68-139
+system/design/components/properties/TSwitcher.php
+  h_529fe6ff27bd38 1-37
+system/design/components/properties/TColor.php
+  h_529fe6ff27bd38 5-7,9-14
+"system/utils/evalScript/scripts/Project - Быстрый запуск проекта как dvsexe (без расширений).script"
+  h_529fe6ff27bd38 1-6
+system/dfm/uMSBCreator.php
+  h_529fe6ff27bd38 69-70
+system/design/complete/vars/class.php
+  h_529fe6ff27bd38 4-5,13-14,20-21,32-34,41-43,45-48,50,55-57,71,77-83,93-94,96-97,102-103
+system/design/complete/obj_hints/class.php
+  h_529fe6ff27bd38 17,19-20,32
+system/classes/CompilerCSharp.php
+  h_529fe6ff27bd38 1-20
+"system/myprofile/highlight/VisualStudio Dark.ini"
+  h_529fe6ff27bd38 1-42
+"system/utils/evalScript/scripts/SizeCtrl - Выравнивание выделенных компонентов по левому краю.script"
+  h_529fe6ff27bd38 1-11
+system/design/components/properties/TMusic.php
+  h_529fe6ff27bd38 1-38
+system/design/components/events/TColorBox.php
+  h_529fe6ff27bd38 1-80
+system/design/components/properties/TOpenDialog.php
+  h_529fe6ff27bd38 1-52
+system/design/components/methods/TComboBox.php
+  h_529fe6ff27bd38 5-67
+ext/help/en/php_mysql.rtf
+  h_529fe6ff27bd38 1-25
+system/design/components/TClicker.php
+  h_529fe6ff27bd38 1-11
+system/design/components/methods/TBitBtn.php
+  h_529fe6ff27bd38 5-10
+system/models/formatter.php
+  h_529fe6ff27bd38 1-82
+system/design/components/modules/TStringGridMod.php
+  h_529fe6ff27bd38 1-482
+system/design/components/modules/TWiFiModule.php
+  h_529fe6ff27bd38 1-101
+system/design/components/methods/TColorListBox.php
+  h_529fe6ff27bd38 1-158
+system/modules/CodeTime.php
+  h_529fe6ff27bd38 1-73
+system/design/complete/funcs/funcs/messageBox.php
+  h_529fe6ff27bd38 5-6
+system/modules/dsapi.php
+  h_529fe6ff27bd38 10,94-95,119,122,194
+system/design/events.php
+  h_529fe6ff27bd38 12-15,22
+system/design/components/properties/TChromium.php
+  h_529fe6ff27bd38 5
+system/design/components/properties/TLongPoll.php
+  h_529fe6ff27bd38 1-11
+system/models/props.php
+  h_529fe6ff27bd38 1-837
+system/design/components/methods/TButton.php
+  h_529fe6ff27bd38 4,11-15,21-25
+system/classes/PowerAPI.php
+  h_529fe6ff27bd38 1-42
+system/myprofile/highlight/GitHub.ini
+  h_529fe6ff27bd38 1-43
+system/design/components/methods/TWiFiModule.php
+  h_529fe6ff27bd38 1-88
+system/design/components/events/TWebCamera.php
+  h_529fe6ff27bd38 1-48
+system/classes/RuTo.php
+  h_529fe6ff27bd38 1-57
+system/design/components/methods/TTimerEx.php
+  h_529fe6ff27bd38 1-33
+system/design/components/methods/TSynEdit.php
+  h_529fe6ff27bd38 1-139
+system/design/components/properties/TProgressBar.php
+  h_529fe6ff27bd38 5-6,8-20,43
+system/design/actions/loadForm/info.php
+  h_529fe6ff27bd38 16
+system/design/actions/message/dialog.php
+  h_529fe6ff27bd38 7,12
+system/design/components/properties/TEdit.php
+  h_529fe6ff27bd38 5,32-33,40-44,57-58,65-70,76,78,80,83,85,92-96,108,119
+system/classes/main.php
+  h_529fe6ff27bd38 1-95
+system/design/complete/classes.php
+  h_529fe6ff27bd38 4-16,18-19,21-33,35-51,60,65-79,82-83,89-96,99-104,107-113,115-152
+system/scripts/images.php
+  h_529fe6ff27bd38 8-15,19,24
+system/design/components/TWiFiModule.php
+  h_529fe6ff27bd38 7-9,11
+system/design/components/modules/TDropFiles.php
+  h_529fe6ff27bd38 3-4,10,18
+system/design/components/properties/TGroup.php
+  h_529fe6ff27bd38 5
+core/main/registry.php
+  h_529fe6ff27bd38 17-29
+system/design/components/properties/TSkinManager.php
+  h_529fe6ff27bd38 6-10,14-16
+system/design/components/TSkinManager.php
+  h_529fe6ff27bd38 5,7-8,11
+system/models/events.php
+  h_529fe6ff27bd38 17-18,27-28,33-34,36-77,80-84,88-89,93-94,97,104-106,108-109,111-115,121-122,125-127,129-130,133,144-145,151-155,158-160,162-163,174,176-177,179-180,182-186,194-195,199-200,204-205,209,216-222,224-225,240-247,252,256-257,263-264,266-267,270-271,273-275,282-283,285-287,291,295-297,300-305,308-310,312,319-320,325-326,328-330,336-337,342,352-353,356-357,360-361,370-371,373-374,380,382,384-388,394-395,399-400,415-424,428-430,433-434
+system/design/components/properties/TColorListBox.php
+  h_529fe6ff27bd38 1-79
+system/libs/mvc.php
+  h_529fe6ff27bd38 5,8-16,22-23,37-40,44,48-49,56-57,79,83-87,89-94
+system/modules/WinAPI.php
+  h_529fe6ff27bd38 1-433
+system/utils/dvsExe/class.php
+  h_529fe6ff27bd38 10-12
+system/models/build.php
+  h_529fe6ff27bd38 39,41
+system/design/components/TRunningline.php
+  h_529fe6ff27bd38 5,7-9
+system/design/components/modules/TDownload.php
+  h_529fe6ff27bd38 8-9,12-16,18-26,29-30,34-35,39-40,44-45,50-51,56,60-61,72-97,100-110,112-125,128-132,135-136,144-156,158-168,170-178,180-220,223-227,230-250,253-256
+system/design/components/methods/TMemo.php
+  h_529fe6ff27bd38 5-42,44-71,80-122
+system/design/components/properties/TMenuItem.php
+  h_529fe6ff27bd38 1-73
+system/design/components/properties/TCategoryButtons.php
+  h_529fe6ff27bd38 1-134
+system/design/components/methods/TColorBox.php
+  h_529fe6ff27bd38 1-65
+system/design/components/properties/TAnButton.php
+  h_529fe6ff27bd38 1-65
+system/classes/TResizer.php
+  h_529fe6ff27bd38 1-82
+system/design/components/properties/TFontDialogEx.php
+  h_529fe6ff27bd38 12,23-28
+system/design/components/TBitBtn.php
+  h_529fe6ff27bd38 7,9
+system/design/components/modules/TMusic.php
+  h_529fe6ff27bd38 1-121
+system/design/complete/funcs/funcs/pre.php
+  h_529fe6ff27bd38 5-6
+system/design/components/properties/TLinkLabel.php
+  h_529fe6ff27bd38 5,14
+system/design/components/methods/TRunningline.php
+  h_529fe6ff27bd38 1-78
+system/design/components/TLongPoll.php
+  h_529fe6ff27bd38 7-10
+core/main/menus.php
+  h_529fe6ff27bd38 2,7,10,15-16,19-20,24-25,29-31,33,38-41,46-47,50-51,54,57-59,62-64,67,72-73,76-77,81-82,87-89,92-93,101-102,105,113,116-120,122-123,132-139,143-146,148,153-154,160-161,165-166,171-172,176-177,182-193,197,201-202,208-209,214-215,219-220,224-225,229-230,239-240,248-250,253-254,258-259,264-265,271-272,275-276,281-282,285-286,291-292,300-301,305-306,308-311,317-318,321
+system/include.pse
+  h_529fe6ff27bd38 3-5,7-10,14-15,19-21,24,35,39-41,43-44,48,55-58,60-63,67-69,73-74,76-77,79,84-85,90,97,99,102-103,117-118,122,129-131,135-137,139,146,148-149,152-153,155-157,161-162
+system/models/properties.php
+  h_529fe6ff27bd38 4-5,15-67,69-73,82-83,89-90,132,155-156,161,166-167,170,174-175,177-178,180,182-187,196-203,213,215-216,221,227-228,240,270,279-280,288-294,302-303,305-307,311,315-316,318-320,325-327,333-335,341-342,345-348,351,353,356-359,363-364,369-370,377-378,390-392,402-403,405-407,409,411-412,420-425,427-429,432-433,471-473,504-505,510,520,532-540,545-547,550-551,553,557-558,564-704,709-710,726,728-729,735-740,753,760-765,779,786-791,805,807-808,814-819,831,833-834,839-844,860,862-863,867-868,871,873-874,878-883,895,902-907,920,927-933,948,950-951,958-964,992,997-1002,1018,1023-1028,1039,1041-1042,1051-1056,1068,1070-1071,1075-1079,1082,1175-1176,1178-1181,1197-1198,1200,1202,1206-1232,1234-1240,1316-1319
+system/design/components/modules/TMultiButton.php
+  h_529fe6ff27bd38 1-37
+core/main/threading.php
+  h_529fe6ff27bd38 59,270-271
+core/debug/bytecode.php
+  h_529fe6ff27bd38 36-37
+system/design/components/modules/TIB.php
+  h_529fe6ff27bd38 1-240
+system/design/components/modules/TLongPoll.php
+  h_529fe6ff27bd38 3-12,14-23,25-51,55-61,64-67,71-95,97-156,160-161,163,165
+system/design/components/modules/TChromiumEx.php
+  h_529fe6ff27bd38 3-4,6-8,10-11,27-32,42-43,47-48,50-51,54-57
+system/modules/litecommand.php
+  h_529fe6ff27bd38 52-55,73,78
+system/models/complete.php
+  h_529fe6ff27bd38 5-8,16-19,24-26,29-30,35-36,40,50,54-55,57,60-61,63,69-70,73,78-79,82,84-85,92-93,98-100,104-111,119-123,132-133,142-143,152,155-156,160-162,164,169-170,175,177-181,203-204,206-215,218-219,223,230-231,247,251-258,263-266,268-270
+system/classes/users_class.php
+  h_529fe6ff27bd38 1-73
+system/design/components/properties/TColorDialog.php
+  h_529fe6ff27bd38 1-22
+system/design/components/lang/TIB/en.xml
+  h_529fe6ff27bd38 1-19
+system/modules/files.php
+  h_529fe6ff27bd38 6,23,40,47,54-58,63-65,69,75,88,94,99,108,119,127-128,137-141,147,154,156,158-159
+system/design/components/methods/TPopupMenuEx.php
+  h_529fe6ff27bd38 8,14
+system/design/components/modules/TAnButton.php
+  h_529fe6ff27bd38 1-111
+system/design/components/events/TColorDialog.php
+  h_529fe6ff27bd38 1-12
+system/dfm/uBuildProgram.dfm
+  h_529fe6ff27bd38 14,26-27,32,42-47,59,65,69,71,73-75,79,86,93,1110,1125,1146-1151,1160-1165,1168,1178,1185,1190-1234,1246,1250,1260,1264-1265,1270,1279-1286
+"system/myprofile/highlight/Modern Pascal Style.ini"
+  h_529fe6ff27bd38 7,12,17,22,27,32,37
+system/design/components/properties/TStringGridMod.php
+  h_529fe6ff27bd38 1-117
+system/design/components/lang/TSwitcher/ru.xml
+  h_529fe6ff27bd38 3,5-6,8,10-11,15-16,20-21
+system/classes/ThemeAPI.php
+  h_529fe6ff27bd38 1-58
+system/design/components/properties/TConstantList.php
+  h_529fe6ff27bd38 10
+system/modules/resources.php
+  h_529fe6ff27bd38 5-6,11-12,14,18-22,26-27,30,32,34-35,42-43,47,51,54,58-59,62-63,67,73-75,78-83,94-102
+core/main/dialogs.php
+  h_529fe6ff27bd38 4-25,31-32,36-37,41-42,46-48,51-52,54-58,164,168,172,214-215,219,233,246-290
+system/design/components/properties/TServer.php
+  h_529fe6ff27bd38 1-11
+system/design/components/properties/TRichEdit.php
+  h_529fe6ff27bd38 5-6,18,64,70-74,76-80,86-90
+system/libs/data.php
+  h_529fe6ff27bd38 4,23,29,33,50,52-53
+system/utils/fastReplace/class.php
+  h_529fe6ff27bd38 4-7,17-20,25-27,30,32,42-44,51,59,62-63
+system/dfm/uOptionBuild.dfm
+  h_529fe6ff27bd38 12-13,175-179
+system/design/components/lang/TAnButton/ru.xml
+  h_529fe6ff27bd38 1-24
+system/design/components/TMImage.php
+  h_529fe6ff27bd38 5,7,10
+system/classes/addMotion_mouse.php
+  h_529fe6ff27bd38 1-52
+system/models/ext/Felty.php
+  h_529fe6ff27bd38 1-406
+ext/php_TWinTaskbar.php
+  h_529fe6ff27bd38 1-460
+ext/help/en/php_osinfo.rtf
+  h_529fe6ff27bd38 1-25
+system/classes/XorCertificate.php
+  h_529fe6ff27bd38 1-140
+core/files/ini.php
+  h_529fe6ff27bd38 2,7-8,11,14-15,18-20,22-24,26,28-30,34-42,44,46-61,63-64,67,69,71,73-78,83-84,86-88,90,93-95,97,100-101,104,109-111,113,115,117-125,127,131,136-138,140,145,147-160,162,165,167-168,170-178,180,182,184-185,187,189,191,193,195-205,207,209-211,213-214,216-217,219-220,222-225,227-228,230-231,233,238-239,242-243,246,250-255,257,261-263,265,267,269,271-274,278,280-284,287,290,292,295-296,301-302,309-310,312-315,320-322,334-335,340-341,345-346,350-351,356-357,359-360,362-363,369-370,374-375,382-383,385,390-391,396-397,399,401-402,404,412-413,415-416
+system/design/components/properties/TLabel.php
+  h_529fe6ff27bd38 5,13,58,60,64-67
+system/dfm/uFindError.php
+  h_529fe6ff27bd38 9
+system/classes/MoonMLL.php
+  h_529fe6ff27bd38 1-373
+core/main/constant.php
+  h_529fe6ff27bd38 3-14,16-17,21-22,26-27,35-36,39-44,48-49,53-60,64
+system/design/complete/var_hints/class.php
+  h_529fe6ff27bd38 8-9,20,22-23,25-29,47
+ext/help/en/php_sqlite.rtf
+  h_529fe6ff27bd38 1-28
+system/design/components/methods/TForm.php
+  h_529fe6ff27bd38 5,7-54,57-92,129-135
+system/lang/ru/messages.php
+  h_529fe6ff27bd38 3-538,544,559,563,566,568-571,574,598,616-617,619-620,628-645,689-694,696-745,747-752,754-883,888-901,908-912,917,919,938-947,980-981,985-987,989-991,993-994,1018-1024,1026-1030,1032-1040,1050,1052,1139-1140,1143,1158,1227-1229,1234,1236-1237,1241-1242,1298-1299,1324,1331,1337
+system/utils/tib/fmTIB.dfm
+  h_529fe6ff27bd38 1-8,10-17,23,26-38,40-53,55-87,90-93,96,98-105,107,109-660,662
+system/utils/tib/class.php
+  h_529fe6ff27bd38 1-232
+system/design/components/properties/TButton.php
+  h_529fe6ff27bd38 1-47
+system/design/components/properties/TMainMenu.php
+  h_529fe6ff27bd38 1-16
+system/design/components/properties/TDirDialogEx.php
+  h_529fe6ff27bd38 1-22
+system/models/design.php
+  h_529fe6ff27bd38 3-9,11-92,94,115,117-118,120-121,126-127,129,136-137,145-147,155-156,158,162-163,165-167,173,175,179-180,183-184,186-190,202-203,207-208,210-213,215,223-224,230-231,233-234,237,247-248,253-254,256,260-261,269-270,277-278,282,286-292,294,296-297,299,302-303,305,308-310,312,318-319,322-324,331-332,340-341,344,348-349,352,355-356,361-363,371-373,375,377-378,381-383,385,398-400,402-403,408,412,414-415,424-425,437,459-460,464,476-480,494,499,514-515,521-522,525-527,533-534,536,540-541,545,549-550,552-557,560-562,566,568-569,575-576,580-581,584-585,588,590-591,593,596,602-603,607-609,613,621-622,627-628,637-639,647-649,652,656-660,663-664,666-667,675,710-711,718-720,724-725,733-734,753-755,757-758,764-765,767-768,779-780,796-797,802,806-808,812-813,818,824-827,831,845,859,864,868-869,871,874-876,878,882-883,891-893,897-898,902-903,908-909,916-917,922,929-930,934-935,939,946-947,949-950,957-958,960,965-967,973-974,996-1030,1032,1037,1044-1045,1056-1057,1067,1078,1082-1083,1087-1088,1093-1094,1098-1099,1103-1123,1125-1128,1136-1137,1145-1146,1149-1150,1157,1160,1162-1163,1169-1171,1174-1175,1178-1179,1185
+system/design/components/events/TStringGridMod.php
+  h_529fe6ff27bd38 1-67
+system/libs/docking.php
+  h_529fe6ff27bd38 3,7
+system/classes/TheardCall.php
+  h_529fe6ff27bd38 1-6,8-14,16-18,20-23,25-30,32-36,39-43,45-47,49-51,53-55,57-60,62-71,73-90,92-129,131
+system/design/components/events/TImage.php
+  h_529fe6ff27bd38 49
+system/design/components/properties/TComboBox.php
+  h_529fe6ff27bd38 17-20,49,51-53,56-59,62,64,67-69,72-79,82,84,87,89-104
+system/models/ext/system/DSApi.php
+  h_529fe6ff27bd38 1-200
+system/design/main.php
+  h_529fe6ff27bd38 4-5,9-10,12,14-16,18-19,21-22,30-31,45-46,54-55,64-65,67,84-85,97-98
+system/design/components/methods/TLongPoll.php
+  h_529fe6ff27bd38 1-46
+system/design/components/properties/TStatusBar.php
+  h_529fe6ff27bd38 12-13
+core/php.ini
+  h_529fe6ff27bd38 237-238,242
+system/classes/CircleProgressBar.php
+  h_529fe6ff27bd38 1-143
+system/design/components/TIB.php
+  h_529fe6ff27bd38 1-18
+system/classes/AutoLoading.php
+  h_529fe6ff27bd38 1-70
+system/classes/Update.php
+  h_529fe6ff27bd38 1-230
+system/classes/myExemod.php
+  h_529fe6ff27bd38 1-34
+system/design/components/events/TRunningline.php
+  h_529fe6ff27bd38 1-49
+system/design/components/modules/TColor.php
+  h_529fe6ff27bd38 1-557
+system/design/components/modules/TSQUALLPlayer.php
+  h_529fe6ff27bd38 7-8
+system/design/components/properties/TListView.php
+  h_529fe6ff27bd38 1-128
+system/design/components/properties/TRunningline.php
+  h_529fe6ff27bd38 1-23
+system/design/components/events/TScrollBox.php
+  h_529fe6ff27bd38 24-42
+system/models/modules.php
+  h_529fe6ff27bd38 19-20,29-41,48-53,58-63,76-82,85-88,90-91,94,104-105,111,117-118,121-135,141-142,146-147,151,153,157-180,186-187,190-192,197-198,202
+system/models/copyer.php
+  h_529fe6ff27bd38 5-6,8-9,14-15,17-20,22-27,35-36,38,42,51-52,54-55,57-58,65-66,72-76,79-80,86-92,99-100,104-105,112,117-118,123-124,128,131-132,134-135,137-138,142-147,149,152-157,162-165,169-170,181,185-186,191-192,199-202,219,223-224,228-229,233,236-238,240-243,250,258-259,264-265,267-268,272-274,291,293,295-296,303-304,312-313,315-317,321,324-325,328,333,335,338,341
+system/design/components/methods/TFlatButton.php
+  h_529fe6ff27bd38 1-77
+core/main/additional.php
+  h_529fe6ff27bd38 2,5,7,9-13,19-51,53-75,77-81,83-199,201-206,208,342,354-363,416-417,419-422,425,427,431-432,437-438,443-444,447,546-547,549-576,590-591,644-645,649-650,654-656,658-661,666,671,675,678-679,684-685,689-690,702-703,707-708,711-712,717-718,721-722,728-729,733-734,738,742-743,747-748,750,757-761,763-764,769-770,774-775,778-780,784,787-788,790-791,795-796,842-843,856-857,859,867-868,874-875,879-880,884-885,891-892,898-899,914-915,934-935,946-947,952-953,976-977,985-986,990,993-998,1000-1001,1004-1008,1012,1016-1017,1021-1022,1025-1120,1122-1169,1264-1265
+"system/utils/evalScript/scripts/Print - массив $GLOBALS.script"
+  h_529fe6ff27bd38 1
+system/design/components/methods/TAnButton.php
+  h_529fe6ff27bd38 1-76
+system/design/complete/props/class.php
+  h_529fe6ff27bd38 13-14,16,23,33-34,36,57-58,61,66,69-71,79,82,103-105,107,109-149,159-160,164,170-214,218
+system/design/components/modules/TWebCamera.php
+  h_529fe6ff27bd38 1-53
+core/main/graphics.php
+  h_529fe6ff27bd38 2,7,9,12,325-328,336-356,363-368,370-374,537-538,540,583-584,588-589,591-592,595-597,600-602,606-608,611-612,616-618,621-622,624-633,636-638,642-643,647,651-656,659-661,664-666,669-671,674-676,678,681-685
+system/design/components/events/TSynEdit.php
+  h_529fe6ff27bd38 1-73
+system/classes/keyboard.script.php
+  h_529fe6ff27bd38 1-30
+system/classes/YandexphpAPI.php
+  h_529fe6ff27bd38 1-69
+system/classes/dataConstructor.php
+  h_529fe6ff27bd38 1-211
+system/design/components/properties/TFontDialog.php
+  h_529fe6ff27bd38 1-33
+system/dfm/uEasySelectDialog.dfm
+  h_529fe6ff27bd38 555
+ext/help/en/php_curl.rtf
+  h_529fe6ff27bd38 1-33
+system/design/components/lang/TLongPoll/en.xml
+  h_529fe6ff27bd38 5-6,10-11,15-16,20-21,23,25-26
+system/libs/syntax.php
+  h_529fe6ff27bd38 5-6,8-9,11-13,28,326-327,329-331,337-339,342-343,347-348,353,371-372,375-377,381-382,384-386,390-391,408-409,412,414-415,423-424,430-431,435-436,438,441-442,453-454,462-463,465-466,479-481,484-485,494,497-499,510-511,523-524,529,533-534,536-538,542-543,559,562,564-568,571-581,585-587,594-613,616-617,619-620,623,625-626,628,630-633,635,640-648,651-654,656,664-666,669,675-676,679-682,684-686,690,696-706,708-709
+system/design/components/methods/TRadioButton.php
+  h_529fe6ff27bd38 1-65
+ext/help/en/php_rar.rtf
+  h_529fe6ff27bd38 1-21
+system/design/components/methods/TRichEdit.php
+  h_529fe6ff27bd38 4-98
+system/design/components/properties/TLoader.php
+  h_529fe6ff27bd38 1-22
+ext/help/en/php_sqlite3.rtf
+  h_529fe6ff27bd38 1-28
+system/design/components/methods/TLabel.php
+  h_529fe6ff27bd38 5-10
+ext/help/en/php_mssql.rtf
+  h_529fe6ff27bd38 1-24
+system/dfm/uLogoIn.dfm
+  h_529fe6ff27bd38 18,23-8908
+system/classes/V8JS.php
+  h_529fe6ff27bd38 1-10
+system/design/components/properties/TSizeCtrl.php
+  h_529fe6ff27bd38 7,12,17,23,28,33,38,42,48-49,54,57-58,62
+system/design/components/properties/TSaveDialogEx.php
+  h_529fe6ff27bd38 16-20,41-46
+system/design/components/events/TColorListBox.php
+  h_529fe6ff27bd38 1-79
+system/design/components/properties/TTabControl.php
+  h_529fe6ff27bd38 6-9,11-13,19-20,38-43,57-59,62-64,67,69,72-74,77-79,82-84,87,89
+"system/myprofile/highlight/Notepad++ Style.ini"
+  h_529fe6ff27bd38 1-42
+system/design/components/events/TButton.php
+  h_529fe6ff27bd38 1-57
+system/scripts/modules.php
+  h_529fe6ff27bd38 7-8,11,13-17
+system/classes/Downloader.php
+  h_529fe6ff27bd38 1-34
+"system/classes/GitLab updater/curl-ca-bundle.crt"
+  h_529fe6ff27bd38 1-3314
+system/dfm/uReplaceDialog.dfm
+  h_529fe6ff27bd38 1,4-8,15,18,20-24,26-27,30-33,35-36,38-44,46-62,64-69,71-76,78-81,83,85-90,92,94-97,100,102-105,108-113,116-132
+system/models/evalproject.php
+  h_529fe6ff27bd38 5-6,8-9,17-18,23-24,29-30,56-59,71,76,81,85-86,89-90,92,98-99,107,110-112,125-126,130,134-135,137,141-144,150,160-161,164-165,182-184,188-189,191,194-195,197,202,206,212-214,216-218,220,224
+system/design/components/methods/TSizeCtrl.php
+  h_529fe6ff27bd38 2,58
+system/dfm/uMain.php
+  h_529fe6ff27bd38 3-38,40-83,85-86,88-91,94,99,113-119,122-124,126-128,134-140,144-145,148,153,157-161,163,165-166,172-173,175,178-179,181-182,184-191,193-194,196-200,221-226,239,246-252,254-270,273-285,287-288,295,299,381,388,392,396-420,424-425,427-429,431,434-435,437-438,443-446,451-452,454-455,457-458,462-466,479-480,483,489-490,501-505,507-509,511-515,518-519,521-522,529-530,532-533,536,538-539,551-554,559-561,564-572,578-580,585-588,608,610-611,613,615,619,625-627,641,643-644,646-647,649-650,661-665,673-674,686,697-698,702-719,721
+system/design/components/methods/TListBox.php
+  h_529fe6ff27bd38 5-67
+system/myprofile/highlight/AlienSoft.ini
+  h_529fe6ff27bd38 1-43
+system/dfm/uFindError.dfm
+  h_529fe6ff27bd38 24-25,29-30,32-33,35-36,41,54,71,77,82,85-86,91,98-99,104,111-112,117,130-181,186,208,227-260,275,277,280-284,287,289,293-300,302-313
+system/libs/bcompiler.php
+  h_529fe6ff27bd38 84-86,98,104-106
+core/design/synedit.php
+  h_529fe6ff27bd38 3-35,39-49,51-68,70-71,73-74,76-77,79-80,82-83,87-88,108-109,113-115,120-121,133-134,146-147,159-184,186-195,199-212,216,232-235,237,239-243,248-249,253-255,258-259,262-264,268-269,272-275,278-279,283-284,288-291,293,296-299,302-304,307-308,312-313,319-321,324-326,328-339,342-343,350-351,357-358,361,363,369-370,374-375,382-383,389-392,394
+system/dfm/uAbout.dfm
+  h_529fe6ff27bd38 2-5,7-8,10,12-13,18-19,22-30,32-482,484-491,493-499,501,503,506,508-514,516,518,521,523-529
+system/design/components/lang/TColorBox/en.xml
+  h_529fe6ff27bd38 1-13
+system/design/components/TMusic.php
+  h_529fe6ff27bd38 7-9,11-13
+system/lang/en/messages.php
+  h_529fe6ff27bd38 3-53
+system/design/components/TWebCamera.php
+  h_529fe6ff27bd38 5,7-10,12-13
+system/design/components/methods/TDirDialogEx.php
+  h_529fe6ff27bd38 1-11
+core/main/standart.php
+  h_529fe6ff27bd38 30-32,74-83,88,120,123,126,209-210,214-224,226-241,243-246,248-251,253-254,257,260,264-265,269-270,274-275,279-280,284-285,289-290,294-295,299-300,304,308-309,313-314,318,322-323,329,332-333,340,383-384,386-387,389-539,546-547,550-552,554-555,559-560,564-567,572-575,577,580,584-585,589-590,595-596,600-602,604,606-607
+system/design/components/properties/TSaveDialog.php
+  h_529fe6ff27bd38 1-48
+system/design/components/modules/TMainMenuEx.php
+  h_529fe6ff27bd38 1-4,7-8,10-14,16-51,53-90,92,95
+system/design/components/methods/TPopupMenu.php
+  h_529fe6ff27bd38 8,14-20
+core/design/sizecontrol.php
+  h_529fe6ff27bd38 36-37,42,45-48,51-52,56-57,66-67,75,78-79,87,91-92,97-98,102-103,109-110,112,117-118,120,124-125,129-130,135-136,138-142,147-150
+system/design/components/modules/TColorDialogEx.php
+  h_529fe6ff27bd38 7-9,11-12,17-18,20,24,29
+system/classes/process.php
+  h_529fe6ff27bd38 1-94
+system/design/complete/objects/class.php
+  h_529fe6ff27bd38 4-5,14-15,17,25-26,29-30,35-36,39-40,43-44,46,52-54,58
+core/debug/debugclass.php
+  h_529fe6ff27bd38 14
+system/design/components.php
+  h_529fe6ff27bd38 8,21,64,67-70,73,75,89,98
+system/design/components/methods/TPanel.php
+  h_529fe6ff27bd38 5-10
+system/classes/resizer.php
+  h_529fe6ff27bd38 1-81
+system/design/components/TCategoryButtons.php
+  h_529fe6ff27bd38 1-15
+system/design/components/properties/TImage.php
+  h_529fe6ff27bd38 1-98
+system/design/components/methods/TSpeedButton.php
+  h_529fe6ff27bd38 4-10
+system/design/components/properties/TPopupMenu.php
+  h_529fe6ff27bd38 1-14
+ext/php_pdflib.inc
+  h_529fe6ff27bd38 1-1397
+system/lang/ru.lng
+  h_529fe6ff27bd38 2,5
+system/design/components/properties/TShape.php
+  h_529fe6ff27bd38 5,56-58,60,62,64,67,69
+system/classes/checkInternet.php
+  h_529fe6ff27bd38 1-13
+system/design/components/modules/TFormProtect.php
+  h_529fe6ff27bd38 1,3-6,8,10-12,15-18,21-37,40-51,53,55-67,69-70,72-73,75-93,98-102,105-107,109-113,116-134,137
+system/classes/NewThread.php
+  h_529fe6ff27bd38 3-10,12-14,16,19-22,25-28,31-34,37-42,45-58,61-64,67-70,73-78,81-84,87-90,93-96,99
+system/utils/scriptsMaster/class.php
+  h_529fe6ff27bd38 1,3-19,21-134,141-142,144-145
+core/main/buttons.php
+  h_529fe6ff27bd38 2,7,9-10,17-18,20-25,28-29,33-36,38,45-48,51-52,56-57
+system/design/components/events/TSaveDialog.php
+  h_529fe6ff27bd38 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "74c45b3693078982aa8f57cc88b0bcfa0db48f36",
+  "prompts": {},
+  "humans": {
+    "h_529fe6ff27bd38": {
+      "author": "Ivan Stasevich <github@evsoft.dev>"
+    }
+  },
+  "sessions": {
+    "s_c2357eac294ffa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a269ce-b532-7ef1-a6e0-f3ecaeb4fd9d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Ivan Stasevich <github@evsoft.dev>"
+    }
+  }
+}

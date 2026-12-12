@@ -1,0 +1,24 @@
+CHANGELOG.md
+  s_c2357eac294ffa::t_f00714f9e3aebe 5-15,65,86,94,121-125,127-136,143-146,149-151,153-157,159-165,171-173,216,224,237-244,271,300-302,313,331,333-334,350,396,400-401,410,414,438-442,460,465-466,479-481,486,492,496,537-540,548-554,558-564,566-567,576,578,588,593-612,616-619,628-633,636,638-650,655,665,667-668,684,709-724,726-752
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cafa95ac41ca755cdf69a1f981d96a3cfa8f8d00",
+  "prompts": {},
+  "humans": {
+    "h_529fe6ff27bd38": {
+      "author": "Ivan Stasevich <github@evsoft.dev>"
+    }
+  },
+  "sessions": {
+    "s_c2357eac294ffa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a269ce-b532-7ef1-a6e0-f3ecaeb4fd9d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Ivan Stasevich <github@evsoft.dev>"
+    }
+  }
+}

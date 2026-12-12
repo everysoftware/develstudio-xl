@@ -1,11 +1,13 @@
+**English** | [Русский](README.ru.md)
+
 <div align="center">
   <img src="docs/screenshots/splash.png" alt="DevelStudio XL splash screen" width="640">
-  <h1>DevelStudio XL — Beta 4</h1>
+  <h1>DevelStudio XL - Beta 4</h1>
   <p>A visual PHP development environment for Windows, powered by SoulEngine.</p>
-  <p><a href="https://github.com/everysoftware/develstudio-xl/releases/tag/v3.4.0.0">Download Beta 4</a> · <a href="history.txt">Version history</a></p>
+  <p><a href="https://github.com/everysoftware/develstudio-xl/releases/tag/v3.4.0.0">Download Beta 4</a> · <a href="CHANGELOG.md">Version history</a></p>
 </div>
 
-DevelStudio XL lets you build desktop applications with a visual form designer, reusable components, and PHP event handlers. This repository preserves the XL distribution, including the IDE scripts, runtime libraries, and example projects.
+DevelStudio XL lets you build desktop applications with a visual form designer, reusable components, and PHP event handlers. DevelStudio XL is based on **DevelStudio 3.0.2.0 (Beta 2)**. This repository preserves the XL distribution, including the IDE scripts, runtime libraries, and example projects.
 
 **Original version release:** August 19, 2021.
 
@@ -24,7 +26,7 @@ DevelStudio XL lets you build desktop applications with a visual form designer, 
 
 ### Changes in Beta 4
 
-Originally distributed as **21 Release**, Beta 4 introduces the `.dvsxl` project format and updates the editor, debugger, build tools, and components. The detailed changelog for this version is in [history.docx](history.docx); [history.txt](history.txt) retains earlier entries.
+Originally distributed as **21 Release**, Beta 4 introduces the `.dvsxl` project format and updates the editor, debugger, build tools, and components. The combined version history is available in [CHANGELOG.md](CHANGELOG.md), bringing together the original TXT and DOCX changelogs.
 
 - Save projects in the XL-specific `.dvsxl` format alongside the existing `.dvs` format.
 - Run projects in debug mode with **F8**.
@@ -93,10 +95,8 @@ Some screenshots retain the original **21 Release** branding used for Beta 4.
 | `demos/` | Example applications |
 | `locales/` | Chromium localization resources |
 | `docs/screenshots/` | Interface screenshots |
-| [history.docx](history.docx) | Detailed Beta 4 changelog, in Russian |
-| [history.txt](history.txt) | Earlier version history, in Russian |
+| [CHANGELOG.md](CHANGELOG.md) | Combined XL version history, in Russian |
 | `TBlitz3D.zipdspak`, `TXors3D.zipdspak` | Optional game engine component packages |
-| [README.txt](README.txt) | Distribution credits |
 
 Historical text files may use Windows-1251. Distribution files retain their original line endings.
 

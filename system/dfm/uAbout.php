@@ -1,13 +1,5 @@
 <?
 
-class ev_fmAbout_logo
-{
-	static function onClick ($self)
-	{
-		Run(dirname(EXE_NAME) . '/README.txt', false);
-	}
-}
-
 class ev_fmAbout_author
 {
     static function onClick ($self)
